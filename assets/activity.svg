@@ -1,0 +1,28 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="960"
+    height="112"
+    viewBox="0 0 960 112"
+    role="img"
+    aria-label="GitHub live stats and activity awaiting initial workflow sync"
+>
+    <defs>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#040812"/>
+            <stop offset="60%" stop-color="#081224"/>
+            <stop offset="100%" stop-color="#0E1030"/>
+        </linearGradient>
+        <style>
+            .eyebrow { font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #48D7FF; letter-spacing: 1.4px; }
+            .pill { font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #FFBD2E; letter-spacing: 0.8px; }
+            .msg { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; fill: #DCEBFF; font-weight: 600; }
+            .sub { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; fill: #84A3C2; }
+        </style>
+    </defs>
+    <rect x="1" y="1" width="958" height="110" rx="16" fill="url(#bg)" stroke="#1E3F66" stroke-width="1.4"/>
+    <text x="34" y="38" class="eyebrow">GITHUB STATS &amp; RECENT ACTIVITY</text>
+    <text x="926" y="38" text-anchor="end" class="pill">SYNC PENDING</text>
+    <line x1="34" y1="50" x2="926" y2="50" stroke="#1A3556" stroke-width="1"/>
+    <text x="34" y="76" class="msg">Live repository stats and public event log populate automatically on workflow run.</text>
+    <text x="34" y="96" class="sub">Source: api.github.com  ·  Schedule: every 6 hours  ·  No fabricated metrics</text>
+</svg>

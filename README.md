@@ -2,133 +2,169 @@
 
 <img
   src="./assets/hero.svg"
-  alt="Kaustav Ghosh - Full Stack Developer"
+  width="100%"
+  alt="Kaustav Ghosh — Full-Stack Developer exploring AI and Cybersecurity"
 />
 
 </div>
 
-<br>
+<p align="center">
+  <a href="https://github.com/Kaustav1409"><strong>GitHub</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.linkedin.com/in/kaustav-ghosh-7a0487346/"><strong>LinkedIn</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://leetcode.com/u/kaustav1409/"><strong>LeetCode</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://www.instagram.com/__.kaustav/"><strong>Instagram</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#featured-projects"><strong>Projects</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="#github-activity"><strong>Activity</strong></a>
+</p>
+
+---
+
+<a id="about"></a>
+
+## About Me
 
 <div align="center">
 
-<a href="https://github.com/Kaustav1409">
-  <img src="https://img.shields.io/badge/GitHub-Kaustav1409-0d1117?style=for-the-badge&logo=github&logoColor=39ff88" />
-</a>
-
-<a href="https://github.com/Kaustav1409?tab=repositories">
-  <img src="https://img.shields.io/badge/Projects-Explore-0d1117?style=for-the-badge&logo=github&logoColor=39ff88" />
-</a>
+<img
+  src="./assets/about.svg"
+  width="100%"
+  alt="About Kaustav Ghosh — Developer dossier"
+/>
 
 </div>
 
 ---
 
-## ⚡ About Me
+<a id="tech-stack"></a>
 
-I'm a Computer Science student who enjoys turning ideas into working products.
-
-- 🎓 B.Tech Computer Science & Engineering
-- ☕ Java & Spring Boot
-- 🌐 Full-Stack Development
-- 🤖 AI-powered applications
-- 🚀 Building and experimenting with real-world projects
-- 🧠 Always learning and improving
-
----
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 <div align="center">
 
-<img src="https://skillicons.dev/icons?i=java,spring,js,react,nodejs,express,mongodb,mysql,html,css,git,github,vscode,idea&perline=7" />
+<img
+  src="./assets/tech-stack.svg"
+  width="100%"
+  alt="Tech Stack: Frontend, Backend and Databases, Other Tools and Technologies"
+/>
 
 </div>
 
 ---
 
-## 🚀 Featured Projects
+<a id="featured-projects"></a>
 
-<table>
-<tr>
+## Featured Projects
 
-<td width="50%" valign="top" align="center">
+<div align="center">
 
 <a href="https://github.com/Kaustav1409/Midnight-Mano">
   <img
     src="./assets/projects/cravio.svg"
     width="100%"
-    alt="Cravio"
+    alt="Cravio — Hostel-focused snack marketplace"
   />
 </a>
 
-</td>
+<br><br>
 
-<td width="50%" valign="top" align="center">
-
-<a href="YOUR_HIRENEST_REPO_URL">
+<a href="https://github.com/Kaustav1409/HireNest">
   <img
     src="./assets/projects/hirenest.svg"
     width="100%"
-    alt="HireNest"
+    alt="HireNest — Intelligent recruitment platform"
   />
 </a>
 
-</td>
-
-</tr>
-
-<tr>
-
-<td colspan="2" align="center">
+<br><br>
 
 <a href="https://github.com/Kaustav1409/MindVaultAI">
   <img
     src="./assets/projects/mindvault.svg"
-    width="50%"
-    alt="MindVault AI"
+    width="100%"
+    alt="MindVault AI — AI-powered knowledge and note management platform"
   />
 </a>
 
-</td>
-
-</tr>
-</table>
+</div>
 
 ---
 
-## 🟢 GitHub Activity
+<a id="github-activity"></a>
+
+## GitHub Activity
 
 <div align="center">
 
 <img
   src="./assets/contributions.svg"
-  alt="Kaustav Ghosh GitHub Contribution Activity"
+  width="100%"
+  alt="Kaustav Ghosh GitHub contribution heatmap"
+/>
+
+<br><br>
+
+<img
+  src="./assets/activity.svg"
+  width="100%"
+  alt="Kaustav Ghosh GitHub statistics and recent public activity"
+/>
+
+</div>
+
+<sub>Updated automatically via GitHub Actions from public GitHub data. See [SETUP.md](./SETUP.md) for schedule details.</sub>
+
+---
+
+<a id="modules"></a>
+
+## Coding & Audio Modules
+
+<div align="center">
+
+<a href="https://leetcode.com/u/kaustav1409/">
+  <img
+    src="./assets/leetcode.svg"
+    width="100%"
+    alt="LeetCode problem solving analytics for kaustav1409"
+  />
+</a>
+
+<br><br>
+
+<img
+  src="./assets/spotify.svg"
+  width="100%"
+  alt="Spotify now playing status"
 />
 
 </div>
 
 ---
 
-## 📊 GitHub Stats
+<a id="connect"></a>
+
+## Connect
+
+<p>
+  <strong>GitHub</strong> &nbsp;&mdash;&nbsp; <a href="https://github.com/Kaustav1409">github.com/Kaustav1409</a><br>
+  <strong>LinkedIn</strong> &nbsp;&mdash;&nbsp; <a href="https://www.linkedin.com/in/kaustav-ghosh-7a0487346/">linkedin.com/in/kaustav-ghosh-7a0487346</a><br>
+  <strong>Instagram</strong> &nbsp;&mdash;&nbsp; <a href="https://www.instagram.com/__.kaustav/">instagram.com/__.kaustav</a><br>
+  <strong>LeetCode</strong> &nbsp;&mdash;&nbsp; <a href="https://leetcode.com/u/kaustav1409/">leetcode.com/u/kaustav1409</a>
+</p>
+
+<br>
 
 <div align="center">
 
 <img
-  src="https://github-readme-stats.vercel.app/api?username=Kaustav1409&show_icons=true&hide_border=true&theme=github_dark&bg_color=00000000"
-  height="170"
+  src="./assets/footer.svg"
+  width="100%"
+  alt="Build, Secure, Elevate — Kaustav Ghosh"
 />
-
-<img
-  src="https://github-readme-stats.vercel.app/api/top-langs/?username=Kaustav1409&layout=compact&hide_border=true&theme=github_dark&bg_color=00000000"
-  height="170"
-/>
-
-</div>
-
----
-
-<div align="center">
-
-### `CODE • CREATE • ELEVATE`
 
 </div>
