@@ -3,7 +3,7 @@
 <img
   src="./assets/hero.svg"
   width="100%"
-  alt="Kaustav Ghosh — Full-Stack Developer exploring AI and Cybersecurity"
+  alt="Kaustav Ghosh — CYBER DECK Developer Command Center"
 />
 
 </div>
@@ -19,37 +19,37 @@
   &nbsp;&middot;&nbsp;
   <a href="#featured-projects"><strong>Projects</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="#github-activity"><strong>Activity</strong></a>
+  <a href="#github-telemetry"><strong>Telemetry</strong></a>
 </p>
 
 ---
 
-<a id="about"></a>
+<a id="developer-dossier"></a>
 
-## About Me
+## Developer Dossier
 
 <div align="center">
 
 <img
   src="./assets/about.svg"
   width="100%"
-  alt="About Kaustav Ghosh — Developer dossier"
+  alt="Kaustav Ghosh — Developer Dossier"
 />
 
 </div>
 
 ---
 
-<a id="tech-stack"></a>
+<a id="technical-arsenal"></a>
 
-## Tech Stack
+## Technical Arsenal
 
 <div align="center">
 
 <img
   src="./assets/tech-stack.svg"
   width="100%"
-  alt="Tech Stack: Frontend, Backend and Databases, Other Tools and Technologies"
+  alt="Technical Arsenal: Frontend, Backend and Databases, Other Tools and Technologies"
 />
 
 </div>
@@ -62,21 +62,11 @@
 
 <div align="center">
 
-<a href="https://github.com/Kaustav1409/Midnight-Mano">
-  <img
-    src="./assets/projects/cravio.svg"
-    width="100%"
-    alt="Cravio — Hostel-focused snack marketplace"
-  />
-</a>
-
-<br><br>
-
 <a href="https://github.com/Kaustav1409/HireNest">
   <img
     src="./assets/projects/hirenest.svg"
     width="100%"
-    alt="HireNest — Intelligent recruitment platform"
+    alt="HireNest — Intelligent skill-first hiring platform"
   />
 </a>
 
@@ -86,7 +76,17 @@
   <img
     src="./assets/projects/mindvault.svg"
     width="100%"
-    alt="MindVault AI — AI-powered knowledge and note management platform"
+    alt="MindVault AI — AI knowledge-management concept and waitlist backend"
+  />
+</a>
+
+<br><br>
+
+<a href="https://github.com/Kaustav1409/Midnight-Mano">
+  <img
+    src="./assets/projects/cravio.svg"
+    width="100%"
+    alt="Cravio / Midnight Mano — Hostel-focused snack marketplace"
   />
 </a>
 
@@ -94,9 +94,9 @@
 
 ---
 
-<a id="github-activity"></a>
+<a id="github-telemetry"></a>
 
-## GitHub Activity
+## GitHub Telemetry
 
 <div align="center">
 
@@ -114,17 +114,7 @@
   alt="Kaustav Ghosh GitHub statistics and recent public activity"
 />
 
-</div>
-
-<sub>Updated automatically via GitHub Actions from public GitHub data. See [SETUP.md](./SETUP.md) for schedule details.</sub>
-
----
-
-<a id="modules"></a>
-
-## Coding & Audio Modules
-
-<div align="center">
+<br><br>
 
 <a href="https://leetcode.com/u/kaustav1409/">
   <img
@@ -139,10 +129,12 @@
 <img
   src="./assets/spotify.svg"
   width="100%"
-  alt="Spotify now playing status"
+  alt="Spotify listening module"
 />
 
 </div>
+
+<sub>Updated automatically via GitHub Actions from real API data. See [SETUP.md](./SETUP.md) for schedule &amp; OAuth details.</sub>
 
 ---
 
