@@ -47,20 +47,21 @@
     <rect width="960" height="480" fill="url(#sapphireTint)"/>
     <rect width="590" height="480" fill="url(#leftScrim)"/>
 
-    <!-- Left High-Visibility Bold Editorial Copy -->
-    <text x="54" y="64" class="idx">FLAGSHIP PROJECT  //  01</text>
-    <text x="50" y="140" class="title">KHEYAL</text>
-    <text x="54" y="176" class="tagline">“Socho. Plan karo. Kar dikhao.”</text>
-    <text x="54" y="212" class="desc">A calm, intelligent student workspace for turning deadlines into actionable priorities.</text>
+    <!-- Left High-Visibility Bold Editorial Copy (wrapped safely before x=500) -->
+    <text x="54" y="62" class="idx">FLAGSHIP PROJECT  //  01</text>
+    <text x="50" y="136" class="title">KHEYAL</text>
+    <text x="54" y="170" class="tagline">“Socho. Plan karo. Kar dikhao.”</text>
+    <text x="54" y="206" class="desc">A calm, intelligent student workspace for turning</text>
+    <text x="54" y="228" class="desc">deadlines into actionable priorities.</text>
 
-    <circle cx="60" cy="254" r="3.2" fill="#2CE0B8"/><text x="72" y="259" class="feat">Natural-language task capture</text>
-    <circle cx="60" cy="281" r="3.2" fill="#2CE0B8"/><text x="72" y="286" class="feat">Priority-driven task surfacing</text>
-    <circle cx="60" cy="308" r="3.2" fill="#2CE0B8"/><text x="72" y="313" class="feat">Smart deadline planning</text>
-    <circle cx="60" cy="335" r="3.2" fill="#2CE0B8"/><text x="72" y="340" class="feat">Full-stack web &amp; PostgreSQL core</text>
+    <circle cx="60" cy="272" r="3.2" fill="#2CE0B8"/><text x="72" y="277" class="feat">Natural-language task capture</text>
+    <circle cx="60" cy="298" r="3.2" fill="#2CE0B8"/><text x="72" y="303" class="feat">Priority-driven task surfacing</text>
+    <circle cx="60" cy="324" r="3.2" fill="#2CE0B8"/><text x="72" y="329" class="feat">Smart deadline planning</text>
+    <circle cx="60" cy="350" r="3.2" fill="#2CE0B8"/><text x="72" y="355" class="feat">Full-stack web &amp; PostgreSQL core</text>
 
-    <text x="54" y="376" class="stack">NEXT.JS 14  ·  REACT 18  ·  TYPESCRIPT  ·  EXPRESS  ·  POSTGRESQL 18</text>
-    <rect x="54" y="394" width="224" height="36" rx="6" fill="url(#duotone)"/>
-    <text x="166" y="417" text-anchor="middle" class="cta">EXPLORE PROJECT  ↗</text>
+    <text x="54" y="382" class="stack">NEXT.JS 14  ·  REACT 18  ·  TYPESCRIPT  ·  EXPRESS  ·  POSTGRESQL 18</text>
+    <rect x="54" y="398" width="224" height="34" rx="6" fill="url(#duotone)"/>
+    <text x="166" y="420" text-anchor="middle" class="cta">EXPLORE PROJECT  ↗</text>
     <circle cx="60" cy="444" r="3.5" fill="#FF9F5A"/><text x="72" y="448" class="status">Flutter mobile client · in development</text>
 
     <!-- Hovering Holographic Artifact inside the Spotlight Beam -->

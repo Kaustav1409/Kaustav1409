@@ -71,6 +71,7 @@ def build_calendar(days: list[dict]) -> list[list[dict | None]]:
 def build_month_labels(weeks: list[list[dict | None]]) -> list[tuple[int, str]]:
     labels: list[tuple[int, str]] = []
     seen: set[tuple[int, int]] = set()
+    last_w = -10
     for w_idx, week in enumerate(weeks):
         for day in week:
             if day is None:
@@ -79,7 +80,10 @@ def build_month_labels(weeks: list[list[dict | None]]) -> list[tuple[int, str]]:
             key = (d.year, d.month)
             if key not in seen:
                 seen.add(key)
-                labels.append((w_idx, d.strftime("%b").upper()))
+                # Prevent adjacent partial-week month labels (e.g. DEC/JAN) from colliding
+                if w_idx - last_w >= 3:
+                    labels.append((w_idx, d.strftime("%b").upper()))
+                    last_w = w_idx
             break
     return labels
 

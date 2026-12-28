@@ -63,8 +63,8 @@ def load_stage_uri() -> str:
 
 def render_project_svg(project: ProjectSpec, bg_uri: str) -> str:
     highlights_markup = "\n    ".join(
-        f'<circle cx="60" cy="{254 + i * 27}" r="3.2" fill="#2CE0B8"/>'
-        f'<text x="72" y="{259 + i * 27}" class="feat">{line}</text>'
+        f'<circle cx="60" cy="{272 + i * 26}" r="3.2" fill="#2CE0B8"/>'
+        f'<text x="72" y="{277 + i * 26}" class="feat">{line}</text>'
         for i, line in enumerate(project.highlights)
     )
     status_markup = (
@@ -123,17 +123,18 @@ def render_project_svg(project: ProjectSpec, bg_uri: str) -> str:
     <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#sapphireTint)"/>
     <rect width="590" height="{HEIGHT}" fill="url(#leftScrim)"/>
 
-    <!-- Left High-Visibility Bold Editorial Copy -->
-    <text x="54" y="64" class="idx">{project.index_label}</text>
-    <text x="50" y="140" class="title">{project.title}</text>
-    <text x="54" y="176" class="tagline">{project.tagline}</text>
-    <text x="54" y="212" class="desc">{project.description}</text>
+    <!-- Left High-Visibility Bold Editorial Copy (wrapped safely before x=500) -->
+    <text x="54" y="62" class="idx">{project.index_label}</text>
+    <text x="50" y="136" class="title">{project.title}</text>
+    <text x="54" y="170" class="tagline">{project.tagline}</text>
+    <text x="54" y="206" class="desc">A calm, intelligent student workspace for turning</text>
+    <text x="54" y="228" class="desc">deadlines into actionable priorities.</text>
 
     {highlights_markup}
 
-    <text x="54" y="376" class="stack">{project.stack}</text>
-    <rect x="54" y="394" width="224" height="36" rx="6" fill="url(#duotone)"/>
-    <text x="166" y="417" text-anchor="middle" class="cta">{project.repo_label}</text>
+    <text x="54" y="382" class="stack">{project.stack}</text>
+    <rect x="54" y="398" width="224" height="34" rx="6" fill="url(#duotone)"/>
+    <text x="166" y="420" text-anchor="middle" class="cta">{project.repo_label}</text>
     {status_markup}
 
     <!-- Hovering Holographic Artifact inside the Spotlight Beam -->

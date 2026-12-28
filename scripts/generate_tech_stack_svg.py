@@ -76,10 +76,10 @@ def generate_svg() -> str:
 
     # 4 Primary Core technologies hovering prominently over the glowing central conduit core
     core_items = [
-        place_item("Java", 300, 198, 2.0, True, 6.2),
-        place_item("Spring Boot", 420, 168, 2.0, True, 5.6),
-        place_item("React", 540, 168, 2.0, True, 6.6),
-        place_item("PostgreSQL", 660, 198, 2.0, True, 5.9),
+        place_item("Java", 290, 180, 2.0, True, 6.2),
+        place_item("Spring Boot", 418, 152, 2.0, True, 5.6),
+        place_item("React", 542, 152, 2.0, True, 6.6),
+        place_item("PostgreSQL", 670, 180, 2.0, True, 5.9),
     ]
 
     # Secondary clusters clearly organized across the spacious outer arena
@@ -136,9 +136,9 @@ def generate_svg() -> str:
     {"".join(core_items)}
 
     <!-- Cluster Labels & Supporting Technologies -->
-    <text x="273" y="268" text-anchor="middle" class="cluster">FRONTEND</text>
-    <text x="716" y="268" text-anchor="middle" class="cluster">BACKEND &amp; DATABASES</text>
-    <text x="480" y="388" text-anchor="middle" class="cluster">TOOLS &amp; ENGINEERING</text>
+    <text x="273" y="274" text-anchor="middle" class="cluster">FRONTEND</text>
+    <text x="716" y="274" text-anchor="middle" class="cluster">BACKEND &amp; DATABASES</text>
+    <text x="480" y="392" text-anchor="middle" class="cluster">TOOLS &amp; ENGINEERING</text>
     {"".join(sec_markup)}
 
     <line x1="0" y1="{HEIGHT - 1}" x2="{WIDTH}" y2="{HEIGHT - 1}" stroke="#167BFF" stroke-width="1" opacity="0.5"/>
