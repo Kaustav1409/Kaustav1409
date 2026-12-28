@@ -1,8 +1,7 @@
 """
-Generate ultra-clean, minimal GitHub Statistics strip SVG.
+Generate seamless minimal Engineering Signals / GitHub Telemetry strip.
 
-Displays only 4 high-signal verified stats from data/github_stats.json without
-repeating contribution counts or overloading with metrics.
+Only 3 high-signal verified metrics (Public Repos · Stars · Followers).
 
 Output:
     assets/activity.svg
@@ -37,15 +36,14 @@ def generate_svg(data: dict | None) -> str:
         ("PUBLIC REPOS", str(stats.get("public_repos", "—"))),
         ("STARS", str(stats.get("total_stars", "—"))),
         ("FOLLOWERS", str(stats.get("followers", "—"))),
-        ("RECENT PRs", str(stats.get("recent_prs", "—"))),
     ]
 
     cols = []
-    col_w = WIDTH / 4
+    col_w = WIDTH / 3
     for i, (label, value) in enumerate(items):
         cx = col_w * i + col_w / 2
         divider = (
-            f'<line x1="{col_w * i:.0f}" y1="24" x2="{col_w * i:.0f}" y2="80" stroke="#1B3B54" stroke-width="1"/>'
+            f'<line x1="{col_w * i:.0f}" y1="24" x2="{col_w * i:.0f}" y2="76" stroke="#294656" stroke-width="0.9"/>'
             if i > 0
             else ""
         )
@@ -61,23 +59,18 @@ def generate_svg(data: dict | None) -> str:
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="GitHub profile statistics"
+    aria-label="Engineering Signals — GitHub Telemetry"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#040A14"/>
-            <stop offset="50%" stop-color="#081523"/>
-            <stop offset="100%" stop-color="#040A14"/>
-        </linearGradient>
         <style>
-            .lbl {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #64748B; letter-spacing: 1.8px; }}
-            .val {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 32px; font-weight: 800; fill: #F1F5F9; }}
+            .lbl {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #6B8293; letter-spacing: 2px; }}
+            .val {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 36px; font-weight: 800; fill: #EAF2F7; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
     {"".join(cols)}
-    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
+    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
 '''
 
@@ -86,7 +79,7 @@ def main() -> None:
     data = load_data()
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(generate_svg(data), encoding="utf-8")
-    print(f"Generated minimal GitHub stats strip SVG: {OUTPUT_FILE}")
+    print(f"Generated seamless GitHub Signals SVG: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

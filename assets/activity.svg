@@ -4,21 +4,16 @@
     height="104"
     viewBox="0 0 960 104"
     role="img"
-    aria-label="GitHub profile statistics"
+    aria-label="Engineering Signals — GitHub Telemetry"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#040A14"/>
-            <stop offset="50%" stop-color="#081523"/>
-            <stop offset="100%" stop-color="#040A14"/>
-        </linearGradient>
         <style>
-            .lbl { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #64748B; letter-spacing: 1.8px; }
-            .val { font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 32px; font-weight: 800; fill: #F1F5F9; }
+            .lbl { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #6B8293; letter-spacing: 2px; }
+            .val { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 36px; font-weight: 800; fill: #EAF2F7; }
         </style>
     </defs>
 
-    <rect width="960" height="104" rx="16" fill="url(#bg)"/>
-    <text x="120" y="38" text-anchor="middle" class="lbl">PUBLIC REPOS</text><text x="120" y="76" text-anchor="middle" class="val">15</text><line x1="240" y1="24" x2="240" y2="80" stroke="#1B3B54" stroke-width="1"/><text x="360" y="38" text-anchor="middle" class="lbl">STARS</text><text x="360" y="76" text-anchor="middle" class="val">2</text><line x1="480" y1="24" x2="480" y2="80" stroke="#1B3B54" stroke-width="1"/><text x="600" y="38" text-anchor="middle" class="lbl">FOLLOWERS</text><text x="600" y="76" text-anchor="middle" class="val">6</text><line x1="720" y1="24" x2="720" y2="80" stroke="#1B3B54" stroke-width="1"/><text x="840" y="38" text-anchor="middle" class="lbl">RECENT PRs</text><text x="840" y="76" text-anchor="middle" class="val">8</text>
-    <rect x="0.75" y="0.75" width="958.5" height="102.5" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
+    <rect width="960" height="104" fill="#06111F"/>
+    <text x="160" y="38" text-anchor="middle" class="lbl">PUBLIC REPOS</text><text x="160" y="76" text-anchor="middle" class="val">15</text><line x1="320" y1="24" x2="320" y2="76" stroke="#294656" stroke-width="0.9"/><text x="480" y="38" text-anchor="middle" class="lbl">STARS</text><text x="480" y="76" text-anchor="middle" class="val">2</text><line x1="640" y1="24" x2="640" y2="76" stroke="#294656" stroke-width="0.9"/><text x="800" y="38" text-anchor="middle" class="lbl">FOLLOWERS</text><text x="800" y="76" text-anchor="middle" class="val">6</text>
+    <line x1="48" y1="103" x2="912" y2="103" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>

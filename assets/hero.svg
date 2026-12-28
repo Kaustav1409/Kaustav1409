@@ -1,170 +1,174 @@
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="960"
-    height="420"
-    viewBox="0 0 960 420"
+    height="410"
+    viewBox="0 0 960 410"
     role="img"
     aria-label="Kaustav Ghosh — Computer Science Student and Full-Stack Developer"
 >
     <defs>
         <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#030710"/>
-            <stop offset="46%" stop-color="#07121E"/>
-            <stop offset="100%" stop-color="#0D2030"/>
+            <stop offset="0%" stop-color="#040B14"/>
+            <stop offset="50%" stop-color="#06111F"/>
+            <stop offset="100%" stop-color="#0B1B2D"/>
         </linearGradient>
 
-        <radialGradient id="atmoCore" cx="75%" cy="56%" r="54%">
-            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.30"/>
-            <stop offset="28%" stop-color="#2AB8A8" stop-opacity="0.16"/>
-            <stop offset="68%" stop-color="#1B3B54" stop-opacity="0.08"/>
-            <stop offset="100%" stop-color="#030710" stop-opacity="0"/>
+        <radialGradient id="atmoCore" cx="75%" cy="55%" r="54%">
+            <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.28"/>
+            <stop offset="30%" stop-color="#3D777D" stop-opacity="0.18"/>
+            <stop offset="68%" stop-color="#294656" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </radialGradient>
 
-        <radialGradient id="leftVignette" cx="12%" cy="14%" r="52%">
-            <stop offset="0%" stop-color="#0E2136" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#030710" stop-opacity="0"/>
+        <radialGradient id="violetHaze" cx="16%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#8178C9" stop-opacity="0.12"/>
+            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </radialGradient>
 
-        <linearGradient id="beam" x1="76%" y1="0%" x2="62%" y2="100%">
-            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.15"/>
-            <stop offset="52%" stop-color="#2AB8A8" stop-opacity="0.06"/>
-            <stop offset="100%" stop-color="#030710" stop-opacity="0"/>
+        <linearGradient id="beam" x1="75%" y1="0%" x2="55%" y2="100%">
+            <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.18"/>
+            <stop offset="55%" stop-color="#3D777D" stop-opacity="0.05"/>
+            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </linearGradient>
 
         <linearGradient id="nameMetal" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="58%" stop-color="#DCE6F2"/>
-            <stop offset="100%" stop-color="#7A8FA6"/>
+            <stop offset="58%" stop-color="#EAF2F7"/>
+            <stop offset="100%" stop-color="#8CA4B4"/>
         </linearGradient>
 
         <linearGradient id="facetL" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#18344E"/>
-            <stop offset="100%" stop-color="#081421"/>
+            <stop offset="0%" stop-color="#1E3B4F"/>
+            <stop offset="100%" stop-color="#071320"/>
         </linearGradient>
 
         <linearGradient id="facetR" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#25627A" stop-opacity="0.9"/>
-            <stop offset="100%" stop-color="#091726"/>
+            <stop offset="0%" stop-color="#3D777D" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#0A1B2C"/>
         </linearGradient>
 
         <linearGradient id="facetTop" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#7DD3FC" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#2AB8A8" stop-opacity="0.25"/>
+            <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#3D777D" stop-opacity="0.32"/>
         </linearGradient>
 
         <linearGradient id="horizonLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#355F7D" stop-opacity="0"/>
-            <stop offset="62%" stop-color="#2AB8A8" stop-opacity="0.5"/>
-            <stop offset="75%" stop-color="#7DD3FC" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="#355F7D" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#294656" stop-opacity="0"/>
+            <stop offset="58%" stop-color="#3D777D" stop-opacity="0.5"/>
+            <stop offset="75%" stop-color="#70DDF4" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#294656" stop-opacity="0"/>
         </linearGradient>
 
         <style>
-            .kicker { font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #7DD3FC; letter-spacing: 3px; }
-            .display { font-family: "Space Grotesk", "Sora", "Outfit", "Segoe UI", sans-serif; font-size: 76px; font-weight: 800; fill: url(#nameMetal); letter-spacing: -1.8px; }
-            .role { font-family: "Manrope", "Outfit", "Segoe UI", sans-serif; font-size: 17.5px; font-weight: 500; fill: #E2E8F0; letter-spacing: 0.2px; }
-            .tech { font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #2AB8A8; letter-spacing: 1.6px; }
-            .statement { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 13.5px; fill: #94A3B8; }
-            .coord { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 9.5px; fill: #64748B; letter-spacing: 1.6px; }
-            .mono-id { font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 20px; font-weight: 800; fill: #E2E8F0; letter-spacing: 3px; }
+            .kicker { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 3px; }
+            .display { font-family: "Syne", "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 76px; font-weight: 800; fill: url(#nameMetal); letter-spacing: -1.8px; }
+            .role { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 17.5px; font-weight: 500; fill: #EAF2F7; }
+            .tech { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #70DDF4; letter-spacing: 1.5px; }
+            .stmt { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 14px; font-style: italic; fill: #9AAEBB; }
+            .coord { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 9.5px; fill: #6B8293; letter-spacing: 1.6px; }
+            .mono-id { font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 20px; font-weight: 800; fill: #EAF2F7; letter-spacing: 3px; }
         </style>
     </defs>
 
-    <!-- Atmospheric Sky -->
-    <rect width="960" height="420" rx="18" fill="url(#sky)"/>
-    <rect width="960" height="420" rx="18" fill="url(#atmoCore)"/>
-    <rect width="960" height="420" rx="18" fill="url(#leftVignette)"/>
-    <circle cx="68" cy="42" r="0.9" fill="#E2E8F0" opacity="0.42"/>
-    <circle cx="144" cy="86" r="0.7" fill="#E2E8F0" opacity="0.28"/>
-    <circle cx="236" cy="36" r="1.0" fill="#E2E8F0" opacity="0.48"/>
-    <circle cx="338" cy="72" r="0.7" fill="#E2E8F0" opacity="0.26"/>
-    <circle cx="446" cy="44" r="0.9" fill="#E2E8F0" opacity="0.36"/>
-    <circle cx="542" cy="92" r="0.8" fill="#E2E8F0" opacity="0.32"/>
-    <circle cx="618" cy="38" r="1.0" fill="#E2E8F0" opacity="0.5"/>
-    <circle cx="696" cy="78" r="0.7" fill="#E2E8F0" opacity="0.3"/>
-    <circle cx="794" cy="48" r="1.1" fill="#E2E8F0" opacity="0.52"/>
-    <circle cx="872" cy="82" r="0.8" fill="#E2E8F0" opacity="0.34"/>
-    <circle cx="918" cy="134" r="0.8" fill="#E2E8F0" opacity="0.32"/>
-    <circle cx="836" cy="138" r="0.9" fill="#E2E8F0" opacity="0.4"/>
-    <circle cx="586" cy="136" r="0.6" fill="#E2E8F0" opacity="0.22"/>
-    <circle cx="488" cy="118" r="0.7" fill="#E2E8F0" opacity="0.25"/>
-    <circle cx="392" cy="128" r="0.6" fill="#E2E8F0" opacity="0.2"/>
+    <!-- Seamless Atmospheric Backdrop -->
+    <rect width="960" height="410" fill="url(#sky)"/>
+    <rect width="960" height="410" fill="url(#atmoCore)"/>
+    <rect width="960" height="410" fill="url(#violetHaze)"/>
 
-    <!-- Distant Architectural Horizon Silhouettes (depth layer) -->
-    <path d="M0 236 L140 236 L175 198 L245 198 L268 236 L440 236 L485 184 L558 184 L592 236 L960 236 L960 248 L0 248 Z" fill="#050D18" opacity="0.72"/>
-    <path d="M510 236 L548 164 L574 164 L598 236 Z" fill="#081626" opacity="0.8"/>
-    <path d="M842 236 L868 176 L916 176 L938 236 Z" fill="#081626" opacity="0.8"/>
+    <!-- Drifting Dust / Starfield -->
+    <circle cx="110" cy="74" r="1.3" fill="#70DDF4" opacity="0.45"><animate attributeName="cy" values="74;48;74" dur="14s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.18;0.45;0.18" dur="14s" begin="0.0s" repeatCount="indefinite"/></circle>
+    <circle cx="252" cy="118" r="1.0" fill="#70DDF4" opacity="0.35"><animate attributeName="cy" values="118;92;118" dur="18s" begin="2.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.14;0.35;0.14" dur="18s" begin="2.0s" repeatCount="indefinite"/></circle>
+    <circle cx="398" cy="66" r="1.2" fill="#70DDF4" opacity="0.42"><animate attributeName="cy" values="66;40;66" dur="16s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.17;0.42;0.17" dur="16s" begin="1.0s" repeatCount="indefinite"/></circle>
+    <circle cx="548" cy="142" r="0.9" fill="#70DDF4" opacity="0.3"><animate attributeName="cy" values="142;116;142" dur="20s" begin="3.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.12;0.30;0.12" dur="20s" begin="3.0s" repeatCount="indefinite"/></circle>
+    <circle cx="648" cy="86" r="1.4" fill="#70DDF4" opacity="0.5"><animate attributeName="cy" values="86;60;86" dur="15s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.20;0.50;0.20" dur="15s" begin="0.5s" repeatCount="indefinite"/></circle>
+    <circle cx="828" cy="112" r="1.1" fill="#70DDF4" opacity="0.4"><animate attributeName="cy" values="112;86;112" dur="17s" begin="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.16;0.40;0.16" dur="17s" begin="1.8s" repeatCount="indefinite"/></circle>
+    <circle cx="886" cy="166" r="1.0" fill="#70DDF4" opacity="0.32"><animate attributeName="cy" values="166;140;166" dur="19s" begin="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.13;0.32;0.13" dur="19s" begin="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="488" cy="92" r="0.8" fill="#70DDF4" opacity="0.28"><animate attributeName="cy" values="92;66;92" dur="22s" begin="4.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.11;0.28;0.11" dur="22s" begin="4.0s" repeatCount="indefinite"/></circle>
+    <circle cx="764" cy="58" r="1.2" fill="#70DDF4" opacity="0.48"><animate attributeName="cy" values="58;32;58" dur="13s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.19;0.48;0.19" dur="13s" begin="0.8s" repeatCount="indefinite"/></circle>
 
-    <!-- Volumetric Diagonal Light Beam -->
-    <polygon points="628,0 872,0 790,420 470,420" fill="url(#beam)"/>
+    <!-- Distant Architectural Horizon Silhouettes -->
+    <path d="M0 232 L130 232 L172 192 L248 192 L272 232 L442 232 L488 182 L560 182 L594 232 L960 232 L960 242 L0 242 Z" fill="#040C16" opacity="0.72"/>
 
-    <!-- 3D Perspective Floor Plane -->
-    <line x1="720" y1="236" x2="-120" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="-48" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="24" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="96" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="168" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="240" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="312" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="384" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="456" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="528" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="600" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="672" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="744" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="816" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="888" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="960" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="1032" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="1104" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="720" y1="236" x2="1176" y2="420" stroke="#355F7D" stroke-width="0.65" opacity="0.24"/>
-    <line x1="0" y1="237.8" x2="960" y2="237.8" stroke="#2AB8A8" stroke-width="0.6" opacity="0.08"/>
-    <line x1="0" y1="243.8" x2="960" y2="243.8" stroke="#2AB8A8" stroke-width="0.6" opacity="0.10"/>
-    <line x1="0" y1="254.3" x2="960" y2="254.3" stroke="#2AB8A8" stroke-width="0.6" opacity="0.12"/>
-    <line x1="0" y1="269.5" x2="960" y2="269.5" stroke="#2AB8A8" stroke-width="0.6" opacity="0.14"/>
-    <line x1="0" y1="289.5" x2="960" y2="289.5" stroke="#2AB8A8" stroke-width="0.6" opacity="0.17"/>
-    <line x1="0" y1="314.5" x2="960" y2="314.5" stroke="#2AB8A8" stroke-width="0.6" opacity="0.19"/>
-    <line x1="0" y1="344.5" x2="960" y2="344.5" stroke="#2AB8A8" stroke-width="0.6" opacity="0.21"/>
-    <line x1="0" y1="379.7" x2="960" y2="379.7" stroke="#2AB8A8" stroke-width="0.6" opacity="0.23"/>
-    <line x1="0" y1="420.0" x2="960" y2="420.0" stroke="#2AB8A8" stroke-width="0.6" opacity="0.25"/>
-    <line x1="0" y1="236" x2="960" y2="236" stroke="url(#horizonLine)" stroke-width="1.3"/>
-
-    <!-- Sculpted Isometric Monolith Insignia (simulated 3D centerpiece) -->
-    <g transform="translate(720, 178)">
-        <!-- Ambient shadow ellipse grounded on horizon plane -->
-        <ellipse cx="0" cy="76" rx="74" ry="12" fill="#02060C" opacity="0.65"/>
-        <!-- Subtle orbital arcs -->
-        <ellipse cx="0" cy="6" rx="116" ry="30" fill="none" stroke="#7DD3FC" stroke-width="0.9" opacity="0.42" transform="rotate(-14)"/>
-        <ellipse cx="0" cy="6" rx="134" ry="36" fill="none" stroke="#2AB8A8" stroke-width="0.7" stroke-dasharray="5 9" opacity="0.34" transform="rotate(12)"/>
-        <!-- 3D Isometric Cube Faces -->
-        <polygon points="0,-62 56,-30 0,2 -56,-30" fill="url(#facetTop)" stroke="#7DD3FC" stroke-width="0.9" stroke-opacity="0.7"/>
-        <polygon points="-56,-30 0,2 0,68 -56,36" fill="url(#facetL)" stroke="#355F7D" stroke-width="0.8"/>
-        <polygon points="0,2 56,-30 56,36 0,68" fill="url(#facetR)" stroke="#7DD3FC" stroke-width="0.8" stroke-opacity="0.5"/>
-        <!-- Crisp Insignia -->
-        <text x="0" y="-22" text-anchor="middle" class="mono-id">KG</text>
-        <!-- Subtle pulsing core beacon -->
-        <circle cx="0" cy="2" r="3" fill="#7DD3FC">
-            <animate attributeName="opacity" values="0.4;1;0.4" dur="3.4s" repeatCount="indefinite"/>
-        </circle>
+    <!-- Slowly Sweeping Volumetric Light Shaft -->
+    <g>
+        <animateTransform attributeName="transform" type="translate" values="-28,0;28,0;-28,0" dur="14s" repeatCount="indefinite"/>
+        <polygon points="618,0 872,0 786,410 470,410" fill="url(#beam)"/>
     </g>
 
-    <!-- Editorial Framing Strip -->
+    <!-- 3D Perspective Floor Grid -->
+    <line x1="720" y1="232" x2="-120" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="-44" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="32" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="108" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="184" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="260" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="336" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="412" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="488" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="564" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="640" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="716" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="792" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="868" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="944" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="1020" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="1096" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="720" y1="232" x2="1172" y2="410" stroke="#294656" stroke-width="0.7" opacity="0.34"/>
+    <line x1="0" y1="234.5" x2="960" y2="234.5" stroke="#3D777D" stroke-width="0.65" opacity="0.11"/>
+    <line x1="0" y1="242.4" x2="960" y2="242.4" stroke="#3D777D" stroke-width="0.65" opacity="0.14"/>
+    <line x1="0" y1="255.8" x2="960" y2="255.8" stroke="#3D777D" stroke-width="0.65" opacity="0.16"/>
+    <line x1="0" y1="275.0" x2="960" y2="275.0" stroke="#3D777D" stroke-width="0.65" opacity="0.19"/>
+    <line x1="0" y1="299.9" x2="960" y2="299.9" stroke="#3D777D" stroke-width="0.65" opacity="0.22"/>
+    <line x1="0" y1="330.7" x2="960" y2="330.7" stroke="#3D777D" stroke-width="0.65" opacity="0.24"/>
+    <line x1="0" y1="367.4" x2="960" y2="367.4" stroke="#3D777D" stroke-width="0.65" opacity="0.27"/>
+    <line x1="0" y1="410.0" x2="960" y2="410.0" stroke="#3D777D" stroke-width="0.65" opacity="0.30"/>
+    <line x1="0" y1="232" x2="960" y2="232" stroke="url(#horizonLine)" stroke-width="1.3"/>
+
+    <!-- Floating 3D Isometric Monolith -->
+    <g transform="translate(720, 174)">
+        <!-- Grounded ambient shadow -->
+        <ellipse cx="0" cy="76" rx="76" ry="12" fill="#02060B" opacity="0.65">
+            <animate attributeName="rx" values="76;64;76" dur="6.5s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="0.68;0.42;0.68" dur="6.5s" repeatCount="indefinite"/>
+        </ellipse>
+
+        <!-- Counter-rotating orbital rings -->
+        <g>
+            <animateTransform attributeName="transform" type="rotate" from="0 0 6" to="360 0 6" dur="36s" repeatCount="indefinite"/>
+            <ellipse cx="0" cy="6" rx="122" ry="30" fill="none" stroke="#70DDF4" stroke-width="0.9" stroke-dasharray="48 26" opacity="0.48" transform="rotate(-14 0 6)"/>
+        </g>
+        <g>
+            <animateTransform attributeName="transform" type="rotate" from="360 0 6" to="0 0 6" dur="44s" repeatCount="indefinite"/>
+            <ellipse cx="0" cy="6" rx="140" ry="36" fill="none" stroke="#8178C9" stroke-width="0.7" stroke-dasharray="6 11" opacity="0.38" transform="rotate(14 0 6)"/>
+        </g>
+
+        <!-- Hovering isometric prism -->
+        <g>
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="6.5s" repeatCount="indefinite"/>
+            <polygon points="0,-64 58,-31 0,2 -58,-31" fill="url(#facetTop)" stroke="#70DDF4" stroke-width="1" stroke-opacity="0.75"/>
+            <polygon points="-58,-31 0,2 0,68 -58,35" fill="url(#facetL)" stroke="#294656" stroke-width="0.8"/>
+            <polygon points="0,2 58,-31 58,35 0,68" fill="url(#facetR)" stroke="#70DDF4" stroke-width="0.8" stroke-opacity="0.5"/>
+            <text x="0" y="-23" text-anchor="middle" class="mono-id">KG</text>
+            <circle cx="0" cy="2" r="3.4" fill="#70DDF4">
+                <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+        </g>
+    </g>
+
+    <!-- Editorial Anchor Typography -->
     <text x="58" y="46" class="kicker">KAUSTAV1409  //  PORTFOLIO</text>
     <text x="902" y="46" text-anchor="end" class="coord">B.TECH CSE  ·  FULL-STACK</text>
 
-    <!-- Sculpted Film-Poster Identity -->
-    <text x="54" y="160" class="display">KAUSTAV</text>
-    <text x="54" y="226" class="display">GHOSH</text>
+    <text x="54" y="156" class="display">KAUSTAV</text>
+    <text x="54" y="222" class="display">GHOSH</text>
 
-    <!-- Grounded Recruiter Value Proposition -->
-    <text x="58" y="276" class="role">Computer Science Student  |  Full-Stack Developer</text>
-    <text x="58" y="305" class="tech">JAVA  ·  SPRING BOOT  ·  REACT  ·  POSTGRESQL  ·  AI / SECURITY</text>
-    <text x="58" y="338" class="statement">Designing reliable backend architectures and calm, thoughtful software products.</text>
+    <text x="58" y="272" class="role">Computer Science Student  |  Full-Stack Developer</text>
+    <text x="58" y="301" class="tech">JAVA  ·  SPRING BOOT  ·  REACT  ·  POSTGRESQL  ·  AI  ·  SECURITY</text>
+    <text x="58" y="334" class="stmt">“Engineering software with depth, intent, and reliability.”</text>
 
-    <!-- Bottom Cinema Coords -->
-    <text x="58" y="388" class="coord">FLAGSHIP: KHEYAL  ·  OPEN TO ENGINEERING ROLES</text>
-    <text x="902" y="388" text-anchor="end" class="coord">22.57° N  /  IN</text>
+    <text x="58" y="384" class="coord">FLAGSHIP: KHEYAL  ·  OPEN TO ROLES</text>
+    <text x="902" y="384" text-anchor="end" class="coord">22.57° N  /  IN</text>
 
-    <!-- Subtle Hairline Frame -->
-    <rect x="0.75" y="0.75" width="958.5" height="418.5" rx="18" fill="none" stroke="#1B3B54" stroke-width="1"/>
+    <!-- Seamless Bottom Fade Hairline -->
+    <line x1="0" y1="409" x2="960" y2="409" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>

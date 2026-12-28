@@ -1,14 +1,14 @@
 """
-Fetch the LAST PLAYED song from Spotify Web API using OAuth refresh token
-and render a minimal, premium cinematic music strip SVG.
+Fetch ONLY the last played song from Spotify Web API using OAuth refresh token
+and render a seamless minimal music strip SVG.
 
 EXACT DISPLAY REQUIREMENT:
     - Song title
     - Artist
     - Album artwork (if available)
-    - Spotify link (via clickable anchor in README.md)
+    - Clickable link to the song (in README.md)
 
-NO listening duration, NO progress bars, NO stats, NO track counts, NO history.
+NO duration, NO progress bars, NO stats, NO history, NO analytics.
 
 Outputs:
     data/spotify.json
@@ -101,7 +101,7 @@ def fetch_album_art_data_uri(url: str | None) -> str | None:
     if not url:
         return None
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Kaustav1409-Profile/3.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Kaustav1409-Profile/4.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
             ctype = resp.headers.get("Content-Type", "image/jpeg").split(";")[0]
             b64 = base64.b64encode(resp.read()).decode("ascii")
@@ -151,34 +151,32 @@ def render_standby() -> str:
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="Spotify — No recent playback available"
+    aria-label="Spotify — Standby"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#040A14"/>
-            <stop offset="100%" stop-color="#0B1A2B"/>
-        </linearGradient>
         <style>
-            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }}
-            .title {{ font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #94A3B8; }}
+            .kicker {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #3D777D; letter-spacing: 2.2px; }}
+            .title {{ font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #9AAEBB; }}
         </style>
     </defs>
-    <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
-    <text x="44" y="44" class="kicker">LAST PLAYED</text>
-    <text x="44" y="72" class="title">No recent Spotify playback available</text>
-    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
+    <text x="48" y="42" class="kicker">06  —  LAST PLAYED</text>
+    <text x="48" y="72" class="title">No recent Spotify playback available</text>
+    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
 '''
 
 
 def render_track_card(data: dict, art_uri: str | None = None) -> str:
     art_block = (
-        f'<image href="{art_uri}" x="24" y="20" width="72" height="72" clip-path="url(#artClip)" preserveAspectRatio="xMidYMid slice"/>'
+        f'<image href="{art_uri}" x="48" y="22" width="68" height="68" clip-path="url(#artClip)" preserveAspectRatio="xMidYMid slice"/>'
         if art_uri
         else (
-            '<rect x="24" y="20" width="72" height="72" rx="10" fill="#0B1C2E" stroke="#1B3B54" stroke-width="1"/>'
-            '<circle cx="60" cy="56" r="18" fill="none" stroke="#2AB8A8" stroke-width="1.3" opacity="0.8"/>'
-            '<circle cx="60" cy="56" r="5" fill="#2AB8A8" opacity="0.85"/>'
+            '<rect x="48" y="22" width="68" height="68" rx="10" fill="#0B1B2D" stroke="#294656" stroke-width="1"/>'
+            '<circle cx="82" cy="56" r="16" fill="none" stroke="#70DDF4" stroke-width="1.2" opacity="0.75">'
+            '<animate attributeName="r" values="14;18;14" dur="4s" repeatCount="indefinite"/>'
+            '</circle>'
+            '<circle cx="82" cy="56" r="4.5" fill="#70DDF4" opacity="0.85"/>'
         )
     )
 
@@ -194,29 +192,24 @@ def render_track_card(data: dict, art_uri: str | None = None) -> str:
     aria-label="Last played on Spotify: {track} by {artist}"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#040A14"/>
-            <stop offset="55%" stop-color="#081624"/>
-            <stop offset="100%" stop-color="#0D1F2D"/>
-        </linearGradient>
         <clipPath id="artClip">
-            <rect x="24" y="20" width="72" height="72" rx="10"/>
+            <rect x="48" y="22" width="68" height="68" rx="10"/>
         </clipPath>
         <style>
-            .kicker {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }}
-            .track {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 24px; font-weight: 700; fill: #F8FAFC; }}
-            .artist {{ font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14.5px; fill: #94A3B8; }}
-            .open {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #7DD3FC; letter-spacing: 1px; }}
+            .kicker {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #3D777D; letter-spacing: 2.2px; }}
+            .track {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 24px; font-weight: 700; fill: #EAF2F7; }}
+            .artist {{ font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 14px; fill: #9AAEBB; }}
+            .open {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #70DDF4; letter-spacing: 1px; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
     {art_block}
-    <text x="116" y="36" class="kicker">LAST PLAYED  ·  SPOTIFY</text>
-    <text x="116" y="64" class="track">{track}</text>
-    <text x="116" y="88" class="artist">{artist}</text>
-    <text x="{WIDTH - 36}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
-    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
+    <text x="136" y="38" class="kicker">06  —  LAST PLAYED</text>
+    <text x="136" y="66" class="track">{track}</text>
+    <text x="136" y="90" class="artist">{artist}</text>
+    <text x="{WIDTH - 48}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
+    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
 '''
 
@@ -236,7 +229,7 @@ def main() -> None:
             print(f"Spotify secrets not set; rendered cached track: {cached.get('track')}")
         else:
             SVG_FILE.write_text(render_standby(), encoding="utf-8")
-            print("Spotify secrets not configured; generated inactive spotify.svg")
+            print("Spotify secrets not configured; generated standby spotify.svg")
         return
 
     try:
@@ -255,7 +248,7 @@ def main() -> None:
             print(f"Warning: Spotify fetch failed ({exc}); kept cached track.")
         else:
             SVG_FILE.write_text(render_standby(), encoding="utf-8")
-            print(f"Warning: Spotify fetch failed ({exc}); rendered inactive state.")
+            print(f"Warning: Spotify fetch failed ({exc}); rendered standby state.")
 
 
 if __name__ == "__main__":

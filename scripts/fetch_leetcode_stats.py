@@ -1,10 +1,11 @@
 """
-Fetch real LeetCode profile statistics for kaustav1409 and render an
-ULTRA-MINIMAL card showing ONLY:
+Fetch real LeetCode stats for kaustav1409 and render a seamless minimal strip
+showing ONLY:
 
-    Questions Solved / Total Questions Available   (e.g. 35 / 4,156)
+    35 / 4,156
+    Questions Solved / Total Questions Available
 
-No breakdown, no rank, no rating, no percentages, no charts, no progress bars.
+No breakdown, rank, rating, percentages, charts, or progress bars.
 
 Outputs:
     data/leetcode_stats.json
@@ -66,7 +67,7 @@ def escape_xml(value: object) -> str:
 def fetch_leetcode(username: str) -> dict:
     headers = {
         "Content-Type": "application/json",
-        "User-Agent": "Mozilla/5.0 (compatible; Kaustav1409-Profile/3.0)",
+        "User-Agent": "Mozilla/5.0 (compatible; Kaustav1409-Profile/4.0)",
         "Referer": f"https://leetcode.com/u/{username}/",
     }
     body = json.dumps({"query": QUERY, "variables": {"username": username}}).encode("utf-8")
@@ -115,38 +116,31 @@ def render_card(data: dict | None, stale: bool = False) -> str:
         total_q = int(data.get("total_questions", 0))
         display_text = f"{solved:,} / {total_q:,}" if total_q else f"{solved:,}"
 
-    aria = f"LeetCode problems solved: {display_text}"
     return f'''<svg
     xmlns="http://www.w3.org/2000/svg"
     width="{WIDTH}"
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="{escape_xml(aria)}"
+    aria-label="LeetCode Questions Solved / Total Questions Available: {escape_xml(display_text)}"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#040A14"/>
-            <stop offset="50%" stop-color="#081523"/>
-            <stop offset="100%" stop-color="#0C1829"/>
-        </linearGradient>
         <style>
-            .kicker {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #7DD3FC; letter-spacing: 2px; }}
-            .sub {{ font-family: "Manrope", "Segoe UI", sans-serif; font-size: 13.5px; fill: #94A3B8; }}
-            .metric {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 40px; font-weight: 800; fill: #F8FAFC; letter-spacing: -0.5px; }}
+            .kicker {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 2.2px; }}
+            .sub {{ font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 13.5px; fill: #9AAEBB; }}
+            .metric {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 42px; font-weight: 800; fill: #EAF2F7; letter-spacing: -0.5px; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
-    <text x="44" y="44" class="kicker">LEETCODE</text>
-    <text x="44" y="70" class="sub">Questions Solved / Total Questions Available</text>
-    <text x="{WIDTH - 44}" y="66" text-anchor="end" class="metric">{escape_xml(display_text)}</text>
-    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
+    <text x="48" y="42" class="kicker">05  —  LEETCODE</text>
+    <text x="48" y="70" class="sub">Questions Solved / Total Questions Available</text>
+    <text x="{WIDTH - 48}" y="68" text-anchor="end" class="metric">{escape_xml(display_text)}</text>
+    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
 '''
 
 
-# Compatibility aliases
 def render_pending(username: str = DEFAULT_USERNAME) -> str:
     return render_card(None, stale=False)
 
