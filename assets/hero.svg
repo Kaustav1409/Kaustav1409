@@ -1,83 +1,114 @@
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="960"
-    height="380"
-    viewBox="0 0 960 380"
+    height="386"
+    viewBox="0 0 960 386"
     role="img"
-    aria-label="Kaustav Ghosh — Computer Science Student and Full-Stack Developer"
+    aria-label="Kaustav Ghosh — Computer Science Student | Full-Stack Developer"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#040A13"/>
-            <stop offset="52%" stop-color="#06111F"/>
-            <stop offset="100%" stop-color="#0B1C2F"/>
+        <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#030811"/>
+            <stop offset="56%" stop-color="#06111F"/>
+            <stop offset="100%" stop-color="#0B1B2D"/>
         </linearGradient>
 
-        <radialGradient id="topRightLight" cx="80%" cy="28%" r="54%">
+        <radialGradient id="centerDome" cx="50%" cy="54%" r="50%">
             <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.22"/>
-            <stop offset="35%" stop-color="#3D777D" stop-opacity="0.12"/>
+            <stop offset="38%" stop-color="#3D777D" stop-opacity="0.14"/>
+            <stop offset="72%" stop-color="#294656" stop-opacity="0.06"/>
             <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </radialGradient>
 
-        <radialGradient id="warmTouch" cx="86%" cy="72%" r="36%">
-            <stop offset="0%" stop-color="#E7A18F" stop-opacity="0.10"/>
-            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
-        </radialGradient>
-
-        <radialGradient id="violetTouch" cx="14%" cy="18%" r="45%">
-            <stop offset="0%" stop-color="#8178C9" stop-opacity="0.11"/>
+        <radialGradient id="violetEdge" cx="50%" cy="18%" r="48%">
+            <stop offset="0%" stop-color="#8178C9" stop-opacity="0.10"/>
             <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </radialGradient>
 
         <linearGradient id="wordmark" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="60%" stop-color="#EAF2F7"/>
-            <stop offset="100%" stop-color="#8CA4B4"/>
+            <stop offset="56%" stop-color="#EAF2F7"/>
+            <stop offset="100%" stop-color="#8EA5B5"/>
+        </linearGradient>
+
+        <linearGradient id="horizonGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#294656" stop-opacity="0"/>
+            <stop offset="30%" stop-color="#3D777D" stop-opacity="0.5"/>
+            <stop offset="50%" stop-color="#70DDF4" stop-opacity="0.92"/>
+            <stop offset="70%" stop-color="#3D777D" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#294656" stop-opacity="0"/>
         </linearGradient>
 
         <style>
-            .kicker { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 3px; }
-            .display { font-family: "Syne", "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 74px; font-weight: 800; fill: url(#wordmark); letter-spacing: -1.8px; }
-            .role { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 17.5px; font-weight: 500; fill: #EAF2F7; }
-            .tech { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #70DDF4; letter-spacing: 1.5px; }
+            .kicker { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 3.4px; }
+            .display { font-family: "Syne", "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 76px; font-weight: 800; fill: url(#wordmark); letter-spacing: 3px; }
+            .role { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 18px; font-weight: 500; fill: #EAF2F7; letter-spacing: 0.4px; }
+            .focus { font-family: "IBM Plex Mono", "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 2px; }
             .stmt { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 14px; font-style: italic; fill: #9AAEBB; }
-            .coord { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 9.5px; fill: #6B8293; letter-spacing: 1.5px; }
+            .coord { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 9.5px; fill: #6B8293; letter-spacing: 1.6px; }
         </style>
     </defs>
 
-    <!-- Atmospheric Midnight Canvas -->
-    <rect width="960" height="380" fill="url(#bg)"/>
-    <rect width="960" height="380" fill="url(#topRightLight)"/>
-    <rect width="960" height="380" fill="url(#warmTouch)"/>
-    <rect width="960" height="380" fill="url(#violetTouch)"/>
+    <!-- Atmospheric Background -->
+    <rect width="960" height="386" fill="url(#sky)"/>
+    <rect width="960" height="386" fill="url(#centerDome)"/>
+    <rect width="960" height="386" fill="url(#violetEdge)"/>
 
-    <!-- Abstract Layered Signal-Wave Architecture (depth + gentle ambient motion) -->
-    <g><animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="12s" repeatCount="indefinite"/><path d="M -40 310 C 210 190, 440 360, 690 150 C 810 50, 910 110, 1010 40" fill="none" stroke="#294656" stroke-width="1.2" opacity="0.35"/></g>
-    <g><animateTransform attributeName="transform" type="translate" values="0,0;0,-8;0,0" dur="10s" repeatCount="indefinite"/><path d="M -40 288 C 230 165, 450 335, 705 130 C 820 38, 920 96, 1010 30" fill="none" stroke="#3D777D" stroke-width="1.3" opacity="0.42"/></g>
-    <g><animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="11s" repeatCount="indefinite"/><path d="M -40 264 C 245 140, 465 305, 720 112 C 835 28, 930 82, 1010 18" fill="none" stroke="#70DDF4" stroke-width="1.4" opacity="0.55"/></g>
-    <g><animateTransform attributeName="transform" type="translate" values="0,0;0,6;0,0" dur="14s" repeatCount="indefinite"/><path d="M -40 334 C 200 220, 435 385, 675 182 C 805 72, 905 132, 1010 68" fill="none" stroke="#8178C9" stroke-width="1.0" opacity="0.28"/></g>
-    <g><animateTransform attributeName="transform" type="translate" values="0,0;0,5;0,0" dur="16s" repeatCount="indefinite"/><path d="M -40 356 C 210 250, 440 400, 685 212 C 815 102, 915 156, 1010 96" fill="none" stroke="#E7A18F" stroke-width="0.85" opacity="0.22"/></g>
-    <circle cx="690" cy="150" r="3.2" fill="#70DDF4" opacity="0.88"><animate attributeName="opacity" values="0.38;1;0.38" dur="4.2s" repeatCount="indefinite"/></circle>
-    <circle cx="720" cy="112" r="4.0" fill="#EAF2F7" opacity="0.88"><animate attributeName="opacity" values="0.38;1;0.38" dur="3.6s" repeatCount="indefinite"/></circle>
-    <circle cx="820" cy="74" r="2.6" fill="#8178C9" opacity="0.88"><animate attributeName="opacity" values="0.38;1;0.38" dur="5.0s" repeatCount="indefinite"/></circle>
-    <circle cx="560" cy="214" r="2.5" fill="#3D777D" opacity="0.88"><animate attributeName="opacity" values="0.38;1;0.38" dur="4.8s" repeatCount="indefinite"/></circle>
-    <circle cx="868" cy="128" r="2.4" fill="#E7A18F" opacity="0.88"><animate attributeName="opacity" values="0.38;1;0.38" dur="5.4s" repeatCount="indefinite"/></circle>
+    <!-- Subtle Sweeping Orbital Arcs Framing the Centered Name -->
+    <ellipse cx="480" cy="178" rx="410" ry="96" fill="none" stroke="#294656" stroke-width="0.9" opacity="0.48"/>
+    <ellipse cx="480" cy="178" rx="340" ry="74" fill="none" stroke="#70DDF4" stroke-width="0.9" stroke-dasharray="60 32" opacity="0.34">
+        <animate attributeName="stroke-dashoffset" values="0;184" dur="22s" repeatCount="indefinite"/>
+    </ellipse>
 
-    <!-- Subtle Editorial Top Line -->
-    <text x="54" y="46" class="kicker">KAUSTAV1409  //  PORTFOLIO</text>
-    <text x="906" y="46" text-anchor="end" class="coord">B.TECH CSE  ·  FULL-STACK</text>
+    <!-- Receding Perspective Floor Plane -->
+    <line x1="480" y1="218" x2="-304" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="-192" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="-80" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="32" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="144" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="256" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="368" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="480" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="592" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="704" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="816" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="928" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="1040" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="1152" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="480" y1="218" x2="1264" y2="386" stroke="#294656" stroke-width="0.65" opacity="0.28"/>
+    <line x1="0" y1="221.1" x2="960" y2="221.1" stroke="#3D777D" stroke-width="0.6" opacity="0.09"/>
+    <line x1="0" y1="230.9" x2="960" y2="230.9" stroke="#3D777D" stroke-width="0.6" opacity="0.12"/>
+    <line x1="0" y1="247.6" x2="960" y2="247.6" stroke="#3D777D" stroke-width="0.6" opacity="0.15"/>
+    <line x1="0" y1="271.3" x2="960" y2="271.3" stroke="#3D777D" stroke-width="0.6" opacity="0.17"/>
+    <line x1="0" y1="302.3" x2="960" y2="302.3" stroke="#3D777D" stroke-width="0.6" opacity="0.20"/>
+    <line x1="0" y1="340.5" x2="960" y2="340.5" stroke="#3D777D" stroke-width="0.6" opacity="0.23"/>
+    <line x1="0" y1="386.0" x2="960" y2="386.0" stroke="#3D777D" stroke-width="0.6" opacity="0.26"/>
+    <line x1="0" y1="218" x2="960" y2="218" stroke="url(#horizonGlow)" stroke-width="1.3"/>
 
-    <!-- Monumental Wordmark -->
-    <text x="50" y="152" class="display">KAUSTAV</text>
-    <text x="50" y="218" class="display">GHOSH</text>
+    <!-- Ambient Drifting Particles -->
+    <circle cx="118" cy="72" r="1.2" fill="#70DDF4" opacity="0.45"><animate attributeName="cy" values="72;48;72" dur="14s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.16;0.45;0.16" dur="14s" begin="0.0s" repeatCount="indefinite"/></circle>
+    <circle cx="246" cy="128" r="1.0" fill="#70DDF4" opacity="0.34"><animate attributeName="cy" values="128;104;128" dur="18s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.12;0.34;0.12" dur="18s" begin="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="366" cy="62" r="1.1" fill="#70DDF4" opacity="0.42"><animate attributeName="cy" values="62;38;62" dur="15s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.15;0.42;0.15" dur="15s" begin="0.7s" repeatCount="indefinite"/></circle>
+    <circle cx="594" cy="58" r="1.3" fill="#70DDF4" opacity="0.48"><animate attributeName="cy" values="58;34;58" dur="16s" begin="2.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.17;0.48;0.17" dur="16s" begin="2.1s" repeatCount="indefinite"/></circle>
+    <circle cx="718" cy="134" r="1.0" fill="#70DDF4" opacity="0.36"><animate attributeName="cy" values="134;110;134" dur="19s" begin="1.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.13;0.36;0.13" dur="19s" begin="1.0s" repeatCount="indefinite"/></circle>
+    <circle cx="842" cy="76" r="1.2" fill="#70DDF4" opacity="0.44"><animate attributeName="cy" values="76;52;76" dur="15s" begin="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.15;0.44;0.15" dur="15s" begin="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="164" cy="192" r="0.9" fill="#70DDF4" opacity="0.28"><animate attributeName="cy" values="192;168;192" dur="17s" begin="3.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.10;0.28;0.10" dur="17s" begin="3.0s" repeatCount="indefinite"/></circle>
+    <circle cx="796" cy="186" r="0.9" fill="#70DDF4" opacity="0.3"><animate attributeName="cy" values="186;162;186" dur="18s" begin="0.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.10;0.30;0.10" dur="18s" begin="0.4s" repeatCount="indefinite"/></circle>
 
-    <!-- Recruiter-First Positioning -->
-    <text x="54" y="268" class="role">Computer Science Student  |  Full-Stack Developer</text>
-    <text x="54" y="297" class="tech">JAVA  ·  SPRING BOOT  ·  REACT  ·  POSTGRESQL  ·  AI  ·  SECURITY</text>
-    <text x="54" y="330" class="stmt">“Engineering software with depth, intent, and reliability.”</text>
+    <!-- Top Centered Kicker -->
+    <text x="480" y="72" text-anchor="middle" class="kicker">CYBER DECK  //  DEVELOPER UNIVERSE</text>
 
-    <text x="54" y="362" class="coord">FLAGSHIP: KHEYAL  ·  22.57° N / IN</text>
+    <!-- Monumental CENTER-ALIGNED Name -->
+    <text x="480" y="180" text-anchor="middle" class="display">KAUSTAV GHOSH</text>
 
-    <!-- Seamless Bottom Divider -->
-    <line x1="0" y1="379" x2="960" y2="379" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <!-- Crisp Centered Role & Identity -->
+    <text x="480" y="252" text-anchor="middle" class="role">Computer Science Student  |  Full-Stack Developer</text>
+    <text x="480" y="284" text-anchor="middle" class="focus">JAVA  ·  SPRING BOOT  ·  REACT  ·  POSTGRESQL</text>
+    <text x="480" y="318" text-anchor="middle" class="stmt">“Engineering software with depth, intent, and reliability.”</text>
+
+    <!-- Subtle Bottom Anchors -->
+    <text x="52" y="362" class="coord">@KAUSTAV1409</text>
+    <text x="908" y="362" text-anchor="end" class="coord">B.TECH CSE  ·  22.57° N / IN</text>
+
+    <line x1="0" y1="385" x2="960" y2="385" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>

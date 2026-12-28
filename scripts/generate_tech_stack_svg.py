@@ -45,7 +45,7 @@ ICONS: dict[str, tuple[str, str]] = {
     "VS Code": ("#38BDF8", '<path d="M17.6 3.2L20.5 4.6v14.8l-2.9 1.4-7.9-7.2-4.2 3.2-1.9-.9V8.1l1.9-.9 4.2 3.2 7.9-7.2zm0 3.6L11.8 12l5.8 5.2V6.8z"/>'),
 }
 
-CORE_SET = {"Java", "Spring Boot", "React", "Next.js", "Node.js", "PostgreSQL"}
+CORE_SET = {"Java", "Spring Boot", "React", "PostgreSQL"}
 
 BANDS: list[tuple[str, str, list[str], int]] = [
     ("Frontend", "#70DDF4", ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Vite"], 94),
