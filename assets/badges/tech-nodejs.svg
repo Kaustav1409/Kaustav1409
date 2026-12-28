@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="114" height="32" viewBox="0 0 114 32" role="img" aria-label="Node.js">
+  <title>Node.js</title>
+  <clipPath id="r"><rect width="114" height="32" rx="6"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="34" height="32" fill="#17161D"/>
+    <rect x="34" width="80" height="32" fill="#192622"/>
+    <rect x="34" y="0" width="2" height="32" fill="#6EE7B7" opacity="0.85"/>
+    <rect x="34" y="30" width="80" height="2" fill="#6EE7B7"/>
+    <g transform="translate(8, 7) scale(0.75)" fill="#6EE7B7"><path fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linejoin="round" d="M12 2.5l8 4.6v9.8L12 21.5l-8-4.6V7.1z"/><text x="12" y="15" text-anchor="middle" font-family="monospace" font-size="7.5" font-weight="800" fill="#6EE7B7">JS</text></g>
+    <text x="74.0" y="20.2" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#F6F3EE">NODE.JS</text>
+  </g>
+  <rect x="0.6" y="0.6" width="112.8" height="30.8" rx="6" fill="none" stroke="#322E3F" stroke-width="1.2"/>
+</svg>

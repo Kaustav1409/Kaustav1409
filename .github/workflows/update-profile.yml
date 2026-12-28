@@ -53,11 +53,9 @@ jobs:
 
       - name: Regenerate profile SVGs
         run: |
-          python scripts/generate_contributions_svg.py
-          python scripts/generate_activity_svg.py
-          python scripts/generate_tech_stack_svg.py
+          python scripts/generate_stats_cards.py
+          python scripts/generate_badges.py
           python scripts/generate_kheyal_card.py
-          python scripts/generate_about_svg.py
           python scripts/generate_hero_svg.py
           python scripts/generate_footer_svg.py
 

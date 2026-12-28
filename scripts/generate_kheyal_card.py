@@ -1,9 +1,11 @@
 """
-Generate high-visibility sapphire-cobalt & mint-teal 3D Kheyal Showcase SVG.
+Generate clean Aurora Obsidian Featured Project card for Kheyal (sole featured project).
 
-Features vibrant #1D6BFF -> #2CE0B8 duotone CTA button (matching user theme
-reference), crisp pure-white bold multi-font hierarchy, and hovering holographic
-product artifact above the real 3D hexagonal pedestal.
+All details verified from https://github.com/Kaustav1409/Kheyal:
+  - Tagline: "Socho. Plan karo. Kar dikhao."
+  - Supporting line: "Plan Smart. Move Forward."
+  - Stack: Next.js 14, React 18, TypeScript, Express, PostgreSQL 18
+  - Flutter mobile client honestly labeled "in development".
 
 Output:
     assets/projects/kheyal.svg
@@ -11,169 +13,93 @@ Output:
 
 from __future__ import annotations
 
-import base64
-from dataclasses import dataclass
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-RENDER_FILE = ROOT / "assets" / "renders" / "kheyal_stage.jpg"
-OUTPUT_DIR = ROOT / "assets" / "projects"
+OUTPUT_FILE = ROOT / "assets" / "projects" / "kheyal.svg"
 
 WIDTH = 960
-HEIGHT = 480
+HEIGHT = 210
 
 
-@dataclass(frozen=True)
-class ProjectSpec:
-    slug: str
-    index_label: str
-    title: str
-    tagline: str
-    description: str
-    highlights: tuple[str, ...]
-    stack: str
-    repo_label: str
-    status_note: str | None = None
-
-
-PROJECTS: tuple[ProjectSpec, ...] = (
-    ProjectSpec(
-        slug="kheyal",
-        index_label="FLAGSHIP PROJECT  //  01",
-        title="KHEYAL",
-        tagline="“Socho. Plan karo. Kar dikhao.”",
-        description="A calm, intelligent student workspace for turning deadlines into actionable priorities.",
-        highlights=(
-            "Natural-language task capture",
-            "Priority-driven task surfacing",
-            "Smart deadline planning",
-            "Full-stack web &amp; PostgreSQL core",
-        ),
-        stack="NEXT.JS 14  ·  REACT 18  ·  TYPESCRIPT  ·  EXPRESS  ·  POSTGRESQL 18",
-        repo_label="EXPLORE PROJECT  ↗",
-        status_note="Flutter mobile client · in development",
-    ),
-)
-
-
-def load_stage_uri() -> str:
-    return f"data:image/jpeg;base64,{base64.b64encode(RENDER_FILE.read_bytes()).decode('ascii')}"
-
-
-def render_project_svg(project: ProjectSpec, bg_uri: str) -> str:
-    highlights_markup = "\n    ".join(
-        f'<circle cx="74" cy="{272 + i * 26}" r="3.2" fill="#2CE0B8"/>'
-        f'<text x="86" y="{277 + i * 26}" class="feat">{line}</text>'
-        for i, line in enumerate(project.highlights)
-    )
-    status_markup = (
-        f'<circle cx="74" cy="444" r="3.5" fill="#FF9F5A"/>'
-        f'<text x="86" y="448" class="status">{project.status_note}</text>'
-        if project.status_note
-        else ""
-    )
-
+def generate_svg() -> str:
     return f'''<svg
     xmlns="http://www.w3.org/2000/svg"
     width="{WIDTH}"
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="{project.title} — {project.description}"
+    aria-label="Kheyal — Socho. Plan karo. Kar dikhao. Student workspace project card"
 >
     <defs>
-        <clipPath id="cardClip">
-            <rect x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" rx="18"/>
-        </clipPath>
-
-        <linearGradient id="duotone" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#1D6BFF"/>
-            <stop offset="100%" stop-color="#2CE0B8"/>
+        <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#17161D"/>
+            <stop offset="100%" stop-color="#12141A"/>
         </linearGradient>
-
-        <linearGradient id="sapphireTint" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#124BE5" stop-opacity="0.24"/>
-            <stop offset="100%" stop-color="#2CE0B8" stop-opacity="0.08"/>
+        <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F08A5D"/>
+            <stop offset="100%" stop-color="#FFB07C"/>
         </linearGradient>
-
-        <linearGradient id="leftScrim" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#050C24" stop-opacity="0.95"/>
-            <stop offset="56%" stop-color="#050C24" stop-opacity="0.68"/>
-            <stop offset="100%" stop-color="#050C24" stop-opacity="0"/>
-        </linearGradient>
-
-        <linearGradient id="holoGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#133163" stop-opacity="0.82"/>
-            <stop offset="100%" stop-color="#07122E" stop-opacity="0.92"/>
-        </linearGradient>
-
+        <radialGradient id="kGlow" cx="88%" cy="32%" r="45%">
+            <stop offset="0%" stop-color="#4FD1C5" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#17161D" stop-opacity="0"/>
+        </radialGradient>
         <style>
-            .idx {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.2px; }}
-            .title {{ font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 72px; font-weight: 900; fill: #FFFFFF; letter-spacing: 1.5px; }}
-            .tagline {{ font-family: Georgia, "Times New Roman", serif; font-size: 20px; font-weight: 700; font-style: italic; fill: #5CA9FF; }}
-            .desc {{ font-family: "Sora", "Outfit", "Segoe UI", sans-serif; font-size: 14.5px; font-weight: 600; fill: #DCEBFF; }}
-            .feat {{ font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }}
-            .stack {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 0.9px; }}
-            .cta {{ font-family: "Sora", "Space Grotesk", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 800; fill: #FFFFFF; letter-spacing: 1px; }}
-            .status {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #C8DCF2; }}
-            .holo-k {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 9.5px; font-weight: 800; fill: #2CE0B8; letter-spacing: 1.4px; }}
-            .holo-t {{ font-family: "Syne", "Arial Black", "Segoe UI", sans-serif; font-size: 32px; font-weight: 900; fill: #FFFFFF; letter-spacing: 1px; }}
-            .holo-s {{ font-family: Georgia, "Times New Roman", serif; font-size: 12.5px; font-weight: 700; font-style: italic; fill: #CBE2FF; }}
+            .eyebrow {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #4FD1C5; letter-spacing: 2px; }}
+            .title {{ font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; font-size: 30px; font-weight: 800; fill: #F6F3EE; letter-spacing: 0.4px; }}
+            .tagline {{ font-family: Georgia, "Times New Roman", serif; font-size: 15px; font-style: italic; font-weight: 700; fill: #FFB07C; }}
+            .desc {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 13.5px; fill: #B8B3C4; }}
+            .meta {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #868096; letter-spacing: 0.6px; }}
+            .cta {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 800; fill: #14131A; letter-spacing: 0.8px; }}
+            .status {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #B8B3C4; }}
+            .mini-k {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 18px; font-weight: 800; fill: #F6F3EE; letter-spacing: 1px; }}
+            .mini-s {{ font-family: Georgia, serif; font-size: 11.5px; font-style: italic; fill: #4FD1C5; }}
+            .mini-item {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 11.5px; fill: #D6D3E0; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#050C24"/>
-    <image href="{bg_uri}" x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cardClip)"/>
-    <rect x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" rx="18" fill="url(#sapphireTint)"/>
-    <rect x="36" y="18" width="560" height="{HEIGHT - 36}" rx="18" fill="url(#leftScrim)"/>
-    <rect x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" rx="18" fill="none" stroke="url(#duotone)" stroke-width="1.6" stroke-opacity="0.82"/>
+    <rect x="0.8" y="0.8" width="{WIDTH - 1.6}" height="{HEIGHT - 1.6}" rx="12" fill="url(#cardBg)" stroke="#2B2836" stroke-width="1.4"/>
+    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="12" fill="url(#kGlow)"/>
+    <rect x="0.8" y="28" width="4" height="{HEIGHT - 56}" rx="2" fill="#F08A5D"/>
 
-    <!-- Left High-Visibility Bold Editorial Copy (wrapped safely before x=500) -->
-    <text x="68" y="62" class="idx">{project.index_label}</text>
-    <text x="64" y="136" class="title">{project.title}</text>
-    <text x="68" y="170" class="tagline">{project.tagline}</text>
-    <text x="68" y="206" class="desc">A calm, intelligent student workspace for turning</text>
-    <text x="68" y="228" class="desc">deadlines into actionable priorities.</text>
+    <!-- Left: project details -->
+    <text x="34" y="38" class="eyebrow">FLAGSHIP PROJECT  &#xB7;  01</text>
+    <text x="34" y="76" class="title">Kheyal</text>
+    <text x="150" y="74" class="tagline">&#x201C;Socho. Plan karo. Kar dikhao.&#x201D;</text>
+    <text x="34" y="106" class="desc">A calm, intelligent student workspace for turning deadlines into actionable priorities.</text>
 
-    {highlights_markup}
+    <text x="34" y="132" class="desc">&#x2022;  Natural-language task capture  &#xB7;  Slack-based &#x201C;Do This Next&#x201D; ranking  &#xB7;  Web Push reminders</text>
+    <text x="34" y="156" class="meta">NEXT.JS 14  &#xB7;  REACT 18  &#xB7;  TYPESCRIPT  &#xB7;  EXPRESS  &#xB7;  POSTGRESQL 18</text>
 
-    <text x="68" y="382" class="stack">{project.stack}</text>
-    <rect x="68" y="398" width="224" height="34" rx="6" fill="url(#duotone)"/>
-    <text x="180" y="420" text-anchor="middle" class="cta">{project.repo_label}</text>
-    {status_markup}
+    <rect x="34" y="168" width="174" height="28" rx="6" fill="url(#ctaGrad)"/>
+    <text x="121" y="186" text-anchor="middle" class="cta">VIEW REPOSITORY  &#x2197;</text>
 
-    <!-- Hovering Holographic Artifact inside the Spotlight Beam -->
-    <g transform="translate(566, 128)">
-        <g>
-            <animateTransform attributeName="transform" type="translate" values="0,0;0,-12;0,0" dur="5.8s" repeatCount="indefinite"/>
-            <g transform="translate(18, -14) rotate(3)">
-                <rect width="234" height="172" rx="14" fill="#0B1E45" stroke="#2CE0B8" stroke-width="1" opacity="0.48"/>
-            </g>
-            <g transform="rotate(-2)">
-                <rect width="238" height="176" rx="14" fill="url(#holoGlass)" stroke="#19D9FF" stroke-width="1.6"/>
-                <line x1="20" y1="22" x2="218" y2="22" stroke="url(#duotone)" stroke-width="2"/>
-                <text x="22" y="46" class="holo-k">HOLOGRAPHIC ARTIFACT // 01</text>
-                <text x="22" y="96" class="holo-t">KHEYAL</text>
-                <text x="22" y="120" class="holo-s">Plan Smart. Move Forward.</text>
-                <rect x="22" y="138" width="152" height="5" rx="2.5" fill="url(#duotone)"/>
-                <rect x="22" y="152" width="104" height="4" rx="2" fill="#FF9F5A" opacity="0.9"/>
-            </g>
-        </g>
+    <circle cx="228" cy="182" r="4" fill="#F08A5D"/>
+    <text x="238" y="186" class="status">Flutter mobile client &#xB7; in development</text>
+
+    <!-- Right: minimal preview tile -->
+    <g transform="translate(652, 26)">
+        <rect width="274" height="158" rx="10" fill="#101014" stroke="#322E3F" stroke-width="1.2"/>
+        <rect x="18" y="18" width="238" height="3" rx="1.5" fill="#4FD1C5" opacity="0.7"/>
+        <text x="18" y="48" class="mini-k">KHEYAL</text>
+        <text x="18" y="68" class="mini-s">Plan Smart. Move Forward.</text>
+        <line x1="18" y1="84" x2="256" y2="84" stroke="#2B2836" stroke-width="1"/>
+        <circle cx="24" cy="104" r="3" fill="#F08A5D"/>
+        <text x="36" y="108" class="mini-item">Natural-language capture</text>
+        <circle cx="24" cy="126" r="3" fill="#4FD1C5"/>
+        <text x="36" y="130" class="mini-item">Smart deadline reminders</text>
+        <circle cx="24" cy="148" r="3" fill="#A78BFA"/>
+        <text x="36" y="152" class="mini-item">Full-stack &amp; PostgreSQL core</text>
     </g>
-
-    <line x1="0" y1="{HEIGHT - 1}" x2="{WIDTH}" y2="{HEIGHT - 1}" stroke="url(#duotone)" stroke-width="1.4" opacity="0.75"/>
 </svg>
 '''
 
 
 def main() -> None:
-    bg_uri = load_stage_uri()
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    for project in PROJECTS:
-        out_path = OUTPUT_DIR / f"{project.slug}.svg"
-        out_path.write_text(render_project_svg(project, bg_uri), encoding="utf-8")
-        print(f"Generated bold sapphire-mint Kheyal SVG: {out_path}")
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(generate_svg(), encoding="utf-8")
+    print(f"Generated Aurora Obsidian Kheyal card SVG: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

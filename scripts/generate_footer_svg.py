@@ -1,5 +1,5 @@
 """
-Generate CYBER DECK 4.0 high-energy cobalt closing frame SVG.
+Generate compact Aurora Obsidian closing bar SVG.
 
 Output:
     assets/footer.svg
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "assets" / "footer.svg"
 
 WIDTH = 960
-HEIGHT = 116
+HEIGHT = 64
 
 
 def generate_svg() -> str:
@@ -27,25 +27,19 @@ def generate_svg() -> str:
     aria-label="Build with intent — Kaustav Ghosh"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#050C24"/>
-            <stop offset="100%" stop-color="#0C2254"/>
+        <linearGradient id="lineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#101014"/>
+            <stop offset="30%" stop-color="#F08A5D"/>
+            <stop offset="70%" stop-color="#4FD1C5"/>
+            <stop offset="100%" stop-color="#101014"/>
         </linearGradient>
-        <radialGradient id="cobaltGlow" cx="50%" cy="100%" r="55%">
-            <stop offset="0%" stop-color="#2CE0B8" stop-opacity="0.30"/>
-            <stop offset="55%" stop-color="#1D6BFF" stop-opacity="0.20"/>
-            <stop offset="100%" stop-color="#050C24" stop-opacity="0"/>
-        </radialGradient>
         <style>
-            .title {{ font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 26px; font-weight: 900; fill: #FFFFFF; letter-spacing: 6px; }}
-            .sub {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.4px; }}
+            .txt {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #868096; letter-spacing: 2.2px; }}
         </style>
     </defs>
-
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bg)"/>
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#cobaltGlow)"/>
-    <text x="{WIDTH / 2:.0f}" y="52" text-anchor="middle" class="title">BUILD WITH INTENT.</text>
-    <text x="{WIDTH / 2:.0f}" y="80" text-anchor="middle" class="sub">KAUSTAV GHOSH  ·  @KAUSTAV1409</text>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="transparent"/>
+    <line x1="60" y1="16" x2="{WIDTH - 60}" y2="16" stroke="url(#lineGrad)" stroke-width="1.3" opacity="0.8"/>
+    <text x="{WIDTH / 2:.0f}" y="42" text-anchor="middle" class="txt">BUILD WITH INTENT  &#xB7;  KAUSTAV GHOSH  &#xB7;  @KAUSTAV1409</text>
 </svg>
 '''
 
@@ -53,7 +47,7 @@ def generate_svg() -> str:
 def main() -> None:
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(generate_svg(), encoding="utf-8")
-    print(f"Generated CYBER DECK 4.0 footer SVG: {OUTPUT_FILE}")
+    print(f"Generated Aurora Obsidian footer SVG: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

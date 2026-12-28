@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="99" height="32" viewBox="0 0 99 32" role="img" aria-label="HTML5">
+  <title>HTML5</title>
+  <clipPath id="r"><rect width="99" height="32" rx="6"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="34" height="32" fill="#17161D"/>
+    <rect x="34" width="65" height="32" fill="#261C1A"/>
+    <rect x="34" y="0" width="2" height="32" fill="#F08A5D" opacity="0.85"/>
+    <rect x="34" y="30" width="65" height="2" fill="#F08A5D"/>
+    <g transform="translate(8, 7) scale(0.75)" fill="#F08A5D"><path d="M3 2l1.6 18L12 22l7.4-2L21 2H3zm14.3 5.5H8.8l.2 2.4h8.1l-.6 6.8L12 18l-4.5-1.3-.3-3.4h2.2l.2 1.7 2.4.7 2.4-.7.3-2.9H7.1L6.5 5.3h11l-.2 2.2z"/></g>
+    <text x="66.5" y="20.2" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#F6F3EE">HTML5</text>
+  </g>
+  <rect x="0.6" y="0.6" width="97.8" height="30.8" rx="6" fill="none" stroke="#322E3F" stroke-width="1.2"/>
+</svg>

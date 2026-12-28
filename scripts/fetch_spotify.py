@@ -169,14 +169,14 @@ def render_standby() -> str:
 
 def render_track_card(data: dict, art_uri: str | None = None) -> str:
     art_block = (
-        f'<image href="{art_uri}" x="48" y="22" width="68" height="68" clip-path="url(#artClip)" preserveAspectRatio="xMidYMid slice"/>'
+        f'<image href="{art_uri}" x="34" y="22" width="68" height="68" clip-path="url(#artClip)" preserveAspectRatio="xMidYMid slice"/>'
         if art_uri
         else (
-            '<rect x="48" y="22" width="68" height="68" rx="10" fill="#0B1B2D" stroke="#294656" stroke-width="1"/>'
-            '<circle cx="82" cy="56" r="16" fill="none" stroke="#70DDF4" stroke-width="1.2" opacity="0.75">'
+            '<rect x="34" y="22" width="68" height="68" rx="10" fill="#101014" stroke="#322E3F" stroke-width="1.2"/>'
+            '<circle cx="68" cy="56" r="16" fill="none" stroke="#4FD1C5" stroke-width="1.4" opacity="0.8">'
             '<animate attributeName="r" values="14;18;14" dur="4s" repeatCount="indefinite"/>'
             '</circle>'
-            '<circle cx="82" cy="56" r="4.5" fill="#70DDF4" opacity="0.85"/>'
+            '<circle cx="68" cy="56" r="4.5" fill="#F08A5D" opacity="0.9"/>'
         )
     )
 
@@ -192,24 +192,28 @@ def render_track_card(data: dict, art_uri: str | None = None) -> str:
     aria-label="Last played on Spotify: {track} by {artist}"
 >
     <defs>
+        <linearGradient id="spBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#17161D"/>
+            <stop offset="100%" stop-color="#101014"/>
+        </linearGradient>
         <clipPath id="artClip">
-            <rect x="48" y="22" width="68" height="68" rx="10"/>
+            <rect x="34" y="22" width="68" height="68" rx="10"/>
         </clipPath>
         <style>
-            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.2px; }}
-            .track {{ font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 28px; font-weight: 900; fill: #FFFFFF; }}
-            .artist {{ font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; font-weight: 700; font-style: italic; fill: #CBE2FF; }}
-            .open {{ font-family: "Sora", "JetBrains Mono", Consolas, monospace; font-size: 12px; font-weight: 800; fill: #2CE0B8; letter-spacing: 1px; }}
+            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #4FD1C5; letter-spacing: 2px; }}
+            .track {{ font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; font-size: 24px; font-weight: 800; fill: #F6F3EE; }}
+            .artist {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 14px; font-weight: 500; fill: #B8B3C4; }}
+            .open {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11.5px; font-weight: 700; fill: #FFB07C; letter-spacing: 1px; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#050C24"/>
+    <rect x="0.8" y="0.8" width="{WIDTH - 1.6}" height="{HEIGHT - 1.6}" rx="10" fill="url(#spBg)" stroke="#2B2836" stroke-width="1.4"/>
+    <rect x="0.8" y="22" width="4" height="{HEIGHT - 44}" rx="2" fill="#4FD1C5"/>
     {art_block}
-    <text x="136" y="38" class="kicker">LAST PLAYED</text>
-    <text x="136" y="68" class="track">{track}</text>
-    <text x="136" y="92" class="artist">{artist}</text>
-    <text x="{WIDTH - 52}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
-    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#1D6BFF" stroke-width="1.2" opacity="0.65"/>
+    <text x="120" y="38" class="kicker">LAST PLAYED</text>
+    <text x="120" y="68" class="track">{track}</text>
+    <text x="120" y="90" class="artist">{artist}</text>
+    <text x="{WIDTH - 34}" y="61" text-anchor="end" class="open">LISTEN  &#x2197;</text>
 </svg>
 '''
 

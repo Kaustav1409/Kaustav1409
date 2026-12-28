@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="130" height="32" viewBox="0 0 130 32" role="img" aria-label="REST APIs">
+  <title>REST APIs</title>
+  <clipPath id="r"><rect width="130" height="32" rx="6"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="34" height="32" fill="#17161D"/>
+    <rect x="34" width="96" height="32" fill="#192629"/>
+    <rect x="34" y="0" width="2" height="32" fill="#4FD1C5" opacity="0.85"/>
+    <rect x="34" y="30" width="96" height="2" fill="#4FD1C5"/>
+    <g transform="translate(8, 7) scale(0.75)" fill="#4FD1C5"><path fill="none" stroke="#4FD1C5" stroke-width="1.8" stroke-linecap="round" d="M8 7L4 12l4 5M16 7l4 5-4 5M13.5 6l-3 12"/></g>
+    <text x="82.0" y="20.2" text-anchor="middle" font-family="Segoe UI, Inter, -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" letter-spacing="0.9" fill="#F6F3EE">REST APIS</text>
+  </g>
+  <rect x="0.6" y="0.6" width="128.8" height="30.8" rx="6" fill="none" stroke="#322E3F" stroke-width="1.2"/>
+</svg>

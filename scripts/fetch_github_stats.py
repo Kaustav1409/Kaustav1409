@@ -129,6 +129,22 @@ def main() -> None:
         total_stars = sum(int(r.get("stargazers_count", 0)) for r in repos if not r.get("fork"))
         total_forks = sum(int(r.get("forks_count", 0)) for r in repos if not r.get("fork"))
 
+        # Aggregate real byte-level language usage across non-fork owned repos.
+        languages: dict[str, int] = {}
+        for r in repos:
+            if r.get("fork"):
+                continue
+            lang_url = r.get("languages_url")
+            if not lang_url:
+                continue
+            try:
+                lang_map = api_get(lang_url)
+                if isinstance(lang_map, dict):
+                    for lang_name, byte_count in lang_map.items():
+                        languages[lang_name] = languages.get(lang_name, 0) + int(byte_count)
+            except Exception as lang_exc:
+                print(f"Warning: could not fetch languages for {r.get('name')}: {lang_exc}")
+
         recent_repos = [
             {
                 "name": r.get("name"),
@@ -166,6 +182,7 @@ def main() -> None:
                 "recent_prs": pr_count,
                 "recent_issues": issue_count,
             },
+            "languages": dict(sorted(languages.items(), key=lambda kv: kv[1], reverse=True)),
             "recent_repos": recent_repos,
             "recent_events": recent_events,
         }
