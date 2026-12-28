@@ -301,7 +301,7 @@ def render_streak_card(contrib_data: dict) -> str:
 
 
 def compute_languages(stats_data: dict) -> tuple[list[tuple[str, float, str]], str]:
-    """Return ([(lang, pct, color)], subtitle) across ALL owned repos with exact byte ratios."""
+    """Return ([(lang, pct, color)], subtitle) for all languages > 1% across owned repos."""
     byte_langs = stats_data.get("languages") or {}
     if isinstance(byte_langs, dict) and sum(int(v) for v in byte_langs.values()) > 0:
         total_bytes = sum(int(v) for v in byte_langs.values())
@@ -310,6 +310,8 @@ def compute_languages(stats_data: dict) -> tuple[list[tuple[str, float, str]], s
         used_colors: set[str] = set()
         for name, b in sorted_items:
             pct = (int(b) / total_bytes) * 100.0
+            if pct < 1.0:
+                continue
             color = LANG_COLORS.get(name)
             if not color or color in used_colors:
                 for cand in FALLBACK_COLORS:
@@ -320,8 +322,7 @@ def compute_languages(stats_data: dict) -> tuple[list[tuple[str, float, str]], s
                     color = FALLBACK_COLORS[len(result) % len(FALLBACK_COLORS)]
             used_colors.add(color)
             result.append((name, pct, color))
-        n = len(result)
-        return result, f"All {n} languages · auto-updated every 6h"
+        return result, f"{len(result)} languages (>1%) · auto-updated every 6h"
 
     # Honest fallback strictly from real recent_repos primary languages currently on disk
     counts: dict[str, int] = {}
@@ -351,16 +352,15 @@ def render_languages_card(stats_data: dict) -> str:
     h = 104 + rows * 28 + 18
 
     bar_x, bar_y, bar_w, bar_h = 34, 64, w - 68, 14
+    shown_pct_total = sum(pct for _, pct, _ in langs) or 100.0
     segments = []
     cursor_x = float(bar_x)
     for name, pct, color in langs:
-        seg_w = (pct / 100.0) * bar_w
+        seg_w = (pct / shown_pct_total) * bar_w
         if seg_w <= 0:
             continue
-        # Ensure tiny real languages stay subtly visible as a 1.5px hairline tick in the bar
-        draw_w = max(seg_w, 1.5) if pct > 0 else 0
         segments.append(
-            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{draw_w + 0.4:.2f}" height="{bar_h}" fill="{color}">'
+            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w + 0.4:.2f}" height="{bar_h}" fill="{color}">'
             f'<title>{escape_xml(name)}: {pct:.2f}%</title></rect>'
         )
         cursor_x += seg_w

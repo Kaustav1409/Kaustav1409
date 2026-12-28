@@ -57,7 +57,7 @@
   <img src="./assets/streak.svg" width="49%" alt="Contribution Streak" />
 </p>
 <p align="center">
-  <img src="./assets/languages.svg?v=2" width="100%" alt="Most Used Languages" />
+  <img src="./assets/languages.svg?v=3" width="100%" alt="Most Used Languages" />
 </p>
 
 ### LeetCode
