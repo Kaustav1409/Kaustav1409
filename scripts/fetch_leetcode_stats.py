@@ -126,17 +126,17 @@ def render_card(data: dict | None, stale: bool = False) -> str:
 >
     <defs>
         <style>
-            .kicker {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 2.2px; }}
-            .sub {{ font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 13.5px; fill: #9AAEBB; }}
-            .metric {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 42px; font-weight: 800; fill: #EAF2F7; letter-spacing: -0.5px; }}
+            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 700; fill: #19D9FF; letter-spacing: 2.2px; }}
+            .sub {{ font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-style: italic; fill: #A9C3DA; }}
+            .metric {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 46px; font-weight: 800; fill: #EAF5FF; letter-spacing: -0.5px; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#050914"/>
     <text x="52" y="42" class="kicker">LEETCODE</text>
     <text x="52" y="70" class="sub">Questions Solved / Total Questions Available</text>
-    <text x="{WIDTH - 52}" y="68" text-anchor="end" class="metric">{escape_xml(display_text)}</text>
-    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <text x="{WIDTH - 52}" y="70" text-anchor="end" class="metric">{escape_xml(display_text)}</text>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#167BFF" stroke-width="0.9" opacity="0.55"/>
 </svg>
 '''
 

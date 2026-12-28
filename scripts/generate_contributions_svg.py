@@ -23,11 +23,11 @@ WIDTH = 960
 HEIGHT = 278
 
 LEVEL_COLORS = {
-    0: "#142638",
-    1: "#294656",
-    2: "#3D777D",
-    3: "#70DDF4",
-    4: "#EAF2F7",
+    0: "#0D1B33",
+    1: "#124BE5",
+    2: "#167BFF",
+    3: "#19D9FF",
+    4: "#EAF5FF",
 }
 
 
@@ -168,8 +168,9 @@ def generate_svg(data: dict) -> str:
 >
     <defs>
         <radialGradient id="atmo" cx="50%" cy="62%" r="54%">
-            <stop offset="0%" stop-color="#3D777D" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#124BE5" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#19D9FF" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
         </radialGradient>
         <style>
             .num {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #70DDF4; letter-spacing: 2.2px; }}
@@ -180,7 +181,7 @@ def generate_svg(data: dict) -> str:
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#050914"/>
     <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#atmo)"/>
 
     <text x="52" y="42" class="num">CONTRIBUTION CONSTELLATION</text>

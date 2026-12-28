@@ -1,28 +1,29 @@
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="960"
-    height="112"
-    viewBox="0 0 960 112"
+    height="116"
+    viewBox="0 0 960 116"
     role="img"
     aria-label="Build with intent — Kaustav Ghosh"
 >
     <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#06111F"/>
-            <stop offset="100%" stop-color="#0B1B2D"/>
+            <stop offset="0%" stop-color="#050914"/>
+            <stop offset="100%" stop-color="#0A1D3D"/>
         </linearGradient>
-        <radialGradient id="glow" cx="50%" cy="100%" r="55%">
-            <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
+        <radialGradient id="cobaltGlow" cx="50%" cy="100%" r="55%">
+            <stop offset="0%" stop-color="#19D9FF" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#124BE5" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
         </radialGradient>
         <style>
-            .title { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 20px; font-weight: 800; fill: #EAF2F7; letter-spacing: 6px; }
-            .sub { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; fill: #9AAEBB; letter-spacing: 2px; }
+            .title { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 22px; font-weight: 800; fill: #EAF5FF; letter-spacing: 6px; }
+            .sub { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; fill: #8FEAFF; letter-spacing: 2.2px; }
         </style>
     </defs>
 
-    <rect width="960" height="112" fill="url(#bg)"/>
-    <rect width="960" height="112" fill="url(#glow)"/>
+    <rect width="960" height="116" fill="url(#bg)"/>
+    <rect width="960" height="116" fill="url(#cobaltGlow)"/>
     <text x="480" y="52" text-anchor="middle" class="title">BUILD WITH INTENT.</text>
-    <text x="480" y="78" text-anchor="middle" class="sub">KAUSTAV GHOSH  ·  @KAUSTAV1409</text>
+    <text x="480" y="80" text-anchor="middle" class="sub">KAUSTAV GHOSH  ·  @KAUSTAV1409</text>
 </svg>

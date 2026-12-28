@@ -196,20 +196,20 @@ def render_track_card(data: dict, art_uri: str | None = None) -> str:
             <rect x="48" y="22" width="68" height="68" rx="10"/>
         </clipPath>
         <style>
-            .kicker {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #3D777D; letter-spacing: 2.2px; }}
-            .track {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 24px; font-weight: 700; fill: #EAF2F7; }}
-            .artist {{ font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 14px; fill: #9AAEBB; }}
-            .open {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #70DDF4; letter-spacing: 1px; }}
+            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 700; fill: #31E5CA; letter-spacing: 2.2px; }}
+            .track {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 25px; font-weight: 700; fill: #EAF5FF; }}
+            .artist {{ font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; font-style: italic; fill: #A9C3DA; }}
+            .open {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #19D9FF; letter-spacing: 1px; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#07152A"/>
     {art_block}
     <text x="136" y="38" class="kicker">LAST PLAYED</text>
     <text x="136" y="66" class="track">{track}</text>
     <text x="136" y="90" class="artist">{artist}</text>
     <text x="{WIDTH - 52}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
-    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#167BFF" stroke-width="0.9" opacity="0.55"/>
 </svg>
 '''
 

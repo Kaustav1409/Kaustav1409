@@ -68,9 +68,9 @@ def generate_svg(data: dict | None) -> str:
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#07152A"/>
     {"".join(cols)}
-    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#167BFF" stroke-width="0.9" opacity="0.55"/>
 </svg>
 '''
 

@@ -1,5 +1,5 @@
 """
-Generate seamless cinematic closing frame SVG.
+Generate CYBER DECK 4.0 high-energy cobalt closing frame SVG.
 
 Output:
     assets/footer.svg
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "assets" / "footer.svg"
 
 WIDTH = 960
-HEIGHT = 112
+HEIGHT = 116
 
 
 def generate_svg() -> str:
@@ -28,23 +28,24 @@ def generate_svg() -> str:
 >
     <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#06111F"/>
-            <stop offset="100%" stop-color="#0B1B2D"/>
+            <stop offset="0%" stop-color="#050914"/>
+            <stop offset="100%" stop-color="#0A1D3D"/>
         </linearGradient>
-        <radialGradient id="glow" cx="50%" cy="100%" r="55%">
-            <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
+        <radialGradient id="cobaltGlow" cx="50%" cy="100%" r="55%">
+            <stop offset="0%" stop-color="#19D9FF" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#124BE5" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
         </radialGradient>
         <style>
-            .title {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 20px; font-weight: 800; fill: #EAF2F7; letter-spacing: 6px; }}
-            .sub {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; fill: #9AAEBB; letter-spacing: 2px; }}
+            .title {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 22px; font-weight: 800; fill: #EAF5FF; letter-spacing: 6px; }}
+            .sub {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; fill: #8FEAFF; letter-spacing: 2.2px; }}
         </style>
     </defs>
 
     <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bg)"/>
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#glow)"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#cobaltGlow)"/>
     <text x="{WIDTH / 2:.0f}" y="52" text-anchor="middle" class="title">BUILD WITH INTENT.</text>
-    <text x="{WIDTH / 2:.0f}" y="78" text-anchor="middle" class="sub">KAUSTAV GHOSH  ·  @KAUSTAV1409</text>
+    <text x="{WIDTH / 2:.0f}" y="80" text-anchor="middle" class="sub">KAUSTAV GHOSH  ·  @KAUSTAV1409</text>
 </svg>
 '''
 
@@ -52,7 +53,7 @@ def generate_svg() -> str:
 def main() -> None:
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(generate_svg(), encoding="utf-8")
-    print(f"Generated seamless cinematic footer SVG: {OUTPUT_FILE}")
+    print(f"Generated CYBER DECK 4.0 footer SVG: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
