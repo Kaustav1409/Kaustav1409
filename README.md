@@ -47,7 +47,7 @@
 ### Featured Project
 
 <p align="left">
-  <a href="https://github.com/Kaustav1409/Kheyal"><img src="./assets/projects/kheyal.svg" width="100%" alt="Kheyal — Socho. Plan karo. Kar dikhao." /></a>
+  <a href="https://github.com/Kaustav1409/Kheyal"><img src="./assets/projects/kheyal.svg?v=2" width="100%" alt="Kheyal — Socho. Plan karo. Kar dikhao." /></a>
 </p>
 
 ### GitHub Stats
