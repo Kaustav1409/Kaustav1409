@@ -44,7 +44,7 @@ ICONS: dict[str, tuple[str, str]] = {
 ROWS: list[tuple[str, str, list[str]]] = [
     ("FRONTEND", "#7DD3FC", ["HTML5", "CSS3", "JavaScript", "React", "Vite", "TypeScript", "Next.js"]),
     ("BACKEND & DATABASES", "#2AB8A8", ["Java", "Spring Boot", "Node.js", "Express", "MySQL", "MongoDB", "SQLite", "PostgreSQL"]),
-    ("TOOLS & SECURITY", "#818CF8", ["Git", "GitHub", "REST APIs", "JWT", "VS Code"]),
+    ("TOOLS & ENGINEERING", "#818CF8", ["Git", "GitHub", "REST APIs", "JWT", "VS Code"]),
 ]
 
 
