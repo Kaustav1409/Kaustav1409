@@ -28,17 +28,17 @@ def generate_svg() -> str:
 >
     <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#050914"/>
-            <stop offset="100%" stop-color="#0A1D3D"/>
+            <stop offset="0%" stop-color="#050C24"/>
+            <stop offset="100%" stop-color="#0C2254"/>
         </linearGradient>
         <radialGradient id="cobaltGlow" cx="50%" cy="100%" r="55%">
-            <stop offset="0%" stop-color="#19D9FF" stop-opacity="0.28"/>
-            <stop offset="55%" stop-color="#124BE5" stop-opacity="0.16"/>
-            <stop offset="100%" stop-color="#050914" stop-opacity="0"/>
+            <stop offset="0%" stop-color="#2CE0B8" stop-opacity="0.30"/>
+            <stop offset="55%" stop-color="#1D6BFF" stop-opacity="0.20"/>
+            <stop offset="100%" stop-color="#050C24" stop-opacity="0"/>
         </radialGradient>
         <style>
-            .title {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 22px; font-weight: 800; fill: #EAF5FF; letter-spacing: 6px; }}
-            .sub {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; fill: #8FEAFF; letter-spacing: 2.2px; }}
+            .title {{ font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 26px; font-weight: 900; fill: #FFFFFF; letter-spacing: 6px; }}
+            .sub {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.4px; }}
         </style>
     </defs>
 

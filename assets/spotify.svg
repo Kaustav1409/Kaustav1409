@@ -11,18 +11,18 @@
             <rect x="48" y="22" width="68" height="68" rx="10"/>
         </clipPath>
         <style>
-            .kicker { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 700; fill: #31E5CA; letter-spacing: 2.2px; }
-            .track { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 25px; font-weight: 700; fill: #EAF5FF; }
-            .artist { font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; font-style: italic; fill: #A9C3DA; }
-            .open { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #19D9FF; letter-spacing: 1px; }
+            .kicker { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.2px; }
+            .track { font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 28px; font-weight: 900; fill: #FFFFFF; }
+            .artist { font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; font-weight: 700; font-style: italic; fill: #CBE2FF; }
+            .open { font-family: "Sora", "JetBrains Mono", Consolas, monospace; font-size: 12px; font-weight: 800; fill: #2CE0B8; letter-spacing: 1px; }
         </style>
     </defs>
 
-    <rect width="960" height="112" fill="#07152A"/>
+    <rect width="960" height="112" fill="#071333"/>
     <rect x="48" y="22" width="68" height="68" rx="10" fill="#0B1B2D" stroke="#294656" stroke-width="1"/><circle cx="82" cy="56" r="16" fill="none" stroke="#70DDF4" stroke-width="1.2" opacity="0.75"><animate attributeName="r" values="14;18;14" dur="4s" repeatCount="indefinite"/></circle><circle cx="82" cy="56" r="4.5" fill="#70DDF4" opacity="0.85"/>
     <text x="136" y="38" class="kicker">LAST PLAYED</text>
-    <text x="136" y="66" class="track">Jeno Tomari Kache</text>
-    <text x="136" y="90" class="artist">Ash King, Arindom, Prasen</text>
+    <text x="136" y="68" class="track">Jeno Tomari Kache</text>
+    <text x="136" y="92" class="artist">Ash King, Arindom, Prasen</text>
     <text x="908" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
-    <line x1="52" y1="111" x2="908" y2="111" stroke="#167BFF" stroke-width="0.9" opacity="0.55"/>
+    <line x1="52" y1="111" x2="908" y2="111" stroke="#2CE0B8" stroke-width="1.2" opacity="0.6"/>
 </svg>

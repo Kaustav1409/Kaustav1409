@@ -63,14 +63,14 @@ def generate_svg(data: dict | None) -> str:
 >
     <defs>
         <style>
-            .lbl {{ font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #6B8293; letter-spacing: 2px; }}
-            .val {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 36px; font-weight: 800; fill: #EAF2F7; }}
+            .lbl {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2px; }}
+            .val {{ font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 40px; font-weight: 900; fill: #FFFFFF; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#07152A"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#071333"/>
     {"".join(cols)}
-    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#167BFF" stroke-width="0.9" opacity="0.55"/>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#2CE0B8" stroke-width="1.2" opacity="0.6"/>
 </svg>
 '''
 

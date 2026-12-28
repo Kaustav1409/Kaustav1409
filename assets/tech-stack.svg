@@ -18,11 +18,11 @@
             <stop offset="100%" stop-color="#050914" stop-opacity="0.96"/>
         </linearGradient>
         <style>
-            .heading { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 32px; font-weight: 800; fill: #EAF5FF; letter-spacing: 1px; }
-            .kicker { font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #19D9FF; letter-spacing: 2.6px; }
-            .cluster { font-family: "JetBrains Mono", Consolas, monospace; font-size: 9.5px; font-weight: 600; fill: #8FEAFF; letter-spacing: 1.8px; opacity: 0.85; }
-            .core-lbl { font-family: "Space Grotesk", "Manrope", "Segoe UI", sans-serif; font-size: 14px; font-weight: 700; fill: #FFFFFF; }
-            .sub-lbl { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 11px; font-weight: 600; fill: #D0E3F2; }
+            .heading { font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 36px; font-weight: 900; fill: #FFFFFF; letter-spacing: 1px; }
+            .kicker { font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.6px; }
+            .cluster { font-family: "Sora", "Outfit", "Segoe UI", sans-serif; font-size: 11px; font-weight: 800; fill: #5CA9FF; letter-spacing: 1.8px; }
+            .core-lbl { font-family: "Sora", "Space Grotesk", "Segoe UI", sans-serif; font-size: 15.5px; font-weight: 800; fill: #FFFFFF; }
+            .sub-lbl { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 12px; font-weight: 700; fill: #EAF4FF; }
         </style>
     </defs>
 

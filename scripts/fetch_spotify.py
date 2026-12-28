@@ -196,20 +196,20 @@ def render_track_card(data: dict, art_uri: str | None = None) -> str:
             <rect x="48" y="22" width="68" height="68" rx="10"/>
         </clipPath>
         <style>
-            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10px; font-weight: 700; fill: #31E5CA; letter-spacing: 2.2px; }}
-            .track {{ font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 25px; font-weight: 700; fill: #EAF5FF; }}
-            .artist {{ font-family: Georgia, "Times New Roman", serif; font-size: 14.5px; font-style: italic; fill: #A9C3DA; }}
-            .open {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #19D9FF; letter-spacing: 1px; }}
+            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 800; fill: #2CE0B8; letter-spacing: 2.2px; }}
+            .track {{ font-family: "Syne", "Arial Black", "Space Grotesk", "Segoe UI", sans-serif; font-size: 28px; font-weight: 900; fill: #FFFFFF; }}
+            .artist {{ font-family: Georgia, "Times New Roman", serif; font-size: 15.5px; font-weight: 700; font-style: italic; fill: #CBE2FF; }}
+            .open {{ font-family: "Sora", "JetBrains Mono", Consolas, monospace; font-size: 12px; font-weight: 800; fill: #2CE0B8; letter-spacing: 1px; }}
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="#07152A"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#071333"/>
     {art_block}
     <text x="136" y="38" class="kicker">LAST PLAYED</text>
-    <text x="136" y="66" class="track">{track}</text>
-    <text x="136" y="90" class="artist">{artist}</text>
+    <text x="136" y="68" class="track">{track}</text>
+    <text x="136" y="92" class="artist">{artist}</text>
     <text x="{WIDTH - 52}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
-    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#167BFF" stroke-width="0.9" opacity="0.55"/>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#2CE0B8" stroke-width="1.2" opacity="0.6"/>
 </svg>
 '''
 
