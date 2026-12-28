@@ -1,13 +1,13 @@
 {
   "username": "Kaustav1409",
-  "fetched_at": "2026-12-28T05:50:08.296843+00:00",
+  "fetched_at": "2026-12-28T16:08:11.850637+00:00",
   "stats": {
     "public_repos": 15,
     "followers": 6,
     "following": 25,
     "total_stars": 2,
     "total_forks": 0,
-    "recent_prs": 8,
+    "recent_prs": 5,
     "recent_issues": 0
   },
   "recent_repos": [
@@ -40,7 +40,7 @@
       "url": "https://github.com/Kaustav1409/Kaustav1409",
       "language": "Python",
       "stars": 0,
-      "updated_at": "2026-12-28T00:23:48Z",
+      "updated_at": "2026-12-28T14:49:43Z",
       "description": ""
     },
     {
@@ -55,39 +55,39 @@
   "recent_events": [
     {
       "type": "PUSH",
-      "repo": "Kaustav1409/The-New-Year-Gift",
-      "summary": "Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift",
-      "created_at": "2026-12-26T17:21:21Z"
+      "repo": "Kaustav1409/Kaustav1409",
+      "summary": "Pushed 1 commit(s) to Kaustav1409/Kaustav1409",
+      "created_at": "2026-12-28T14:44:49Z"
     },
     {
       "type": "PUSH",
       "repo": "Kaustav1409/The-New-Year-Gift",
       "summary": "Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift",
-      "created_at": "2026-12-26T17:55:06Z"
+      "created_at": "2026-12-26T18:24:18Z"
     },
     {
       "type": "CREATE",
       "repo": "Kaustav1409/The-New-Year-Gift",
-      "summary": "Created branch feat/phase-6-2-final-release-verification in Kaustav1409/The-New-Year-Gift",
-      "created_at": "2026-12-26T19:21:01Z"
+      "summary": "Created branch feat/phase-7-4-screen-by-screen-premium-ui in Kaustav1409/The-New-Year-Gift",
+      "created_at": "2026-12-26T20:36:38Z"
     },
     {
       "type": "PUSH",
       "repo": "Kaustav1409/The-New-Year-Gift",
       "summary": "Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift",
-      "created_at": "2026-12-26T18:24:34Z"
+      "created_at": "2026-12-27T14:33:42Z"
     },
     {
       "type": "PUSH",
       "repo": "Kaustav1409/The-New-Year-Gift",
       "summary": "Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift",
-      "created_at": "2026-12-27T15:48:59Z"
+      "created_at": "2026-12-27T14:12:05Z"
     },
     {
-      "type": "CREATE",
+      "type": "PUSH",
       "repo": "Kaustav1409/The-New-Year-Gift",
-      "summary": "Created branch feat/phase-7-3-immersive-luxury-atmosphere in Kaustav1409/The-New-Year-Gift",
-      "created_at": "2026-12-26T20:25:52Z"
+      "summary": "Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift",
+      "created_at": "2026-12-26T18:32:21Z"
     }
   ]
 }
