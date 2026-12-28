@@ -59,6 +59,9 @@ def render_band(title: str, accent: str, items: list[str], y: int) -> str:
     parts = [
         f'<text x="52" y="{y + 18}" class="band">{safe_title}</text>',
         f'<line x1="52" y1="{y + 28}" x2="210" y2="{y + 28}" stroke="{accent}" stroke-width="1.1" opacity="0.65"/>',
+        f'<circle cx="52" cy="{y + 28}" r="2.2" fill="{accent}" opacity="0.9">'
+        f'<animate attributeName="cx" values="52;210;52" dur="9s" repeatCount="indefinite"/>'
+        f'<animate attributeName="opacity" values="0.2;0.95;0.2" dur="9s" repeatCount="indefinite"/></circle>',
     ]
 
     x = 248.0

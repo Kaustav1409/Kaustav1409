@@ -102,9 +102,11 @@ def generate_svg() -> str:
         <linearGradient id="horizonGlow" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#294656" stop-opacity="0"/>
             <stop offset="30%" stop-color="#3D777D" stop-opacity="0.5"/>
-            <stop offset="50%" stop-color="#70DDF4" stop-opacity="0.92"/>
+            <stop offset="50%" stop-color="#70DDF4" stop-opacity="0.95"/>
             <stop offset="70%" stop-color="#3D777D" stop-opacity="0.5"/>
             <stop offset="100%" stop-color="#294656" stop-opacity="0"/>
+            <animate attributeName="x1" values="-40%;40%;-40%" dur="12s" repeatCount="indefinite"/>
+            <animate attributeName="x2" values="60%;140%;60%" dur="12s" repeatCount="indefinite"/>
         </linearGradient>
 
         <style>

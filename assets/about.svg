@@ -1,8 +1,8 @@
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="960"
-    height="140"
-    viewBox="0 0 960 140"
+    height="174"
+    viewBox="0 0 960 174"
     role="img"
     aria-label="Engineering with Intent — About Kaustav Ghosh"
 >
@@ -17,19 +17,27 @@
             .lead { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 22px; font-weight: 700; fill: #EAF2F7; }
             .sub { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 14px; fill: #9AAEBB; }
             .tag { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; fill: #CBD5E1; letter-spacing: 0.6px; }
+            .prin { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 12.5px; font-weight: 600; fill: #CBD5E1; }
         </style>
     </defs>
 
-    <rect width="960" height="140" fill="#06111F"/>
+    <rect width="960" height="174" fill="#06111F"/>
     <text x="52" y="34" class="eyebrow">ENGINEERING WITH INTENT</text>
     <text x="52" y="68" class="lead">Building reliable full-stack products through thoughtful architecture.</text>
-    <text x="52" y="98" class="sub">Practical engineering, continuous learning, and growing curiosity in AI and application security.</text>
+    <text x="52" y="96" class="sub">Practical engineering, continuous learning, and growing curiosity in AI and application security.</text>
 
-    <line x1="686" y1="24" x2="686" y2="112" stroke="#294656" stroke-width="1"/>
-    <text x="716" y="42" class="tag">·  B.Tech CSE</text>
-    <text x="716" y="64" class="tag">·  Java &amp; Backend Systems</text>
-    <text x="716" y="86" class="tag">·  Full-Stack Product Development</text>
-    <text x="716" y="108" class="tag">·  AI &amp; Application Security</text>
+    <line x1="686" y1="24" x2="686" y2="106" stroke="#294656" stroke-width="1"/>
+    <text x="716" y="40" class="tag">·  B.Tech CSE</text>
+    <text x="716" y="61" class="tag">·  Java &amp; Backend Systems</text>
+    <text x="716" y="82" class="tag">·  Full-Stack Product Dev</text>
+    <text x="716" y="103" class="tag">·  AI &amp; App Security</text>
 
-    <line x1="52" y1="139" x2="908" y2="139" stroke="url(#rule)" stroke-width="1"/>
+    <!-- Minimal Engineering Principles Strip -->
+    <line x1="52" y1="124" x2="908" y2="124" stroke="#294656" stroke-width="0.7" opacity="0.55"/>
+    <circle cx="55" cy="144" r="2.2" fill="#70DDF4" opacity="0.75"/><text x="66" y="148" class="prin">Reliable architecture</text>
+    <circle cx="293" cy="144" r="2.2" fill="#70DDF4" opacity="0.75"/><text x="304" y="148" class="prin">Maintainable code</text>
+    <circle cx="527" cy="144" r="2.2" fill="#70DDF4" opacity="0.75"/><text x="538" y="148" class="prin">Thoughtful UX</text>
+    <circle cx="715" cy="144" r="2.2" fill="#70DDF4" opacity="0.75"/><text x="726" y="148" class="prin">Practical problem-solving</text>
+
+    <line x1="52" y1="173" x2="908" y2="173" stroke="url(#rule)" stroke-width="1"/>
 </svg>
