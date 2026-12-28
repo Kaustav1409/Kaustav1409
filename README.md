@@ -3,7 +3,7 @@
 <img
   src="./assets/hero.svg"
   width="100%"
-  alt="Kaustav Ghosh — CYBER DECK Developer Command Center"
+  alt="Kaustav Ghosh — Full-Stack Developer"
 />
 
 </div>
@@ -17,9 +17,9 @@
   &nbsp;&middot;&nbsp;
   <a href="https://www.instagram.com/__.kaustav/"><strong>Instagram</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="#featured-projects"><strong>Projects</strong></a>
+  <a href="#featured-project"><strong>Kheyal</strong></a>
   &nbsp;&middot;&nbsp;
-  <a href="#github-telemetry"><strong>Telemetry</strong></a>
+  <a href="#mission-control"><strong>Mission Control</strong></a>
 </p>
 
 ---
@@ -33,60 +33,40 @@
 <img
   src="./assets/about.svg"
   width="100%"
-  alt="Kaustav Ghosh — Developer Dossier"
+  alt="Developer Dossier — About Kaustav Ghosh"
 />
 
 </div>
 
 ---
 
-<a id="technical-arsenal"></a>
+<a id="technology-arsenal"></a>
 
-## Technical Arsenal
+## Technology Arsenal
 
 <div align="center">
 
 <img
   src="./assets/tech-stack.svg"
   width="100%"
-  alt="Technical Arsenal: Frontend, Backend and Databases, Other Tools and Technologies"
+  alt="Technology Arsenal: Frontend, Backend and Databases, Other Tools and Technologies"
 />
 
 </div>
 
 ---
 
-<a id="featured-projects"></a>
+<a id="featured-project"></a>
 
-## Featured Projects
+## Featured Project
 
 <div align="center">
 
-<a href="https://github.com/Kaustav1409/HireNest">
+<a href="https://github.com/Kaustav1409/Kheyal">
   <img
-    src="./assets/projects/hirenest.svg"
+    src="./assets/projects/kheyal.svg"
     width="100%"
-    alt="HireNest — Intelligent skill-first hiring platform"
-  />
-</a>
-
-<br><br>
-
-<a href="https://github.com/Kaustav1409/MindVaultAI">
-  <img
-    src="./assets/projects/mindvault.svg"
-    width="100%"
-    alt="MindVault AI — AI knowledge-management concept and waitlist backend"
-  />
-</a>
-
-<br><br>
-
-<a href="https://github.com/Kaustav1409/Midnight-Mano">
-  <img
-    src="./assets/projects/cravio.svg"
-    width="100%"
-    alt="Cravio / Midnight Mano — Hostel-focused snack marketplace"
+    alt="Kheyal — Socho. Plan karo. Kar dikhao."
   />
 </a>
 
@@ -94,24 +74,32 @@
 
 ---
 
-<a id="github-telemetry"></a>
+<a id="mission-control"></a>
 
-## GitHub Telemetry
+## Developer Mission Control
 
 <div align="center">
 
 <img
   src="./assets/contributions.svg"
   width="100%"
-  alt="Kaustav Ghosh GitHub contribution heatmap"
+  alt="Developer Mission Control — Commit Constellation"
 />
 
-<br><br>
+</div>
+
+---
+
+<a id="telemetry"></a>
+
+## GitHub Telemetry
+
+<div align="center">
 
 <img
   src="./assets/activity.svg"
   width="100%"
-  alt="Kaustav Ghosh GitHub statistics and recent public activity"
+  alt="GitHub statistics and recent public activity"
 />
 
 <br><br>
@@ -129,12 +117,12 @@
 <img
   src="./assets/spotify.svg"
   width="100%"
-  alt="Spotify listening module"
+  alt="Spotify now playing module"
 />
 
 </div>
 
-<sub>Updated automatically via GitHub Actions from real API data. See [SETUP.md](./SETUP.md) for schedule &amp; OAuth details.</sub>
+<sub>Updated automatically via GitHub Actions from verified public APIs. See [SETUP.md](./SETUP.md) for schedule &amp; OAuth setup.</sub>
 
 ---
 
@@ -156,7 +144,7 @@
 <img
   src="./assets/footer.svg"
   width="100%"
-  alt="Build, Secure, Elevate — Kaustav Ghosh"
+  alt="Plan, Build, Secure — Kaustav Ghosh"
 />
 
 </div>

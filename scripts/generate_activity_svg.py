@@ -67,9 +67,9 @@ def render_pending() -> str:
 >
     <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#040812"/>
-            <stop offset="60%" stop-color="#081224"/>
-            <stop offset="100%" stop-color="#0E1030"/>
+            <stop offset="0%" stop-color="#04070D"/>
+            <stop offset="58%" stop-color="#07111F"/>
+            <stop offset="100%" stop-color="#0B1A2B"/>
         </linearGradient>
         <style>
             .eyebrow {{ font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #48D7FF; letter-spacing: 1.4px; }}

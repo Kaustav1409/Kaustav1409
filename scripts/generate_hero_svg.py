@@ -1,12 +1,11 @@
 """
-Generate the CYBER DECK Hero SVG for Kaustav Ghosh.
+Generate CYBER DECK V2 — Cinematic Editorial Developer Hero SVG.
 
-Palette:
-- Midnight black / deep navy: #040812 -> #081224 -> #0E1030
-- Electric cyan: #22D3EE / #48D7FF
-- Ultraviolet purple: #8B5CF6
-- Laser blue: #2563EB
-- Restrained neon green: #00E7A4
+Aesthetic: deep midnight blue, cinematic steel blue, muted teal, silver/icy-white
+display typography, restrained electric cyan & subtle ultraviolet lighting.
+
+Automatically embeds assets/portrait.{png,jpg,jpeg,webp} if present, preserving
+the user's real facial identity.
 
 Output:
     assets/hero.svg
@@ -23,7 +22,7 @@ ASSETS_DIR = ROOT / "assets"
 OUTPUT_FILE = ASSETS_DIR / "hero.svg"
 
 WIDTH = 960
-HEIGHT = 348
+HEIGHT = 360
 
 PORTRAIT_CANDIDATES = [
     ("portrait.png", "image/png"),
@@ -52,7 +51,7 @@ def build_portrait_markup(cx: int, cy: int, radius: int) -> str:
     if data_uri:
         return f'''
     <g clip-path="url(#portraitClip)">
-        <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="#050B18"/>
+        <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="#050B14"/>
         <image
             href="{data_uri}"
             x="{x}"
@@ -61,48 +60,23 @@ def build_portrait_markup(cx: int, cy: int, radius: int) -> str:
             height="{size}"
             preserveAspectRatio="xMidYMid slice"
         />
-        <rect x="{x}" y="{y - 24}" width="{size}" height="22" fill="url(#scanSweep)" opacity="0.52">
-            <animate attributeName="y" values="{y - 24};{y + size + 4};{y - 24}" dur="4.8s" repeatCount="indefinite"/>
-        </rect>
+        <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="#0EA5E9" opacity="0.06"/>
     </g>
     '''
 
     return f'''
     <g clip-path="url(#portraitClip)">
-        <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="url(#portraitFallback)"/>
-        <circle cx="{cx}" cy="{cy}" r="50" fill="none" stroke="#8B5CF6" stroke-width="1" opacity="0.28"/>
-        <circle cx="{cx}" cy="{cy}" r="34" fill="none" stroke="#22D3EE" stroke-width="1.1" opacity="0.32"/>
-        <line x1="{x}" y1="{cy}" x2="{x + size}" y2="{cy}" stroke="#22D3EE" stroke-width="0.9" opacity="0.16"/>
-        <line x1="{cx}" y1="{y}" x2="{cx}" y2="{y + size}" stroke="#8B5CF6" stroke-width="0.9" opacity="0.16"/>
+        <rect x="{x}" y="{y}" width="{size}" height="{size}" fill="url(#monogramBg)"/>
+        <circle cx="{cx}" cy="{cy}" r="52" fill="none" stroke="#38BDF8" stroke-width="0.9" opacity="0.22"/>
+        <circle cx="{cx}" cy="{cy}" r="36" fill="none" stroke="#2DD4BF" stroke-width="0.9" opacity="0.24"/>
         <text x="{cx}" y="{cy + 14}" text-anchor="middle" class="monogram">KG</text>
-        <rect x="{x}" y="{y - 24}" width="{size}" height="22" fill="url(#scanSweep)" opacity="0.48">
-            <animate attributeName="y" values="{y - 24};{y + size + 4};{y - 24}" dur="4.8s" repeatCount="indefinite"/>
-        </rect>
     </g>
     '''
 
 
 def generate_svg() -> str:
-    cx = 795
-    cy = 180
-    r = 68
-
+    cx, cy, r = 790, 178, 70
     portrait_markup = build_portrait_markup(cx, cy, r)
-
-    pills = [
-        ("Java", 54, 72, "#22D3EE"),
-        ("Spring Boot", 136, 118, "#00E7A4"),
-        ("React", 264, 80, "#22D3EE"),
-        ("Node.js", 354, 92, "#8B5CF6"),
-        ("AI Apps", 456, 92, "#8B5CF6"),
-        ("Security", 558, 98, "#2563EB"),
-    ]
-    pills_markup = "\n".join(
-        f'''
-    <rect x="{x}" y="220" width="{w}" height="32" rx="8" fill="#0A1529" stroke="{accent}" stroke-width="1.1" stroke-opacity="0.58"/>
-    <text x="{x + w / 2:.1f}" y="241" text-anchor="middle" class="pill">{label}</text>'''
-        for label, x, w, accent in pills
-    )
 
     return f'''<svg
     xmlns="http://www.w3.org/2000/svg"
@@ -110,177 +84,160 @@ def generate_svg() -> str:
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="Kaustav Ghosh — Cyber Deck Developer Command Center"
+    aria-label="Kaustav Ghosh — Full-Stack Developer"
 >
     <defs>
-        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#040812"/>
-            <stop offset="52%" stop-color="#081224"/>
-            <stop offset="100%" stop-color="#110E2D"/>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#04070D"/>
+            <stop offset="48%" stop-color="#07111F"/>
+            <stop offset="100%" stop-color="#0D1C30"/>
         </linearGradient>
 
-        <!-- Holographic Cyan -> Ultraviolet -> Laser Blue Border Sweep -->
-        <linearGradient id="holoBorder" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/>
-            <stop offset="48%" stop-color="#8B5CF6" stop-opacity="0.88"/>
-            <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.35"/>
-            <animate attributeName="x1" values="-60%;100%;-60%" dur="11s" repeatCount="indefinite"/>
-            <animate attributeName="x2" values="40%;200%;40%" dur="11s" repeatCount="indefinite"/>
+        <radialGradient id="steelLight" cx="72%" cy="38%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.16"/>
+            <stop offset="55%" stop-color="#1E3A5F" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#04070D" stop-opacity="0"/>
+        </radialGradient>
+
+        <radialGradient id="tealGlow" cx="18%" cy="85%" r="48%">
+            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.11"/>
+            <stop offset="100%" stop-color="#04070D" stop-opacity="0"/>
+        </radialGradient>
+
+        <linearGradient id="topHairline" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+            <stop offset="32%" stop-color="#38BDF8" stop-opacity="0.72"/>
+            <stop offset="68%" stop-color="#2DD4BF" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
         </linearGradient>
 
-        <radialGradient id="cyanOrb">
-            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.18"/>
-            <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
-        </radialGradient>
-
-        <radialGradient id="violetOrb">
-            <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.22"/>
-            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
-        </radialGradient>
-
-        <radialGradient id="portraitFallback" cx="50%" cy="40%" r="65%">
-            <stop offset="0%" stop-color="#172042"/>
-            <stop offset="100%" stop-color="#050B18"/>
-        </radialGradient>
-
-        <linearGradient id="scanSweep" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-            <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.45"/>
-            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+        <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="72%" stop-color="#E2E8F0"/>
+            <stop offset="100%" stop-color="#94A3B8"/>
         </linearGradient>
 
-        <pattern id="cyberGrid" width="32" height="32" patternUnits="userSpaceOnUse">
-            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#22D3EE" stroke-width="0.55" opacity="0.065"/>
+        <radialGradient id="monogramBg" cx="50%" cy="35%" r="70%">
+            <stop offset="0%" stop-color="#142942"/>
+            <stop offset="100%" stop-color="#060D18"/>
+        </radialGradient>
+
+        <!-- Subtle atmospheric grid -->
+        <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.8" fill="#64748B" opacity="0.22"/>
         </pattern>
 
         <clipPath id="portraitClip">
             <circle cx="{cx}" cy="{cy}" r="{r}"/>
         </clipPath>
 
-        <clipPath id="typingClip">
-            <rect x="68" y="274" height="28" width="0">
-                <animate
-                    attributeName="width"
-                    dur="7.5s"
-                    repeatCount="indefinite"
-                    values="0;505;505;0"
-                    keyTimes="0;0.52;0.90;1"
-                />
-            </rect>
-        </clipPath>
-
         <style>
-            .term-bar {{
-                font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-                font-size: 12px;
-                fill: #8CA9C7;
+            .meta {{
+                font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+                font-size: 11px;
+                font-weight: 600;
+                fill: #94A3B8;
+                letter-spacing: 2px;
             }}
-            .status {{
-                font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-                font-size: 11.5px;
-                font-weight: 700;
-                fill: #00E7A4;
-                letter-spacing: 0.9px;
-            }}
-            .eyebrow {{
-                font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-                font-size: 12.5px;
-                font-weight: 700;
-                fill: #22D3EE;
-                letter-spacing: 1.6px;
+            .live {{
+                font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+                font-size: 11px;
+                font-weight: 600;
+                fill: #2DD4BF;
+                letter-spacing: 1.5px;
             }}
             .name {{
-                font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-                font-size: 46px;
+                font-family: "Space Grotesk", "Sora", "Outfit", "Segoe UI", -apple-system, sans-serif;
+                font-size: 58px;
                 font-weight: 800;
-                fill: #F0F7FF;
-                letter-spacing: 1px;
+                fill: url(#nameGrad);
+                letter-spacing: -1px;
             }}
-            .tagline {{
-                font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-                font-size: 18px;
+            .subtitle {{
+                font-family: "Manrope", "Outfit", "Segoe UI", -apple-system, sans-serif;
+                font-size: 19px;
                 font-weight: 500;
-                fill: #B4C8E8;
+                fill: #CBD5E1;
+                letter-spacing: 0.2px;
             }}
-            .pill {{
-                font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-                font-size: 13.5px;
-                font-weight: 600;
-                fill: #E6F2FF;
+            .role-line {{
+                font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+                font-size: 12.5px;
+                font-weight: 500;
+                fill: #38BDF8;
+                letter-spacing: 1.2px;
             }}
-            .typing {{
-                font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-                font-size: 13.5px;
+            .quote {{
+                font-family: "Manrope", "Segoe UI", -apple-system, sans-serif;
+                font-size: 14.5px;
+                font-style: italic;
+                fill: #94A3B8;
+            }}
+            .chip {{
+                font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+                font-size: 11px;
                 font-weight: 600;
-                fill: #00E7A4;
+                fill: #E2E8F0;
+                letter-spacing: 0.8px;
             }}
             .monogram {{
-                font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-                font-size: 40px;
+                font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif;
+                font-size: 42px;
                 font-weight: 800;
-                fill: #22D3EE;
-                letter-spacing: 3px;
+                fill: #E2E8F0;
+                letter-spacing: 2px;
             }}
-            .hud-sub {{
-                font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-                font-size: 11.5px;
-                fill: #98A9C9;
-                letter-spacing: 0.9px;
+            .hud-cap {{
+                font-family: "JetBrains Mono", "IBM Plex Mono", "Cascadia Code", Consolas, monospace;
+                font-size: 10px;
+                fill: #64748B;
+                letter-spacing: 1.8px;
             }}
         </style>
     </defs>
 
-    <!-- Outer Shell -->
-    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="20" fill="url(#bgGrad)" stroke="url(#holoBorder)" stroke-width="1.6"/>
-    <rect x="2" y="2" width="{WIDTH - 4}" height="{HEIGHT - 4}" rx="19" fill="url(#cyberGrid)"/>
+    <!-- Atmospheric Background -->
+    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="22" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.2"/>
+    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="22" fill="url(#steelLight)"/>
+    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="22" fill="url(#tealGlow)"/>
+    <rect x="16" y="16" width="{WIDTH - 32}" height="{HEIGHT - 32}" rx="16" fill="url(#dotGrid)"/>
+    <line x1="48" y1="2" x2="{WIDTH - 48}" y2="2" stroke="url(#topHairline)" stroke-width="1.8"/>
 
-    <!-- Atmospheric Lighting Orbs -->
-    <circle cx="210" cy="145" r="210" fill="url(#cyanOrb)"/>
-    <circle cx="805" cy="185" r="220" fill="url(#violetOrb)"/>
-
-    <!-- Holographic Corner Brackets -->
-    <path d="M 18 38 L 18 18 L 38 18" fill="none" stroke="#22D3EE" stroke-width="1.8" opacity="0.7"/>
-    <path d="M {WIDTH - 38} 18 L {WIDTH - 18} 18 L {WIDTH - 18} 38" fill="none" stroke="#8B5CF6" stroke-width="1.8" opacity="0.7"/>
-    <path d="M 18 {HEIGHT - 38} L 18 {HEIGHT - 18} L 38 {HEIGHT - 18}" fill="none" stroke="#8B5CF6" stroke-width="1.8" opacity="0.7"/>
-    <path d="M {WIDTH - 38} {HEIGHT - 18} L {WIDTH - 18} {HEIGHT - 18} L {WIDTH - 18} {HEIGHT - 38}" fill="none" stroke="#22D3EE" stroke-width="1.8" opacity="0.7"/>
-
-    <!-- Terminal Window Header -->
-    <rect x="34" y="22" width="{WIDTH - 68}" height="38" rx="10" fill="#070E1E" stroke="#1E2F54" stroke-width="1.1"/>
-    <circle cx="56" cy="41" r="5" fill="#FF5F56" opacity="0.88"/>
-    <circle cx="74" cy="41" r="5" fill="#FFBD2E" opacity="0.88"/>
-    <circle cx="92" cy="41" r="5" fill="#00E7A4" opacity="0.88"/>
-    <text x="114" y="45" class="term-bar">kaustav@cyber-deck:~$ ./boot_profile.sh --env=public</text>
-    <circle cx="{WIDTH - 184}" cy="41" r="4" fill="#00E7A4">
-        <animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/>
+    <!-- Top Editorial Micro-Bar -->
+    <text x="56" y="48" class="meta">KAUSTAV1409  /  DEVELOPER PORTFOLIO</text>
+    <circle cx="808" cy="44" r="3.5" fill="#2DD4BF">
+        <animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" repeatCount="indefinite"/>
     </circle>
-    <text x="{WIDTH - 172}" y="45" class="status">DECK ONLINE</text>
+    <text x="820" y="48" class="live">SYSTEM READY</text>
+    <line x1="56" y1="68" x2="{WIDTH - 56}" y2="68" stroke="#1E3A5F" stroke-width="1" opacity="0.7"/>
 
-    <!-- Left Column: Identity -->
-    <text x="54" y="96" class="eyebrow">DEVELOPER COMMAND CENTER  ·  @Kaustav1409</text>
-    <text x="54" y="148" class="name">KAUSTAV GHOSH</text>
-    <text x="54" y="179" class="tagline">Full-Stack Developer  ·  Java &amp; Spring Boot  ·  AI  ·  Cybersecurity</text>
-    <text x="54" y="203" class="hud-sub">B.Tech Computer Science &amp; Engineering</text>
+    <!-- Main Focal Typography -->
+    <text x="56" y="148" class="name">KAUSTAV GHOSH</text>
+    <text x="56" y="186" class="subtitle">Full-Stack Developer &amp; Computer Science Student</text>
+    <text x="56" y="216" class="role-line">JAVA  ·  REACT  ·  BACKEND SYSTEMS  ·  AI / CYBERSECURITY</text>
+    <text x="56" y="252" class="quote">“Engineering clean software where reliability meets thoughtful design.”</text>
 
-    <!-- Focus Pills -->
-    {pills_markup}
+    <!-- Restrained Editorial Metadata Chips -->
+    <rect x="56" y="276" width="136" height="32" rx="8" fill="#0B1A2B" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="124" y="296" text-anchor="middle" class="chip">B.TECH CSE</text>
 
-    <!-- Initialization Terminal Strip -->
-    <rect x="54" y="272" width="602" height="40" rx="8" fill="#060D1B" stroke="#22365E" stroke-width="1.2"/>
-    <text x="68" y="297" class="typing" clip-path="url(#typingClip)">&gt; Initializing Cyber Deck... Welcome, explorer.</text>
-    <rect x="518" y="284" width="8" height="16" rx="1" fill="#22D3EE" opacity="0">
-        <animate attributeName="opacity" values="0;0;1;0;1;0;1;0" keyTimes="0;0.52;0.54;0.64;0.74;0.84;0.92;1" dur="7.5s" repeatCount="indefinite"/>
-    </rect>
+    <rect x="204" y="276" width="174" height="32" rx="8" fill="#0B1A2B" stroke="#1E3A5F" stroke-width="1"/>
+    <text x="291" y="296" text-anchor="middle" class="chip">BUILDING KHEYAL</text>
 
-    <!-- Right Column: Holographic Portrait HUD -->
-    <circle cx="{cx}" cy="{cy}" r="{r + 18}" fill="none" stroke="#8B5CF6" stroke-width="1.2" stroke-dasharray="16 10" opacity="0.6">
-        <animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="28s" repeatCount="indefinite"/>
+    <rect x="390" y="276" width="166" height="32" rx="8" fill="#0B1A2B" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.45"/>
+    <text x="473" y="296" text-anchor="middle" class="chip" fill="#2DD4BF">OPEN TO COLLAB</text>
+
+    <!-- Subtle Vertical Divider -->
+    <line x1="658" y1="96" x2="658" y2="306" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="3 6" opacity="0.65"/>
+
+    <!-- Right Editorial Portrait Frame -->
+    <circle cx="{cx}" cy="{cy}" r="{r + 22}" fill="none" stroke="#1E3A5F" stroke-width="1" stroke-dasharray="2 8" opacity="0.8"/>
+    <circle cx="{cx}" cy="{cy}" r="{r + 11}" fill="none" stroke="#38BDF8" stroke-width="1.1" stroke-dasharray="34 22" opacity="0.55">
+        <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="36s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="{cx}" cy="{cy}" r="{r + 9}" fill="none" stroke="#22D3EE" stroke-width="1.3" stroke-dasharray="28 14" opacity="0.7">
-        <animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="20s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="{cx}" cy="{cy}" r="{r + 2}" fill="none" stroke="#22D3EE" stroke-width="1.8" opacity="0.88"/>
+    <circle cx="{cx}" cy="{cy}" r="{r + 1.5}" fill="none" stroke="#94A3B8" stroke-width="1.4" opacity="0.65"/>
     {portrait_markup}
-    <text x="{cx}" y="{cy + r + 38}" text-anchor="middle" class="hud-sub">ID // KAUSTAV GHOSH</text>
+    <text x="{cx}" y="{cy + r + 42}" text-anchor="middle" class="hud-cap">DEVELOPER IDENTITY</text>
 </svg>
 '''
 
@@ -289,7 +246,7 @@ def main() -> None:
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(generate_svg(), encoding="utf-8")
     mode = "real portrait embedded" if load_portrait_data_uri() else "KG monogram"
-    print(f"Generated Cyber Deck hero ({mode}): {OUTPUT_FILE}")
+    print(f"Generated V2 cinematic hero ({mode}): {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

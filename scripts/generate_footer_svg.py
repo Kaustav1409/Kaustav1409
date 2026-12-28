@@ -1,5 +1,5 @@
 """
-Generate the CYBER DECK footer banner SVG.
+Generate CYBER DECK V2 — Minimal Cinematic Footer SVG.
 
 Output:
     assets/footer.svg
@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = ROOT / "assets" / "footer.svg"
 
 WIDTH = 960
-HEIGHT = 88
+HEIGHT = 86
 
 
 def generate_svg() -> str:
@@ -24,44 +24,29 @@ def generate_svg() -> str:
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="Kaustav Ghosh — Cyber Deck closing banner"
+    aria-label="Kaustav Ghosh — Crafted with intent"
 >
     <defs>
-        <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#040812"/>
-            <stop offset="50%" stop-color="#0C132B"/>
-            <stop offset="100%" stop-color="#040812"/>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#04070D"/>
+            <stop offset="50%" stop-color="#091525"/>
+            <stop offset="100%" stop-color="#04070D"/>
         </linearGradient>
-
-        <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-            <stop offset="35%" stop-color="#22D3EE" stop-opacity="0.85"/>
-            <stop offset="65%" stop-color="#8B5CF6" stop-opacity="0.85"/>
-            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+        <linearGradient id="line" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
         </linearGradient>
-
         <style>
-            .tagline {{
-                font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
-                font-size: 16px;
-                font-weight: 700;
-                fill: #F0F7FF;
-                letter-spacing: 5px;
-            }}
-            .sub {{
-                font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
-                font-size: 13px;
-                fill: #98A9C9;
-                letter-spacing: 0.8px;
-            }}
+            .title {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 16px; font-weight: 700; fill: #E2E8F0; letter-spacing: 5px; }}
+            .sub {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; fill: #64748B; letter-spacing: 1.4px; }}
         </style>
     </defs>
 
-    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="16" fill="url(#footerBg)" stroke="#1E2F54" stroke-width="1.3"/>
-    <line x1="60" y1="2" x2="{WIDTH - 60}" y2="2" stroke="url(#accentLine)" stroke-width="2.4"/>
-
-    <text x="{WIDTH / 2:.0f}" y="42" text-anchor="middle" class="tagline">BUILD · SECURE · ELEVATE</text>
-    <text x="{WIDTH / 2:.0f}" y="66" text-anchor="middle" class="sub">Kaustav Ghosh  ·  @Kaustav1409  ·  Cyber Deck Profile</text>
+    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="16" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.1"/>
+    <line x1="80" y1="2" x2="{WIDTH - 80}" y2="2" stroke="url(#line)" stroke-width="1.6"/>
+    <text x="{WIDTH / 2:.0f}" y="42" text-anchor="middle" class="title">PLAN · BUILD · SECURE</text>
+    <text x="{WIDTH / 2:.0f}" y="64" text-anchor="middle" class="sub">KAUSTAV GHOSH  /  @KAUSTAV1409</text>
 </svg>
 '''
 
@@ -69,7 +54,7 @@ def generate_svg() -> str:
 def main() -> None:
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(generate_svg(), encoding="utf-8")
-    print(f"Generated Cyber Deck footer: {OUTPUT_FILE}")
+    print(f"Generated V2 footer: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":
