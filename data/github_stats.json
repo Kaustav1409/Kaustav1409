@@ -89,5 +89,21 @@
       "summary": "Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift",
       "created_at": "2026-12-26T18:32:21Z"
     }
-  ]
+  ],
+  "languages": {
+    "TypeScript": 2009812,
+    "JavaScript": 1069224,
+    "Dart": 821703,
+    "CSS": 282467,
+    "HTML": 220988,
+    "Java": 202456,
+    "Python": 76339,
+    "PowerShell": 7595,
+    "PLpgSQL": 5371,
+    "Batchfile": 1134,
+    "Swift": 900,
+    "Dockerfile": 610,
+    "Kotlin": 126,
+    "Objective-C": 38
+  }
 }

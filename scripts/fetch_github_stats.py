@@ -117,10 +117,19 @@ def main() -> None:
     print(f"Fetching GitHub stats for @{USERNAME}...")
     try:
         user = api_get(f"{API_BASE}/users/{USERNAME}")
-        repos = api_get(
-            f"{API_BASE}/users/{USERNAME}/repos",
-            params={"per_page": 100, "sort": "updated", "type": "owner"},
-        )
+        repos: list[dict] = []
+        page = 1
+        while True:
+            batch = api_get(
+                f"{API_BASE}/users/{USERNAME}/repos",
+                params={"per_page": 100, "page": page, "sort": "updated", "type": "owner"},
+            )
+            if not batch:
+                break
+            repos.extend(batch)
+            if len(batch) < 100:
+                break
+            page += 1
         events_raw = api_get(
             f"{API_BASE}/users/{USERNAME}/events/public",
             params={"per_page": 30},

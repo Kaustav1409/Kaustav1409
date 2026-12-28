@@ -35,20 +35,41 @@ TEAL = "#4FD1C5"
 ORCHID = "#A78BFA"
 
 LANG_COLORS: dict[str, str] = {
-    "TypeScript": "#60A5FA",
+    "TypeScript": "#3B82F6",
     "JavaScript": "#F2C94C",
     "Java": "#F08A5D",
     "Python": "#4FD1C5",
     "Dart": "#38BDF8",
-    "HTML": "#E07A5F",
+    "HTML": "#E05D44",
     "CSS": "#A78BFA",
+    "SCSS": "#EC4899",
     "Shell": "#6EE7B7",
-    "C": "#94A3B8",
-    "C++": "#F472B6",
+    "PowerShell": "#6366F1",
+    "Batchfile": "#94A3B8",
+    "PLpgSQL": "#818CF8",
     "SQL": "#FFB07C",
+    "C": "#64748B",
+    "C++": "#F472B6",
+    "C#": "#22C55E",
     "Kotlin": "#C084FC",
+    "Swift": "#FB923C",
+    "Go": "#2DD4BF",
+    "Rust": "#D97706",
+    "PHP": "#8B5CF6",
+    "Ruby": "#EF4444",
+    "Vue": "#34D399",
+    "Svelte": "#F97316",
+    "Dockerfile": "#0EA5E9",
+    "Makefile": "#A3E635",
+    "CMake": "#22D3EE",
+    "Objective-C": "#60A5FA",
+    "Jupyter Notebook": "#F59E0B",
+    "Other": "#868096",
 }
-FALLBACK_COLORS = [TEAL, COPPER, ORCHID, "#60A5FA", "#F2C94C", "#E07A9B"]
+FALLBACK_COLORS = [
+    "#4FD1C5", "#F08A5D", "#A78BFA", "#3B82F6", "#F2C94C", "#EC4899",
+    "#34D399", "#FB923C", "#22D3EE", "#C084FC", "#A3E635", "#F472B6",
+]
 
 
 def escape_xml(value: object) -> str:
@@ -280,18 +301,27 @@ def render_streak_card(contrib_data: dict) -> str:
 
 
 def compute_languages(stats_data: dict) -> tuple[list[tuple[str, float, str]], str]:
-    """Return ([(lang, pct, color)], subtitle) from real byte-level data or recent_repos fallback."""
+    """Return ([(lang, pct, color)], subtitle) across ALL owned repos with exact byte ratios."""
     byte_langs = stats_data.get("languages") or {}
     if isinstance(byte_langs, dict) and sum(int(v) for v in byte_langs.values()) > 0:
         total_bytes = sum(int(v) for v in byte_langs.values())
-        sorted_items = sorted(byte_langs.items(), key=lambda kv: int(kv[1]), reverse=True)[:6]
-        shown_total = sum(int(v) for _, v in sorted_items)
-        result = []
-        for idx, (name, b) in enumerate(sorted_items):
-            pct = (int(b) / shown_total) * 100.0 if shown_total else 0.0
-            color = LANG_COLORS.get(name, FALLBACK_COLORS[idx % len(FALLBACK_COLORS)])
+        sorted_items = sorted(byte_langs.items(), key=lambda kv: int(kv[1]), reverse=True)
+        result: list[tuple[str, float, str]] = []
+        used_colors: set[str] = set()
+        for name, b in sorted_items:
+            pct = (int(b) / total_bytes) * 100.0
+            color = LANG_COLORS.get(name)
+            if not color or color in used_colors:
+                for cand in FALLBACK_COLORS:
+                    if cand not in used_colors:
+                        color = cand
+                        break
+                else:
+                    color = FALLBACK_COLORS[len(result) % len(FALLBACK_COLORS)]
+            used_colors.add(color)
             result.append((name, pct, color))
-        return result, ""
+        n = len(result)
+        return result, f"All {n} languages · auto-updated every 6h"
 
     # Honest fallback strictly from real recent_repos primary languages currently on disk
     counts: dict[str, int] = {}
@@ -302,7 +332,7 @@ def compute_languages(stats_data: dict) -> tuple[list[tuple[str, float, str]], s
     total_repos = sum(counts.values())
     if total_repos == 0:
         return [], "No language data yet"
-    sorted_items = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)[:6]
+    sorted_items = sorted(counts.items(), key=lambda kv: kv[1], reverse=True)
     result = []
     for idx, (name, cnt) in enumerate(sorted_items):
         pct = (cnt / total_repos) * 100.0
@@ -312,36 +342,45 @@ def compute_languages(stats_data: dict) -> tuple[list[tuple[str, float, str]], s
 
 
 def render_languages_card(stats_data: dict) -> str:
-    w, h = 495, 152
+    w = 960
     langs, subtitle = compute_languages(stats_data)
 
-    bar_x, bar_y, bar_w, bar_h = 26, 62, w - 52, 10
+    # Dynamic height based on legend rows (3 columns per row, wide comfortable spacing)
+    cols = 3
+    rows = max(1, (len(langs) + cols - 1) // cols)
+    h = 104 + rows * 28 + 18
+
+    bar_x, bar_y, bar_w, bar_h = 34, 64, w - 68, 14
     segments = []
     cursor_x = float(bar_x)
     for name, pct, color in langs:
         seg_w = (pct / 100.0) * bar_w
         if seg_w <= 0:
             continue
+        # Ensure tiny real languages stay subtly visible as a 1.5px hairline tick in the bar
+        draw_w = max(seg_w, 1.5) if pct > 0 else 0
         segments.append(
-            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{seg_w + 0.5:.2f}" height="{bar_h}" fill="{color}"/>'
+            f'<rect x="{cursor_x:.2f}" y="{bar_y}" width="{draw_w + 0.4:.2f}" height="{bar_h}" fill="{color}">'
+            f'<title>{escape_xml(name)}: {pct:.2f}%</title></rect>'
         )
         cursor_x += seg_w
 
     legend_items = []
-    col_w = 154
+    col_w = (w - 68) / cols
     for idx, (name, pct, color) in enumerate(langs):
-        col = idx % 3
-        row = idx // 3
-        lx = 26 + col * col_w
-        ly = 98 + row * 24
+        col = idx % cols
+        row = idx // cols
+        lx = 34 + col * col_w
+        ly = 112 + row * 28
+        pct_text = f"{pct:.2f}%" if pct >= 0.01 else "<0.01%"
         legend_items.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.5" fill="{color}"/>'
-            f'<text x="{lx + 16}" y="{ly}" class="leg">{escape_xml(name)}  '
-            f'<tspan class="pct">{pct:.2f}%</tspan></text>'
+            f'<circle cx="{lx + 6:.1f}" cy="{ly - 4}" r="5" fill="{color}"/>'
+            f'<text x="{lx + 20:.1f}" y="{ly}" class="leg">{escape_xml(name)}  '
+            f'<tspan class="pct">{escape_xml(pct_text)}</tspan></text>'
         )
 
     sub_markup = (
-        f'<text x="{w - 26}" y="38" text-anchor="end" class="sub">{escape_xml(subtitle)}</text>'
+        f'<text x="{w - 34}" y="40" text-anchor="end" class="sub">{escape_xml(subtitle)}</text>'
         if subtitle
         else ""
     )
@@ -360,23 +399,23 @@ def render_languages_card(stats_data: dict) -> str:
             <stop offset="100%" stop-color="{BG_ALT}"/>
         </linearGradient>
         <clipPath id="barClip">
-            <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5"/>
+            <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7"/>
         </clipPath>
         <style>
-            .title {{ font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; font-size: 17px; font-weight: 700; fill: {TEAL}; }}
-            .sub {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 9.5px; font-weight: 600; fill: {MUTED}; }}
-            .leg {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 12px; font-weight: 600; fill: {LABEL}; }}
-            .pct {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 11px; font-weight: 600; fill: {MUTED}; }}
+            .title {{ font-family: "Segoe UI", Inter, "Helvetica Neue", Arial, sans-serif; font-size: 18px; font-weight: 700; fill: {TEAL}; }}
+            .sub {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: {MUTED}; }}
+            .leg {{ font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 13.5px; font-weight: 600; fill: {LABEL}; }}
+            .pct {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 12px; font-weight: 600; fill: {MUTED}; }}
         </style>
     </defs>
 
     <rect x="0.8" y="0.8" width="{w - 1.6}" height="{h - 1.6}" rx="10" fill="url(#lBg)" stroke="{BORDER}" stroke-width="1.4"/>
-    <rect x="26" y="0.8" width="90" height="2.6" rx="1.3" fill="{ORCHID}"/>
+    <rect x="34" y="0.8" width="120" height="2.8" rx="1.4" fill="{ORCHID}"/>
 
-    <text x="26" y="38" class="title">Most Used Languages</text>
+    <text x="34" y="40" class="title">Most Used Languages</text>
     {sub_markup}
 
-    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="5" fill="#262332"/>
+    <rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="{bar_h}" rx="7" fill="#262332"/>
     <g clip-path="url(#barClip)">{"".join(segments)}</g>
     {"".join(legend_items)}
 </svg>

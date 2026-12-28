@@ -56,8 +56,8 @@
   <img src="./assets/activity.svg" width="49%" alt="Kaustav Ghosh's GitHub Stats" />
   <img src="./assets/streak.svg" width="49%" alt="Contribution Streak" />
 </p>
-<p align="left">
-  <img src="./assets/languages.svg" width="49%" alt="Most Used Languages" />
+<p align="center">
+  <img src="./assets/languages.svg" width="100%" alt="Most Used Languages" />
 </p>
 
 ### LeetCode
