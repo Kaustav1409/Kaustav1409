@@ -1,17 +1,17 @@
 """
-Fetch currently playing or recently played track from Spotify Web API
-and render a premium cyber-ops music terminal SVG.
+Fetch the LAST PLAYED song from Spotify Web API using OAuth refresh token
+and render a minimal, premium cinematic music strip SVG.
 
-Zero external dependencies required (uses Python stdlib urllib).
-Credentials MUST be supplied via environment variables / GitHub Actions Secrets:
-    SPOTIFY_CLIENT_ID
-    SPOTIFY_CLIENT_SECRET
-    SPOTIFY_REFRESH_TOKEN
+EXACT DISPLAY REQUIREMENT:
+    - Song title
+    - Artist
+    - Album artwork (if available)
+    - Spotify link (via clickable anchor in README.md)
 
-NEVER commit tokens, client secrets, or .env files to git.
+NO listening duration, NO progress bars, NO stats, NO track counts, NO history.
 
 Outputs:
-    data/spotify.json (non-sensitive track metadata only)
+    data/spotify.json
     assets/spotify.svg
 """
 
@@ -37,6 +37,7 @@ CLIENT_SECRET = os.getenv("SPOTIFY_CLIENT_SECRET", "").strip()
 REFRESH_TOKEN = os.getenv("SPOTIFY_REFRESH_TOKEN", "").strip()
 
 WIDTH = 960
+HEIGHT = 112
 
 
 def escape_xml(value: object) -> str:
@@ -50,7 +51,7 @@ def escape_xml(value: object) -> str:
     )
 
 
-def truncate(text: str, limit: int = 38) -> str:
+def truncate(text: str, limit: int = 44) -> str:
     return text if len(text) <= limit else text[: limit - 1] + "…"
 
 
@@ -88,8 +89,7 @@ def spotify_get_json(url: str, token: str) -> tuple[int, dict | None]:
                 return resp.status, json.loads(raw.decode("utf-8"))
         except urllib.error.HTTPError as exc:
             if exc.code == 429 and attempt == 1:
-                retry_after = int(exc.headers.get("Retry-After", "3"))
-                time.sleep(min(retry_after, 15))
+                time.sleep(min(int(exc.headers.get("Retry-After", "3")), 15))
                 continue
             if exc.code == 204:
                 return 204, None
@@ -101,170 +101,122 @@ def fetch_album_art_data_uri(url: str | None) -> str | None:
     if not url:
         return None
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Kaustav1409-Profile/2.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Kaustav1409-Profile/3.0"})
         with urllib.request.urlopen(req, timeout=15) as resp:
-            content_type = resp.headers.get("Content-Type", "image/jpeg").split(";")[0]
-            encoded = base64.b64encode(resp.read()).decode("ascii")
-            return f"data:{content_type};base64,{encoded}"
+            ctype = resp.headers.get("Content-Type", "image/jpeg").split(";")[0]
+            b64 = base64.b64encode(resp.read()).decode("ascii")
+            return f"data:{ctype};base64,{b64}"
     except Exception:
         return None
 
 
-def extract_track_metadata(item: dict, status: str, is_playing: bool) -> dict:
-    images = (item.get("album") or {}).get("images") or []
-    art_url = images[1]["url"] if len(images) > 1 else (images[0]["url"] if images else None)
-    return {
-        "status": status,
-        "is_playing": is_playing,
-        "track": item.get("name", "Unknown Track"),
-        "artist": ", ".join(a.get("name", "") for a in item.get("artists", [])),
-        "album": (item.get("album") or {}).get("name", ""),
-        "track_url": (item.get("external_urls") or {}).get("spotify", ""),
-        "art_url": art_url,
-        "fetched_at": datetime.now(timezone.utc).isoformat(),
-    }
-
-
-def fetch_spotify_track() -> dict | None:
+def fetch_last_played_track() -> dict | None:
     token = get_access_token()
-
-    code, cur = spotify_get_json("https://api.spotify.com/v1/me/player/currently-playing", token)
-    if code == 200 and cur and cur.get("item"):
-        is_playing = bool(cur.get("is_playing"))
-        return extract_track_metadata(cur["item"], "NOW PLAYING" if is_playing else "PAUSED", is_playing)
 
     code, rec = spotify_get_json("https://api.spotify.com/v1/me/player/recently-played?limit=1", token)
     if code == 200 and rec:
         items = rec.get("items") or []
         if items and items[0].get("track"):
-            return extract_track_metadata(items[0]["track"], "RECENTLY PLAYED", False)
+            item = items[0]["track"]
+            images = (item.get("album") or {}).get("images") or []
+            art_url = images[1]["url"] if len(images) > 1 else (images[0]["url"] if images else None)
+            return {
+                "track": item.get("name", "Unknown Track"),
+                "artist": ", ".join(a.get("name", "") for a in item.get("artists", [])),
+                "track_url": (item.get("external_urls") or {}).get("spotify", ""),
+                "art_url": art_url,
+                "fetched_at": datetime.now(timezone.utc).isoformat(),
+            }
+
+    code, cur = spotify_get_json("https://api.spotify.com/v1/me/player/currently-playing", token)
+    if code == 200 and cur and cur.get("item"):
+        item = cur["item"]
+        images = (item.get("album") or {}).get("images") or []
+        art_url = images[1]["url"] if len(images) > 1 else (images[0]["url"] if images else None)
+        return {
+            "track": item.get("name", "Unknown Track"),
+            "artist": ", ".join(a.get("name", "") for a in item.get("artists", [])),
+            "track_url": (item.get("external_urls") or {}).get("spotify", ""),
+            "art_url": art_url,
+            "fetched_at": datetime.now(timezone.utc).isoformat(),
+        }
 
     return None
 
 
 def render_standby() -> str:
-    height = 112
     return f'''<svg
     xmlns="http://www.w3.org/2000/svg"
     width="{WIDTH}"
-    height="{height}"
-    viewBox="0 0 {WIDTH} {height}"
+    height="{HEIGHT}"
+    viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="Spotify listening module in standby — OAuth not yet connected"
+    aria-label="Spotify — No recent playback available"
 >
     <defs>
-        <linearGradient id="spBg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#04070D"/>
-            <stop offset="60%" stop-color="#07111F"/>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#040A14"/>
             <stop offset="100%" stop-color="#0B1A2B"/>
         </linearGradient>
-        <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.72"/>
-            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.18"/>
-        </linearGradient>
         <style>
-            .eyebrow {{ font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #00E7A4; letter-spacing: 1.4px; }}
-            .pill {{ font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #8CA9C7; letter-spacing: 0.8px; }}
-            .msg {{ font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; font-weight: 600; fill: #DCEBFF; }}
-            .sub {{ font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; fill: #8CA9C7; }}
+            .kicker {{ font-family: "JetBrains Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }}
+            .title {{ font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 18px; font-weight: 700; fill: #94A3B8; }}
         </style>
     </defs>
-
-    <rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="18" fill="url(#spBg)" stroke="#1D3B5E" stroke-width="1.4"/>
-    <line x1="28" y1="2" x2="{WIDTH - 28}" y2="2" stroke="url(#topLine)" stroke-width="2.5"/>
-
-    <text x="34" y="38" class="eyebrow">SPOTIFY LISTENING TERMINAL</text>
-    <rect x="{WIDTH - 166}" y="20" width="132" height="26" rx="6" fill="#0B1C31" stroke="#4B6480" stroke-width="1"/>
-    <text x="{WIDTH - 100}" y="37" text-anchor="middle" class="pill">STANDBY</text>
-    <text x="34" y="70" class="msg">Connect Spotify OAuth secrets to show live or recently played tracks.</text>
-    <text x="34" y="92" class="sub">See SETUP.md for step-by-step authorization  ·  Zero fabricated playback data</text>
+    <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
+    <text x="44" y="44" class="kicker">LAST PLAYED</text>
+    <text x="44" y="72" class="title">No recent Spotify playback available</text>
+    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
 </svg>
 '''
 
 
-def render_track_card(data: dict, art_uri: str | None = None, stale: bool = False) -> str:
-    height = 200
-    is_playing = bool(data.get("is_playing")) and not stale
-    status = "STALE CACHE" if stale else data.get("status", "RECENTLY PLAYED")
-    status_color = "#FFBD2E" if stale else ("#00E7A4" if is_playing else "#48D7FF")
-    updated = (data.get("fetched_at") or "")[:16].replace("T", " ")
-
+def render_track_card(data: dict, art_uri: str | None = None) -> str:
     art_block = (
-        f'<image href="{art_uri}" x="34" y="64" width="108" height="108" clip-path="url(#artClip)" preserveAspectRatio="xMidYMid slice"/>'
+        f'<image href="{art_uri}" x="24" y="20" width="72" height="72" clip-path="url(#artClip)" preserveAspectRatio="xMidYMid slice"/>'
         if art_uri
-        else '<rect x="34" y="64" width="108" height="108" rx="12" fill="#0D223D" stroke="#1F456F"/><text x="88" y="123" text-anchor="middle" class="eyebrow">AUDIO</text>'
+        else (
+            '<rect x="24" y="20" width="72" height="72" rx="10" fill="#0B1C2E" stroke="#1B3B54" stroke-width="1"/>'
+            '<circle cx="60" cy="56" r="18" fill="none" stroke="#2AB8A8" stroke-width="1.3" opacity="0.8"/>'
+            '<circle cx="60" cy="56" r="5" fill="#2AB8A8" opacity="0.85"/>'
+        )
     )
 
-    eq_bars = []
-    for idx in range(10):
-        bx = 782 + idx * 13
-        if is_playing:
-            heights = ["8;30;14;38;8", "20;8;34;12;20", "14;38;8;26;14"][idx % 3]
-            eq_bars.append(
-                f'<rect x="{bx}" y="120" width="7" height="22" rx="3" fill="{status_color}">'
-                f'<animate attributeName="height" values="{heights}" dur="{1.0 + idx * 0.09:.2f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y" values="148;116;134;108;148" dur="{1.0 + idx * 0.09:.2f}s" repeatCount="indefinite"/>'
-                f"</rect>"
-            )
-        else:
-            heights = ["6;18;9;14;6", "12;6;20;10;12", "8;16;6;14;8"][idx % 3]
-            eq_bars.append(
-                f'<rect x="{bx}" y="128" width="7" height="16" rx="3" fill="#48D7FF" opacity="0.5">'
-                f'<animate attributeName="height" values="{heights}" dur="{2.2 + idx * 0.14:.2f}s" repeatCount="indefinite"/>'
-                f'<animate attributeName="y" values="144;132;140;136;144" dur="{2.2 + idx * 0.14:.2f}s" repeatCount="indefinite"/>'
-                f"</rect>"
-            )
+    track = escape_xml(truncate(data.get("track", ""), 42))
+    artist = escape_xml(truncate(data.get("artist", ""), 50))
 
     return f'''<svg
     xmlns="http://www.w3.org/2000/svg"
     width="{WIDTH}"
-    height="{height}"
-    viewBox="0 0 {WIDTH} {height}"
+    height="{HEIGHT}"
+    viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="Spotify {escape_xml(status)}: {escape_xml(data.get('track', ''))}"
+    aria-label="Last played on Spotify: {track} by {artist}"
 >
     <defs>
-        <linearGradient id="spBg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#040812"/>
-            <stop offset="58%" stop-color="#081224"/>
-            <stop offset="100%" stop-color="#110E2D"/>
-        </linearGradient>
-        <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#00E7A4" stop-opacity="0.9"/>
-            <stop offset="55%" stop-color="#8B5CF6" stop-opacity="0.75"/>
-            <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.3"/>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#040A14"/>
+            <stop offset="55%" stop-color="#081624"/>
+            <stop offset="100%" stop-color="#0D1F2D"/>
         </linearGradient>
         <clipPath id="artClip">
-            <rect x="34" y="64" width="108" height="108" rx="12"/>
+            <rect x="24" y="20" width="72" height="72" rx="10"/>
         </clipPath>
         <style>
-            .eyebrow {{ font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #00E7A4; letter-spacing: 1.4px; }}
-            .pill {{ font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.8px; }}
-            .track {{ font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 26px; font-weight: 800; fill: #E6F2FF; }}
-            .artist {{ font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 17px; fill: #48D7FF; }}
-            .album {{ font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; fill: #9EC0E0; }}
-            .footer {{ font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; fill: #7E9AB8; }}
+            .kicker {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }}
+            .track {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 24px; font-weight: 700; fill: #F8FAFC; }}
+            .artist {{ font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14.5px; fill: #94A3B8; }}
+            .open {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #7DD3FC; letter-spacing: 1px; }}
         </style>
     </defs>
 
-    <rect x="1" y="1" width="{WIDTH - 2}" height="{height - 2}" rx="18" fill="url(#spBg)" stroke="#1D3B5E" stroke-width="1.4"/>
-    <line x1="28" y1="2" x2="{WIDTH - 28}" y2="2" stroke="url(#topLine)" stroke-width="2.5"/>
-
-    <text x="34" y="38" class="eyebrow">SPOTIFY LISTENING TERMINAL</text>
-    <rect x="{WIDTH - 196}" y="20" width="162" height="24" rx="6" fill="#0B1C31" stroke="{status_color}" stroke-width="1" stroke-opacity="0.7"/>
-    <text x="{WIDTH - 115}" y="36" text-anchor="middle" class="pill" fill="{status_color}">{escape_xml(status)}</text>
-    <line x1="34" y1="52" x2="{WIDTH - 34}" y2="52" stroke="#1A3556" stroke-width="1"/>
-
+    <rect width="{WIDTH}" height="{HEIGHT}" rx="16" fill="url(#bg)"/>
     {art_block}
-    <rect x="34" y="64" width="108" height="108" rx="12" fill="none" stroke="#1F456F" stroke-width="1.2"/>
-
-    <text x="168" y="96" class="track">{escape_xml(truncate(data.get("track", ""), 32))}</text>
-    <text x="168" y="126" class="artist">{escape_xml(truncate(data.get("artist", ""), 40))}</text>
-    <text x="168" y="154" class="album">{escape_xml(truncate(data.get("album", ""), 44))}</text>
-    {"".join(eq_bars)}
-
-    <text x="34" y="190" class="footer">UPDATED {escape_xml(updated)} UTC  ·  SOURCE: Spotify Web API</text>
+    <text x="116" y="36" class="kicker">LAST PLAYED  ·  SPOTIFY</text>
+    <text x="116" y="64" class="track">{track}</text>
+    <text x="116" y="88" class="artist">{artist}</text>
+    <text x="{WIDTH - 36}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
+    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
 </svg>
 '''
 
@@ -280,34 +232,30 @@ def main() -> None:
 
     if not (CLIENT_ID and CLIENT_SECRET and REFRESH_TOKEN):
         if cached:
-            SVG_FILE.write_text(render_track_card(cached, stale=True), encoding="utf-8")
-            print("Spotify secrets not configured; rendered cached snapshot.")
+            SVG_FILE.write_text(render_track_card(cached), encoding="utf-8")
+            print(f"Spotify secrets not set; rendered cached track: {cached.get('track')}")
         else:
             SVG_FILE.write_text(render_standby(), encoding="utf-8")
-            print("Spotify secrets not configured; generated standby spotify.svg")
+            print("Spotify secrets not configured; generated inactive spotify.svg")
         return
 
     try:
-        track = fetch_spotify_track()
+        track = fetch_last_played_track()
         if not track:
-            if cached:
-                SVG_FILE.write_text(render_track_card(cached, stale=True), encoding="utf-8")
-            else:
-                SVG_FILE.write_text(render_standby(), encoding="utf-8")
-            print("No Spotify playback data available.")
+            SVG_FILE.write_text(render_track_card(cached) if cached else render_standby(), encoding="utf-8")
             return
         art_uri = fetch_album_art_data_uri(track.pop("art_url", None))
         DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
         DATA_FILE.write_text(json.dumps(track, indent=2, ensure_ascii=False), encoding="utf-8")
-        SVG_FILE.write_text(render_track_card(track, art_uri, stale=False), encoding="utf-8")
-        print(f"Updated Spotify SVG: {track['status']} — {track['track']}")
+        SVG_FILE.write_text(render_track_card(track, art_uri), encoding="utf-8")
+        print(f"Updated minimal Spotify SVG: {track['track']} — {track['artist']}")
     except Exception as exc:
         if cached:
-            SVG_FILE.write_text(render_track_card(cached, stale=True), encoding="utf-8")
-            print(f"Warning: Spotify update failed ({exc}). Kept cached snapshot.")
+            SVG_FILE.write_text(render_track_card(cached), encoding="utf-8")
+            print(f"Warning: Spotify fetch failed ({exc}); kept cached track.")
         else:
             SVG_FILE.write_text(render_standby(), encoding="utf-8")
-            print(f"Warning: Spotify update failed ({exc}). Rendered standby card.")
+            print(f"Warning: Spotify fetch failed ({exc}); rendered inactive state.")
 
 
 if __name__ == "__main__":

@@ -1,9 +1,8 @@
 """
-Generate CYBER DECK V2 — DEVELOPER MISSION CONTROL (Commit Constellation).
+Generate atmospheric Mission-Control Commit Constellation SVG.
 
-Completely replaces Pac-Man with an original, sophisticated, data-driven
-Commit Constellation & Orbital Campaign Timeline built exclusively from real
-GitHub contribution data in data/contributions.json.
+Uses genuine GitHub contribution data from data/contributions.json.
+Zero Pac-Man, zero fake games, restrained steel-blue / teal / icy-cyan palette.
 
 Output:
     assets/contributions.svg
@@ -21,13 +20,12 @@ INPUT_FILE = ROOT / "data" / "contributions.json"
 OUTPUT_FILE = ROOT / "assets" / "contributions.svg"
 
 WIDTH = 960
-HEIGHT = 318
+HEIGHT = 286
 
-# Cinematic Midnight -> Steel Blue -> Teal -> Electric Cyan -> Silver peak
 LEVEL_COLORS = {
-    0: "#101E30",
-    1: "#1D4E68",
-    2: "#0F766E",
+    0: "#101E2E",
+    1: "#1B4A5E",
+    2: "#227D7A",
     3: "#38BDF8",
     4: "#E2E8F0",
 }
@@ -90,30 +88,26 @@ def generate_svg(data: dict) -> str:
     days = data.get("days", [])
     stats = data.get("statistics", {})
     username = data.get("username", "Kaustav1409")
-    fetched_at = data.get("fetched_at", "")
-
     total = int(stats.get("total", 0))
     current_streak = int(stats.get("current_streak", 0))
     longest_streak = int(stats.get("longest_streak", 0))
     best_day = stats.get("best_day") or {}
-    best_date = best_day.get("date", "N/A")
+    best_date = best_day.get("date", "")
     best_count = int(best_day.get("count", 0))
 
     weeks = build_calendar(days)
     week_count = max(1, len(weeks))
 
-    # Map constellation grid nicely across 960px card
-    grid_x = 64
-    grid_y = 148
-    grid_w = WIDTH - grid_x - 42
+    grid_x = 56
+    grid_y = 122
+    grid_w = WIDTH - grid_x - 36
     step_x = grid_w / max(1, week_count - 1)
     step_y = 17
 
-    # Collect active star nodes + build subtle constellation links between nearby active days
-    constellation_lines: list[str] = []
-    node_markup: list[str] = []
+    links: list[str] = []
+    nodes: list[str] = []
     peak_coords: tuple[float, float] | None = None
-    prev_active: tuple[float, float, int] | None = None
+    prev: tuple[float, float, int] | None = None
 
     for w_idx, week in enumerate(weeks):
         cx = grid_x + w_idx * step_x
@@ -127,72 +121,40 @@ def generate_svg(data: dict) -> str:
             color = LEVEL_COLORS[level]
 
             if count == 0:
-                node_markup.append(
-                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.1" fill="{color}" opacity="0.65">'
+                nodes.append(
+                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.0" fill="{color}" opacity="0.62">'
                     f'<title>0 contributions on {escape_xml(d_str)}</title></circle>'
                 )
             else:
-                r = 2.8 + level * 1.15
-                extra = ""
-                if level >= 3:
-                    dur = 3.0 + (w_idx % 5) * 0.45
-                    begin = (w_idx * 0.05 + d_idx * 0.08) % 3.0
-                    extra = f'<animate attributeName="opacity" values="0.72;1;0.72" dur="{dur:.2f}s" begin="{begin:.2f}s" repeatCount="indefinite"/>'
+                r = 2.7 + level * 1.15
                 if d_str == best_date and best_count > 0:
                     peak_coords = (cx, cy)
-
-                # Connect nearby active nodes into subtle constellation paths
-                if prev_active is not None:
-                    px, py, pw = prev_active
-                    if w_idx - pw <= 1 and abs(cy - py) <= step_y * 2.2:
-                        constellation_lines.append(
-                            f'<line x1="{px:.1f}" y1="{py:.1f}" x2="{cx:.1f}" y2="{cy:.1f}" stroke="#38BDF8" stroke-width="0.9" opacity="0.28"/>'
-                        )
-                prev_active = (cx, cy, w_idx)
-
-                node_markup.append(
-                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{color}" opacity="0.92">'
-                    f'<title>{count} contributions on {escape_xml(d_str)}</title>{extra}</circle>'
+                if prev is not None and w_idx - prev[2] <= 1 and abs(cy - prev[1]) <= step_y * 2.2:
+                    links.append(
+                        f'<line x1="{prev[0]:.1f}" y1="{prev[1]:.1f}" x2="{cx:.1f}" y2="{cy:.1f}" stroke="#2AB8A8" stroke-width="0.85" opacity="0.26"/>'
+                    )
+                prev = (cx, cy, w_idx)
+                nodes.append(
+                    f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="{color}" opacity="0.95">'
+                    f'<title>{count} contributions on {escape_xml(d_str)}</title></circle>'
                 )
 
-    peak_marker = ""
+    peak_ring = ""
     if peak_coords:
         px, py = peak_coords
-        peak_marker = f'''
-    <circle cx="{px:.1f}" cy="{py:.1f}" r="11" fill="none" stroke="#2DD4BF" stroke-width="1.2" opacity="0.85">
-        <animate attributeName="r" values="8;14;8" dur="3.4s" repeatCount="indefinite"/>
-        <animate attributeName="opacity" values="0.85;0.2;0.85" dur="3.4s" repeatCount="indefinite"/>
-    </circle>'''
+        peak_ring = (
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="11" fill="none" stroke="#7DD3FC" stroke-width="1" opacity="0.75">'
+            f'<animate attributeName="r" values="8;14;8" dur="3.6s" repeatCount="indefinite"/>'
+            f'<animate attributeName="opacity" values="0.75;0.2;0.75" dur="3.6s" repeatCount="indefinite"/></circle>'
+        )
 
     month_labels = [
-        f'<text x="{grid_x + w_idx * step_x:.1f}" y="{grid_y - 16}" class="month">{lbl}</text>'
+        f'<text x="{grid_x + w_idx * step_x:.1f}" y="{grid_y - 18}" class="month">{lbl}</text>'
         for w_idx, lbl in build_month_labels(weeks)
     ]
 
-    day_labels = [
-        f'<text x="38" y="{grid_y + row * step_y + 3}" class="month">{lbl}</text>'
-        for lbl, row in [("M", 1), ("W", 3), ("F", 5)]
-    ]
-
-    kpis = [
-        ("TOTAL", f"{total:,}", "#F8FAFC"),
-        ("STREAK", f"{current_streak}d", "#2DD4BF"),
-        ("LONGEST", f"{longest_streak}d", "#38BDF8"),
-        ("PEAK DAY", f"{best_count}", "#E2E8F0"),
-    ]
-    kpi_nodes = []
-    for idx, (label, val, color) in enumerate(kpis):
-        x = 468 + idx * 116
-        kpi_nodes.append(
-            f'''
-    <rect x="{x}" y="28" width="106" height="58" rx="10" fill="#091525" stroke="#1E3A5F" stroke-width="1"/>
-    <text x="{x + 53}" y="47" text-anchor="middle" class="kpi-lbl">{label}</text>
-    <text x="{x + 53}" y="74" text-anchor="middle" class="kpi-val" fill="{color}">{escape_xml(val)}</text>'''
-        )
-
-    sync_label = f"SYNCED {escape_xml(fetched_at[:10])}" if fetched_at else "SOURCE: data/contributions.json"
-    legend_dots = "".join(
-        f'<circle cx="{768 + lvl * 22}" cy="292" r="{2.4 + lvl * 0.9:.1f}" fill="{LEVEL_COLORS[lvl]}"/>'
+    legend = "".join(
+        f'<circle cx="{808 + lvl * 20}" cy="264" r="{2.2 + lvl * 0.85:.1f}" fill="{LEVEL_COLORS[lvl]}"/>'
         for lvl in range(5)
     )
 
@@ -202,60 +164,51 @@ def generate_svg(data: dict) -> str:
     height="{HEIGHT}"
     viewBox="0 0 {WIDTH} {HEIGHT}"
     role="img"
-    aria-label="Developer Mission Control — Commit Constellation for @{escape_xml(username)}: {total:,} contributions"
+    aria-label="GitHub contribution constellation for @{escape_xml(username)}: {total:,} contributions"
 >
     <defs>
         <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#04070D"/>
-            <stop offset="55%" stop-color="#07111F"/>
-            <stop offset="100%" stop-color="#0B1A2B"/>
+            <stop offset="0%" stop-color="#030710"/>
+            <stop offset="60%" stop-color="#07131E"/>
+            <stop offset="100%" stop-color="#0B1E2E"/>
         </linearGradient>
-        <linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.65"/>
-            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.55"/>
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.2"/>
-        </linearGradient>
+        <radialGradient id="depthGlow" cx="50%" cy="62%" r="55%">
+            <stop offset="0%" stop-color="#2AB8A8" stop-opacity="0.11"/>
+            <stop offset="100%" stop-color="#030710" stop-opacity="0"/>
+        </radialGradient>
         <style>
-            .eyebrow {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #2DD4BF; letter-spacing: 1.6px; }}
-            .title {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 24px; font-weight: 800; fill: #F8FAFC; letter-spacing: -0.3px; }}
-            .sub {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10.5px; fill: #64748B; letter-spacing: 0.8px; }}
-            .kpi-lbl {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 9.5px; fill: #64748B; letter-spacing: 1px; }}
-            .kpi-val {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 21px; font-weight: 800; }}
-            .month {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 9.5px; fill: #64748B; letter-spacing: 0.6px; }}
+            .num {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }}
+            .big {{ font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 32px; font-weight: 800; fill: #F8FAFC; }}
+            .unit {{ font-family: "Manrope", "Segoe UI", sans-serif; font-size: 13.5px; fill: #94A3B8; }}
+            .kpi {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; fill: #94A3B8; letter-spacing: 0.8px; }}
+            .month {{ font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 9px; fill: #64748B; letter-spacing: 0.6px; }}
         </style>
     </defs>
 
-    <!-- Shell -->
-    <rect x="1" y="1" width="{WIDTH - 2}" height="{HEIGHT - 2}" rx="20" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.2"/>
-    <line x1="40" y1="2" x2="{WIDTH - 40}" y2="2" stroke="url(#edge)" stroke-width="1.8"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" rx="18" fill="url(#bg)"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" rx="18" fill="url(#depthGlow)"/>
 
     <!-- Header -->
-    <text x="40" y="42" class="eyebrow">04 / DEVELOPER MISSION CONTROL</text>
-    <text x="40" y="72" class="title">Commit Constellation</text>
-    <text x="40" y="92" class="sub">@{escape_xml(username)}  ·  {len(days)} days mapped  ·  Peak: {best_count} on {escape_xml(best_date)}</text>
+    <text x="40" y="36" class="num">04  —  CONTRIBUTIONS</text>
+    <text x="40" y="74" class="big">{total:,} <tspan class="unit">contributions in the last year</tspan></text>
+    <text x="{WIDTH - 40}" y="70" text-anchor="end" class="kpi">STREAK {current_streak}D  ·  BEST {longest_streak}D  ·  PEAK {best_count}</text>
 
-    <!-- KPI Cards -->
-    {"".join(kpi_nodes)}
+    <!-- Orbital Horizon Ring -->
+    <ellipse cx="{WIDTH / 2:.0f}" cy="176" rx="380" ry="56" fill="none" stroke="#1B3B54" stroke-width="0.7" stroke-dasharray="3 8" opacity="0.6"/>
 
-    <!-- Orbital Field Backdrop -->
-    <rect x="28" y="114" width="{WIDTH - 56}" height="158" rx="14" fill="#050B14" stroke="#162A42" stroke-width="1"/>
-    <ellipse cx="{WIDTH / 2:.0f}" cy="194" rx="390" ry="62" fill="none" stroke="#1E3A5F" stroke-width="0.7" stroke-dasharray="3 7" opacity="0.55"/>
-    <ellipse cx="{WIDTH / 2:.0f}" cy="194" rx="230" ry="44" fill="none" stroke="#2DD4BF" stroke-width="0.6" stroke-dasharray="2 8" opacity="0.28"/>
-
-    <!-- Labels -->
+    <!-- Month Ticks & Nodes -->
     {"".join(month_labels)}
-    {"".join(day_labels)}
+    {"".join(links)}
+    {"".join(nodes)}
+    {peak_ring}
 
-    <!-- Constellation Connectors & Nodes -->
-    {"".join(constellation_lines)}
-    {"".join(node_markup)}
-    {peak_marker}
+    <!-- Minimal Footer -->
+    <text x="40" y="268" class="month">@{escape_xml(username)}  ·  {len(days)} DAYS MAPPED</text>
+    <text x="760" y="268" class="month">LESS</text>
+    {legend}
+    <text x="904" y="268" class="month">MORE</text>
 
-    <!-- Footer Legend -->
-    <text x="40" y="296" class="sub">{sync_label}  ·  REAL GITHUB DATA</text>
-    <text x="720" y="296" class="sub">QUIET</text>
-    {legend_dots}
-    <text x="872" y="296" class="sub">INTENSE</text>
+    <rect x="0.75" y="0.75" width="{WIDTH - 1.5}" height="{HEIGHT - 1.5}" rx="18" fill="none" stroke="#1B3B54" stroke-width="1"/>
 </svg>
 '''
 
@@ -264,7 +217,7 @@ def main() -> None:
     data = load_data()
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(generate_svg(data), encoding="utf-8")
-    print(f"Generated V2 Developer Mission Control SVG: {OUTPUT_FILE}")
+    print(f"Generated cinematic contribution constellation SVG: {OUTPUT_FILE}")
 
 
 if __name__ == "__main__":

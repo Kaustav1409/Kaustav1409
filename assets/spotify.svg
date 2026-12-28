@@ -4,33 +4,30 @@
     height="112"
     viewBox="0 0 960 112"
     role="img"
-    aria-label="Spotify listening module in standby — OAuth not yet connected"
+    aria-label="Last played on Spotify: Jeno Tomari Kache by Ash King, Arindom, Prasen"
 >
     <defs>
-        <linearGradient id="spBg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#04070D"/>
-            <stop offset="60%" stop-color="#07111F"/>
-            <stop offset="100%" stop-color="#0B1A2B"/>
+        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#040A14"/>
+            <stop offset="55%" stop-color="#081624"/>
+            <stop offset="100%" stop-color="#0D1F2D"/>
         </linearGradient>
-        <linearGradient id="topLine" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.72"/>
-            <stop offset="55%" stop-color="#38BDF8" stop-opacity="0.5"/>
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0.18"/>
-        </linearGradient>
+        <clipPath id="artClip">
+            <rect x="24" y="20" width="72" height="72" rx="10"/>
+        </clipPath>
         <style>
-            .eyebrow { font-family: "Cascadia Code", Consolas, monospace; font-size: 12px; font-weight: 700; fill: #00E7A4; letter-spacing: 1.4px; }
-            .pill { font-family: "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #8CA9C7; letter-spacing: 0.8px; }
-            .msg { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 16px; font-weight: 600; fill: #DCEBFF; }
-            .sub { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13.5px; fill: #8CA9C7; }
+            .kicker { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }
+            .track { font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 24px; font-weight: 700; fill: #F8FAFC; }
+            .artist { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14.5px; fill: #94A3B8; }
+            .open { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #7DD3FC; letter-spacing: 1px; }
         </style>
     </defs>
 
-    <rect x="1" y="1" width="958" height="110" rx="18" fill="url(#spBg)" stroke="#1D3B5E" stroke-width="1.4"/>
-    <line x1="28" y1="2" x2="932" y2="2" stroke="url(#topLine)" stroke-width="2.5"/>
-
-    <text x="34" y="38" class="eyebrow">SPOTIFY LISTENING TERMINAL</text>
-    <rect x="794" y="20" width="132" height="26" rx="6" fill="#0B1C31" stroke="#4B6480" stroke-width="1"/>
-    <text x="860" y="37" text-anchor="middle" class="pill">STANDBY</text>
-    <text x="34" y="70" class="msg">Connect Spotify OAuth secrets to show live or recently played tracks.</text>
-    <text x="34" y="92" class="sub">See SETUP.md for step-by-step authorization  ·  Zero fabricated playback data</text>
+    <rect width="960" height="112" rx="16" fill="url(#bg)"/>
+    <rect x="24" y="20" width="72" height="72" rx="10" fill="#0B1C2E" stroke="#1B3B54" stroke-width="1"/><circle cx="60" cy="56" r="18" fill="none" stroke="#2AB8A8" stroke-width="1.3" opacity="0.8"/><circle cx="60" cy="56" r="5" fill="#2AB8A8" opacity="0.85"/>
+    <text x="116" y="36" class="kicker">LAST PLAYED  ·  SPOTIFY</text>
+    <text x="116" y="64" class="track">Jeno Tomari Kache</text>
+    <text x="116" y="88" class="artist">Ash King, Arindom, Prasen</text>
+    <text x="924" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
+    <rect x="0.75" y="0.75" width="958.5" height="110.5" rx="16" fill="none" stroke="#1B3B54" stroke-width="1"/>
 </svg>

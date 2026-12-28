@@ -1,52 +1,37 @@
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="960"
-    height="224"
-    viewBox="0 0 960 224"
+    height="136"
+    viewBox="0 0 960 136"
     role="img"
-    aria-label="Developer Dossier — About Kaustav Ghosh"
+    aria-label="About Kaustav Ghosh"
 >
     <defs>
-        <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#04070D"/>
-            <stop offset="60%" stop-color="#07111F"/>
-            <stop offset="100%" stop-color="#0B1A2B"/>
-        </linearGradient>
-        <linearGradient id="edge" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
-            <stop offset="55%" stop-color="#2DD4BF" stop-opacity="0.4"/>
-            <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+        <linearGradient id="rule" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#2AB8A8" stop-opacity="0.75"/>
+            <stop offset="45%" stop-color="#3B6D8C" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#030710" stop-opacity="0"/>
         </linearGradient>
         <style>
-            .eyebrow { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #38BDF8; letter-spacing: 1.8px; }
-            .heading { font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 24px; font-weight: 700; fill: #F8FAFC; letter-spacing: -0.3px; }
-            .body { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14.5px; fill: #CBD5E1; }
-            .lbl { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #64748B; letter-spacing: 1.4px; }
-            .val { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; fill: #E2E8F0; }
+            .num { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 11px; font-weight: 600; fill: #2AB8A8; letter-spacing: 2px; }
+            .lead { font-family: "Space Grotesk", "Sora", "Segoe UI", sans-serif; font-size: 22px; font-weight: 600; fill: #F1F5F9; letter-spacing: -0.2px; }
+            .body { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 14.5px; fill: #94A3B8; }
+            .meta-lbl { font-family: "JetBrains Mono", "Cascadia Code", Consolas, monospace; font-size: 9.5px; fill: #64748B; letter-spacing: 1.5px; }
+            .meta-val { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 600; fill: #CBD5E1; }
         </style>
     </defs>
 
-    <rect x="1" y="1" width="958" height="222" rx="20" fill="url(#bg)" stroke="#1E3A5F" stroke-width="1.2"/>
-    <line x1="40" y1="2" x2="920" y2="2" stroke="url(#edge)" stroke-width="1.8"/>
+    <!-- Open editorial layout: subtle bottom rule only -->
+    <text x="12" y="26" class="num">01  —  PROFILE</text>
+    <text x="12" y="64" class="lead">Turning ideas into calm, reliable software.</text>
+    <text x="12" y="94" class="body">Computer Science student focused on Java, Spring Boot, React, Node.js, and PostgreSQL —</text>
+    <text x="12" y="114" class="body">currently building Kheyal and exploring AI workflows alongside cybersecurity fundamentals.</text>
 
-    <!-- Left Editorial Column -->
-    <text x="44" y="42" class="eyebrow">01 / DEVELOPER DOSSIER</text>
-    <text x="44" y="78" class="heading">Focused on systems that hold up.</text>
-    <text x="44" y="112" class="body">I’m a Computer Science &amp; Engineering student building full-stack</text>
-    <text x="44" y="136" class="body">products across Java, Spring Boot, React, Node.js, and PostgreSQL.</text>
-    <text x="44" y="160" class="body">Alongside product engineering, I actively explore AI-assisted</text>
-    <text x="44" y="184" class="body">workflows and cybersecurity fundamentals for safer architectures.</text>
+    <line x1="690" y1="22" x2="690" y2="112" stroke="#1B3B54" stroke-width="1"/>
+    <text x="720" y="34" class="meta-lbl">DEGREE</text>
+    <text x="720" y="54" class="meta-val">B.Tech · CSE</text>
+    <text x="720" y="84" class="meta-lbl">INTERESTS</text>
+    <text x="720" y="104" class="meta-val">Backend · AI · Security</text>
 
-    <!-- Asymmetric Divider -->
-    <line x1="598" y1="36" x2="598" y2="188" stroke="#1E3A5F" stroke-width="1"/>
-
-    <!-- Right Structured Specs -->
-    <text x="632" y="52" class="lbl">EDUCATION</text>
-    <text x="632" y="74" class="val">B.Tech · Computer Science &amp; Eng.</text>
-
-    <text x="632" y="108" class="lbl">CORE STRENGTH</text>
-    <text x="632" y="130" class="val">Backend APIs &amp; Full-Stack Apps</text>
-
-    <text x="632" y="164" class="lbl">EXPLORING</text>
-    <text x="632" y="186" class="val">AI Workflows · App Security</text>
+    <line x1="12" y1="133" x2="948" y2="133" stroke="url(#rule)" stroke-width="1.2"/>
 </svg>
