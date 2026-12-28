@@ -62,6 +62,12 @@
             <stop offset="100%" stop-color="#4FD1C5"/>
         </linearGradient>
 
+        <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+            <stop offset="50%" stop-color="#4FD1C5" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+        </linearGradient>
+
         <pattern id="microGrid" width="28" height="28" patternUnits="userSpaceOnUse">
             <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#FFFFFF" stroke-width="0.4" stroke-opacity="0.035"/>
         </pattern>
@@ -92,11 +98,20 @@
         <!-- Deep obsidian background + subtle architectural grid + atmospheric lighting -->
         <rect width="960" height="304" fill="url(#bgGrad)"/>
         <rect width="960" height="304" fill="url(#microGrid)"/>
-        <rect width="960" height="304" fill="url(#stageTeal)"/>
-        <rect width="960" height="304" fill="url(#stageCopper)"/>
+        <rect width="960" height="304" fill="url(#stageTeal)">
+            <animate attributeName="opacity" values="0.72;1;0.72" dur="5.2s" repeatCount="indefinite"/>
+        </rect>
+        <rect width="960" height="304" fill="url(#stageCopper)">
+            <animate attributeName="opacity" values="1;0.68;1" dur="6.4s" repeatCount="indefinite"/>
+        </rect>
 
         <!-- Diagonal light beam behind product stage -->
         <polygon points="520,0 820,0 660,304 400,304" fill="#4FD1C5" opacity="0.028"/>
+
+        <!-- Always-on subtle sweeping specular sheen -->
+        <rect x="-260" y="0" width="220" height="304" fill="url(#sheenGrad)" transform="skewX(-20)">
+            <animate attributeName="x" from="-260" to="1220" dur="7s" repeatCount="indefinite"/>
+        </rect>
 
         <!-- Specular top accent edge -->
         <rect x="0" y="0.8" width="960" height="2.4" fill="url(#specLine)"/>
@@ -153,8 +168,16 @@
         <!-- RIGHT: Futuristic Floating Product UI Stage -->
         <g transform="translate(500, 26)">
             <!-- Ambient perspective glow disc under window -->
-            <ellipse cx="215" cy="242" rx="185" ry="18" fill="#000000" opacity="0.55"/>
-            <ellipse cx="215" cy="244" rx="150" ry="8" fill="#4FD1C5" opacity="0.16"/>
+            <ellipse cx="215" cy="242" rx="185" ry="18" fill="#000000" opacity="0.55">
+                <animate attributeName="rx" values="185;170;185" dur="5.2s" repeatCount="indefinite"/>
+            </ellipse>
+            <ellipse cx="215" cy="244" rx="150" ry="8" fill="#4FD1C5" opacity="0.16">
+                <animate attributeName="opacity" values="0.14;0.28;0.14" dur="5.2s" repeatCount="indefinite"/>
+            </ellipse>
+
+            <!-- Floating animated app stack -->
+            <g>
+                <animateTransform attributeName="transform" type="translate" values="0 0; 0 -5; 0 0" dur="5.2s" repeatCount="indefinite"/>
 
             <!-- Back depth glass layer (layered elevation effect) -->
             <rect x="24" y="14" width="396" height="222" rx="14" fill="#13161E" stroke="#2D3840" stroke-width="1" opacity="0.65"/>
@@ -176,8 +199,13 @@
             <g transform="translate(22, 48)">
                 <text x="0" y="10" class="ui-kicker">NATURAL-LANGUAGE CAPTURE</text>
                 <rect x="0" y="17" width="366" height="44" rx="8" fill="#101016" stroke="#312E40" stroke-width="1"/>
-                <circle cx="15" cy="33" r="3" fill="#4FD1C5"/>
+                <circle cx="15" cy="33" r="3" fill="#4FD1C5">
+                    <animate attributeName="opacity" values="1;0.35;1" dur="2.2s" repeatCount="indefinite"/>
+                </circle>
                 <text x="26" y="36" class="ui-input">OS Lab report due 22 Jan 6pm</text>
+                <rect x="193" y="26" width="1.6" height="12" rx="0.8" fill="#4FD1C5">
+                    <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+                </rect>
                 <!-- Parsed metadata pills -->
                 <rect x="26" y="43" width="90" height="13" rx="4" fill="#2A1E1B"/>
                 <text x="71" y="52.5" text-anchor="middle" class="ui-chip">22 JAN  &#xB7;  18:00</text>
@@ -209,6 +237,12 @@
                 <circle cx="6" cy="8" r="4" fill="#F08A5D"/>
                 <circle cx="108" cy="8" r="4" fill="#FFB07C"/>
                 <circle cx="210" cy="8" r="4" fill="#4FD1C5"/>
+                <!-- Traveling reminder signal dot -->
+                <circle cx="6" cy="8" r="5" fill="#FFFFFF" opacity="0.9">
+                    <animate attributeName="cx" values="6;108;210;210" keyTimes="0;0.45;0.9;1" dur="3.8s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.1;0.85;1" dur="3.8s" repeatCount="indefinite"/>
+                    <animate attributeName="r" values="3.5;5;4;2" keyTimes="0;0.45;0.9;1" dur="3.8s" repeatCount="indefinite"/>
+                </circle>
                 <text x="20" y="11.5" class="ui-time">48h</text>
                 <text x="122" y="11.5" class="ui-time">24h</text>
                 <text x="224" y="11.5" class="ui-time">6h  PUSH</text>
@@ -217,8 +251,12 @@
             <!-- Floating foreground verified pill -->
             <g transform="translate(284, 214)">
                 <rect x="0" y="0" width="134" height="28" rx="14" fill="#171622" stroke="#F08A5D" stroke-opacity="0.7" stroke-width="1.2"/>
-                <circle cx="16" cy="14" r="4" fill="#4FD1C5"/>
+                <circle cx="16" cy="14" r="4" fill="#4FD1C5">
+                    <animate attributeName="r" values="3.5;4.8;3.5" dur="2.4s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="1;0.55;1" dur="2.4s" repeatCount="indefinite"/>
+                </circle>
                 <text x="27" y="17" class="ui-badge">63 TESTS PASSING</text>
+            </g>
             </g>
         </g>
     </g>
