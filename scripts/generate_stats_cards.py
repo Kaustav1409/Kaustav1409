@@ -375,8 +375,8 @@ def render_languages_card(stats_data: dict) -> str:
         pct_text = f"{pct:.2f}%" if pct >= 0.01 else "<0.01%"
         legend_items.append(
             f'<circle cx="{lx + 6:.1f}" cy="{ly - 4}" r="5" fill="{color}"/>'
-            f'<text x="{lx + 20:.1f}" y="{ly}" class="leg">{escape_xml(name)}  '
-            f'<tspan class="pct">{escape_xml(pct_text)}</tspan></text>'
+            f'<text x="{lx + 20:.1f}" y="{ly}" class="leg">{escape_xml(name)}'
+            f'<tspan class="pct" dx="8">{escape_xml(pct_text)}</tspan></text>'
         )
 
     sub_markup = (
