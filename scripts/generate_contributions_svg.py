@@ -183,9 +183,9 @@ def generate_svg(data: dict) -> str:
     <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
     <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#atmo)"/>
 
-    <text x="48" y="34" class="num">04  —  CONTRIBUTION CONSTELLATION</text>
-    <text x="48" y="70" class="big">{total:,} <tspan class="unit">contributions</tspan></text>
-    <text x="{WIDTH - 48}" y="66" text-anchor="end" class="kpi">STREAK {current_streak}D  ·  LONGEST {longest_streak}D</text>
+    <text x="52" y="42" class="num">CONTRIBUTION CONSTELLATION</text>
+    <text x="52" y="76" class="big">{total:,} <tspan class="unit">contributions</tspan></text>
+    <text x="{WIDTH - 52}" y="70" text-anchor="end" class="kpi">STREAK {current_streak}D  ·  LONGEST {longest_streak}D</text>
 
     <ellipse cx="{WIDTH / 2:.0f}" cy="166" rx="390" ry="56" fill="none" stroke="#294656" stroke-width="0.7" stroke-dasharray="3 8" opacity="0.55"/>
 

@@ -133,10 +133,10 @@ def render_card(data: dict | None, stale: bool = False) -> str:
     </defs>
 
     <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
-    <text x="48" y="42" class="kicker">05  —  LEETCODE</text>
-    <text x="48" y="70" class="sub">Questions Solved / Total Questions Available</text>
-    <text x="{WIDTH - 48}" y="68" text-anchor="end" class="metric">{escape_xml(display_text)}</text>
-    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <text x="52" y="42" class="kicker">LEETCODE</text>
+    <text x="52" y="70" class="sub">Questions Solved / Total Questions Available</text>
+    <text x="{WIDTH - 52}" y="68" text-anchor="end" class="metric">{escape_xml(display_text)}</text>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
 '''
 

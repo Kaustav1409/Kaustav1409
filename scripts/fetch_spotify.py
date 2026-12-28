@@ -205,11 +205,11 @@ def render_track_card(data: dict, art_uri: str | None = None) -> str:
 
     <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
     {art_block}
-    <text x="136" y="38" class="kicker">06  —  LAST PLAYED</text>
+    <text x="136" y="38" class="kicker">LAST PLAYED</text>
     <text x="136" y="66" class="track">{track}</text>
     <text x="136" y="90" class="artist">{artist}</text>
-    <text x="{WIDTH - 48}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
-    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <text x="{WIDTH - 52}" y="61" text-anchor="end" class="open">LISTEN  ↗</text>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
 '''
 

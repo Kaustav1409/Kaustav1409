@@ -15,8 +15,8 @@
     </defs>
 
     <rect width="960" height="104" fill="#06111F"/>
-    <text x="48" y="42" class="kicker">05  —  LEETCODE</text>
-    <text x="48" y="70" class="sub">Questions Solved / Total Questions Available</text>
-    <text x="912" y="68" text-anchor="end" class="metric">35 / 4,156</text>
-    <line x1="48" y1="103" x2="912" y2="103" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <text x="52" y="42" class="kicker">LEETCODE</text>
+    <text x="52" y="70" class="sub">Questions Solved / Total Questions Available</text>
+    <text x="908" y="68" text-anchor="end" class="metric">35 / 4,156</text>
+    <line x1="52" y1="103" x2="908" y2="103" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>

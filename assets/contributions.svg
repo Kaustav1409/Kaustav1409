@@ -23,9 +23,9 @@
     <rect width="960" height="278" fill="#06111F"/>
     <rect width="960" height="278" fill="url(#atmo)"/>
 
-    <text x="48" y="34" class="num">04  —  CONTRIBUTION CONSTELLATION</text>
-    <text x="48" y="70" class="big">425 <tspan class="unit">contributions</tspan></text>
-    <text x="912" y="66" text-anchor="end" class="kpi">STREAK 5D  ·  LONGEST 5D</text>
+    <text x="52" y="42" class="num">CONTRIBUTION CONSTELLATION</text>
+    <text x="52" y="76" class="big">425 <tspan class="unit">contributions</tspan></text>
+    <text x="908" y="70" text-anchor="end" class="kpi">STREAK 5D  ·  LONGEST 5D</text>
 
     <ellipse cx="480" cy="166" rx="390" ry="56" fill="none" stroke="#294656" stroke-width="0.7" stroke-dasharray="3 8" opacity="0.55"/>
 

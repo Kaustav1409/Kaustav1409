@@ -41,9 +41,8 @@ def generate_svg() -> str:
     </defs>
 
     <rect width="{WIDTH}" height="{HEIGHT}" fill="#06111F"/>
-    <text x="48" y="34" class="num">01  —  DEVELOPER DOSSIER</text>
-    <text x="48" y="68" class="lead">Building reliable full-stack products through thoughtful architecture.</text>
-    <text x="48" y="96" class="sub">Practical engineering, continuous learning, and growing curiosity in AI &amp; application security.</text>
+    <text x="52" y="54" class="lead">Building reliable full-stack products through thoughtful architecture.</text>
+    <text x="52" y="84" class="sub">Practical engineering, continuous learning, and growing curiosity in AI &amp; application security.</text>
 
     <line x1="686" y1="24" x2="686" y2="104" stroke="#294656" stroke-width="1"/>
     <text x="716" y="42" class="tag">·  B.Tech CSE</text>
@@ -51,7 +50,7 @@ def generate_svg() -> str:
     <text x="716" y="86" class="tag">·  Full-Stack Product Dev</text>
     <text x="716" y="108" class="tag">·  AI &amp; App Security</text>
 
-    <line x1="48" y1="{HEIGHT - 1}" x2="{WIDTH - 48}" y2="{HEIGHT - 1}" stroke="url(#rule)" stroke-width="1"/>
+    <line x1="52" y1="{HEIGHT - 1}" x2="{WIDTH - 52}" y2="{HEIGHT - 1}" stroke="url(#rule)" stroke-width="1"/>
 </svg>
 '''
 
