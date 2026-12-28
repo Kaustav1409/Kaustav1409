@@ -21,5 +21,4 @@
   &nbsp;&nbsp;&middot;&nbsp;&nbsp;
   <a href="https://www.instagram.com/__.kaustav/"><strong>Instagram</strong></a>
   &nbsp;&nbsp;&middot;&nbsp;&nbsp;
-  <a href="https://github.com/Kaustav1409/Kheyal"><strong>Kheyal</strong></a>
 </p>
