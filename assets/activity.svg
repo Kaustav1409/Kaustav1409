@@ -40,7 +40,7 @@
     <text x="50" y="206" class="kpi-val">6</text>
     <rect x="192" y="152" width="146" height="70" rx="10" fill="#0B1C31" stroke="#1C3A5E" stroke-width="1.2"/>
     <text x="208" y="176" class="kpi-lbl">RECENT PRs</text>
-    <text x="208" y="206" class="kpi-val">14</text>
+    <text x="208" y="206" class="kpi-val">8</text>
 
     <rect x="366" y="70" width="560" height="152" rx="12" fill="#071220" stroke="#1A3556" stroke-width="1.2"/>
     
@@ -48,18 +48,18 @@
     <text x="415" y="105" text-anchor="middle" class="tag" fill="#48D7FF">PUSH</text>
     <text x="460" y="106" class="feed">Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift</text>
     <text x="912" y="106" text-anchor="end" class="ts">2026-12-26</text>
-    <rect x="382" y="123" width="66" height="20" rx="5" fill="#0B1C31" stroke="#168BFF" stroke-width="1"/>
-    <text x="415" y="137" text-anchor="middle" class="tag" fill="#168BFF">CREATE</text>
-    <text x="460" y="138" class="feed">Created branch feat/phase-7-5-living-luxury-hourglass i…</text>
-    <text x="912" y="138" text-anchor="end" class="ts">2026-12-27</text>
+    <rect x="382" y="123" width="66" height="20" rx="5" fill="#0B1C31" stroke="#48D7FF" stroke-width="1"/>
+    <text x="415" y="137" text-anchor="middle" class="tag" fill="#48D7FF">PUSH</text>
+    <text x="460" y="138" class="feed">Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift</text>
+    <text x="912" y="138" text-anchor="end" class="ts">2026-12-26</text>
     <rect x="382" y="155" width="66" height="20" rx="5" fill="#0B1C31" stroke="#168BFF" stroke-width="1"/>
     <text x="415" y="169" text-anchor="middle" class="tag" fill="#168BFF">CREATE</text>
-    <text x="460" y="170" class="feed">Created branch feat/phase-5-premium-experience in Kaust…</text>
+    <text x="460" y="170" class="feed">Created branch feat/phase-6-2-final-release-verificatio…</text>
     <text x="912" y="170" text-anchor="end" class="ts">2026-12-26</text>
     <rect x="382" y="187" width="66" height="20" rx="5" fill="#0B1C31" stroke="#48D7FF" stroke-width="1"/>
     <text x="415" y="201" text-anchor="middle" class="tag" fill="#48D7FF">PUSH</text>
     <text x="460" y="202" class="feed">Pushed 1 commit(s) to Kaustav1409/The-New-Year-Gift</text>
     <text x="912" y="202" text-anchor="end" class="ts">2026-12-26</text>
 
-    <text x="34" y="252" class="footer">SYNCED 2026-12-27 20:37 UTC  ·  SOURCE: api.github.com</text>
+    <text x="34" y="252" class="footer">SYNCED 2026-12-28 05:50 UTC  ·  SOURCE: api.github.com</text>
 </svg>
