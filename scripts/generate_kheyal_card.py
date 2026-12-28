@@ -63,13 +63,13 @@ def load_stage_uri() -> str:
 
 def render_project_svg(project: ProjectSpec, bg_uri: str) -> str:
     highlights_markup = "\n    ".join(
-        f'<circle cx="60" cy="{272 + i * 26}" r="3.2" fill="#2CE0B8"/>'
-        f'<text x="72" y="{277 + i * 26}" class="feat">{line}</text>'
+        f'<circle cx="74" cy="{272 + i * 26}" r="3.2" fill="#2CE0B8"/>'
+        f'<text x="86" y="{277 + i * 26}" class="feat">{line}</text>'
         for i, line in enumerate(project.highlights)
     )
     status_markup = (
-        f'<circle cx="60" cy="444" r="3.5" fill="#FF9F5A"/>'
-        f'<text x="72" y="448" class="status">{project.status_note}</text>'
+        f'<circle cx="74" cy="444" r="3.5" fill="#FF9F5A"/>'
+        f'<text x="86" y="448" class="status">{project.status_note}</text>'
         if project.status_note
         else ""
     )
@@ -83,6 +83,10 @@ def render_project_svg(project: ProjectSpec, bg_uri: str) -> str:
     aria-label="{project.title} — {project.description}"
 >
     <defs>
+        <clipPath id="cardClip">
+            <rect x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" rx="18"/>
+        </clipPath>
+
         <linearGradient id="duotone" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#1D6BFF"/>
             <stop offset="100%" stop-color="#2CE0B8"/>
@@ -119,22 +123,24 @@ def render_project_svg(project: ProjectSpec, bg_uri: str) -> str:
         </style>
     </defs>
 
-    <image href="{bg_uri}" x="0" y="0" width="{WIDTH}" height="{HEIGHT}" preserveAspectRatio="xMidYMid slice"/>
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#sapphireTint)"/>
-    <rect width="590" height="{HEIGHT}" fill="url(#leftScrim)"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#050C24"/>
+    <image href="{bg_uri}" x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" preserveAspectRatio="xMidYMid slice" clip-path="url(#cardClip)"/>
+    <rect x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" rx="18" fill="url(#sapphireTint)"/>
+    <rect x="36" y="18" width="560" height="{HEIGHT - 36}" rx="18" fill="url(#leftScrim)"/>
+    <rect x="36" y="18" width="{WIDTH - 72}" height="{HEIGHT - 36}" rx="18" fill="none" stroke="url(#duotone)" stroke-width="1.6" stroke-opacity="0.82"/>
 
     <!-- Left High-Visibility Bold Editorial Copy (wrapped safely before x=500) -->
-    <text x="54" y="62" class="idx">{project.index_label}</text>
-    <text x="50" y="136" class="title">{project.title}</text>
-    <text x="54" y="170" class="tagline">{project.tagline}</text>
-    <text x="54" y="206" class="desc">A calm, intelligent student workspace for turning</text>
-    <text x="54" y="228" class="desc">deadlines into actionable priorities.</text>
+    <text x="68" y="62" class="idx">{project.index_label}</text>
+    <text x="64" y="136" class="title">{project.title}</text>
+    <text x="68" y="170" class="tagline">{project.tagline}</text>
+    <text x="68" y="206" class="desc">A calm, intelligent student workspace for turning</text>
+    <text x="68" y="228" class="desc">deadlines into actionable priorities.</text>
 
     {highlights_markup}
 
-    <text x="54" y="382" class="stack">{project.stack}</text>
-    <rect x="54" y="398" width="224" height="34" rx="6" fill="url(#duotone)"/>
-    <text x="166" y="420" text-anchor="middle" class="cta">{project.repo_label}</text>
+    <text x="68" y="382" class="stack">{project.stack}</text>
+    <rect x="68" y="398" width="224" height="34" rx="6" fill="url(#duotone)"/>
+    <text x="180" y="420" text-anchor="middle" class="cta">{project.repo_label}</text>
     {status_markup}
 
     <!-- Hovering Holographic Artifact inside the Spotlight Beam -->

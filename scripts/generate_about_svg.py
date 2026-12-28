@@ -49,7 +49,7 @@ def generate_svg() -> str:
         </style>
     </defs>
 
-    <rect width="{WIDTH}" height="{HEIGHT}" fill="url(#bg)"/>
+    <rect width="{WIDTH}" height="{HEIGHT}" fill="#050C24"/>
     <text x="52" y="42" class="eyebrow">ENGINEERING WITH INTENT</text>
 
     <!-- Wrapped cleanly within x=52..620 so fallback fonts never overlap the right column -->

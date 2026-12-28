@@ -58,7 +58,7 @@ def render_band(title: str, accent: str, names: list[str], y: int) -> str:
     safe_title = title.replace("&", "&amp;")
 
     count = len(names)
-    usable_w = bw - 250
+    usable_w = bw - 296
     step = usable_w / max(1, count - 1) if count > 1 else 0
     x_start = bx + 228 if count > 1 else bx + bw / 2
     scale = 1.95
