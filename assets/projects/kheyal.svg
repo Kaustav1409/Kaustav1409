@@ -1,92 +1,105 @@
 <svg
     xmlns="http://www.w3.org/2000/svg"
     width="960"
-    height="368"
-    viewBox="0 0 960 368"
+    height="384"
+    viewBox="0 0 960 384"
     role="img"
-    aria-label="Kheyal — Flagship Project Showcase"
+    aria-label="KHEYAL — A calm, intelligent student workspace for turning deadlines into actionable priorities."
 >
     <defs>
-        <radialGradient id="trophySpot" cx="74%" cy="56%" r="48%">
-            <stop offset="0%" stop-color="#E7A18F" stop-opacity="0.18"/>
-            <stop offset="45%" stop-color="#3D777D" stop-opacity="0.14"/>
+        <radialGradient id="albumLight" cx="72%" cy="46%" r="52%">
+            <stop offset="0%" stop-color="#E7A18F" stop-opacity="0.22"/>
+            <stop offset="44%" stop-color="#3D777D" stop-opacity="0.14"/>
             <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="pedestalGlow" cx="50%" cy="50%" r="50%">
+        <radialGradient id="stageGlow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#70DDF4" stop-opacity="0.34"/>
             <stop offset="100%" stop-color="#06111F" stop-opacity="0"/>
         </radialGradient>
-        <linearGradient id="wordmark" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="albumCover" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#191624"/>
+            <stop offset="52%" stop-color="#0E1D2E"/>
+            <stop offset="100%" stop-color="#07121E"/>
+        </linearGradient>
+        <linearGradient id="titleMetal" x1="0%" y1="0%" x2="0%" y2="100%">
             <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="100%" stop-color="#B9CDD9"/>
+            <stop offset="100%" stop-color="#BFD1DC"/>
         </linearGradient>
         <style>
-            .num { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #E7A18F; letter-spacing: 2.2px; }
-            .title { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 62px; font-weight: 800; fill: url(#wordmark); letter-spacing: 0.5px; }
+            .idx { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; font-weight: 600; fill: #E7A18F; letter-spacing: 2.2px; }
+            .title { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 66px; font-weight: 800; fill: url(#titleMetal); letter-spacing: 0.5px; }
             .tagline { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 17px; font-weight: 700; fill: #E7A18F; }
-            .sub { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 13.5px; fill: #9AAEBB; }
+            .desc { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 13.5px; fill: #9AAEBB; }
             .feat { font-family: "Manrope", "Inter", "Segoe UI", sans-serif; font-size: 13px; fill: #DCE6EE; }
-            .stack { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.5px; fill: #70DDF4; letter-spacing: 0.8px; }
+            .stack { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10.2px; fill: #70DDF4; letter-spacing: 0.8px; }
             .cta { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 11px; font-weight: 700; fill: #06111F; letter-spacing: 1px; }
-            .ui-k { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 9px; fill: #70DDF4; letter-spacing: 1.3px; }
-            .ui-t { font-family: "Space Grotesk", "Segoe UI", sans-serif; font-size: 13.5px; font-weight: 700; fill: #EAF2F7; }
-            .ui-s { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 11px; fill: #9AAEBB; }
+            .status { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 10px; fill: #9AAEBB; letter-spacing: 0.6px; }
+            .art-k { font-family: "IBM Plex Mono", Consolas, monospace; font-size: 9px; fill: #70DDF4; letter-spacing: 1.6px; }
+            .art-m { font-family: "Syne", "Space Grotesk", "Segoe UI", sans-serif; font-size: 32px; font-weight: 800; fill: #EAF2F7; letter-spacing: 1px; }
+            .art-s { font-family: "Manrope", "Segoe UI", sans-serif; font-size: 11.5px; fill: #9AAEBB; }
         </style>
     </defs>
 
-    <!-- Seamless Canvas -->
-    <rect width="960" height="368" fill="#06111F"/>
-    <rect width="960" height="368" fill="url(#trophySpot)"/>
+    <!-- Seamless Canvas & Atmospheric Spotlight -->
+    <rect width="960" height="384" fill="#06111F"/>
+    <rect width="960" height="384" fill="url(#albumLight)"/>
 
-    <!-- Left Flagship Story -->
-    <text x="48" y="42" class="num">03  —  FEATURED PROJECT</text>
-    <text x="46" y="112" class="title">KHEYAL</text>
-    <text x="48" y="142" class="tagline">“Socho. Plan karo. Kar dikhao.”</text>
-    <text x="48" y="168" class="sub">Plan Smart. Move Forward.  ·  Calm student workspace for deadlines.</text>
+    <!-- Left Editorial Story -->
+    <text x="52" y="42" class="idx">COLLECTION 01 / FLAGSHIP</text>
+    <text x="48" y="114" class="title">KHEYAL</text>
+    <text x="52" y="144" class="tagline">“Socho. Plan karo. Kar dikhao.”</text>
+    <text x="52" y="172" class="desc">A calm, intelligent student workspace for turning deadlines into actionable priorities.</text>
 
-    <text x="48" y="208" class="feat">·  Natural-language task capture &amp; preview</text>
-    <text x="48" y="231" class="feat">·  Priority-based “Do This Next” slack engine</text>
-    <text x="48" y="254" class="feat">·  Smart deadline reminders &amp; planning workflow</text>
-    <text x="48" y="277" class="feat">·  Reliable full-stack web &amp; PostgreSQL core</text>
+    <text x="52" y="214" class="feat">—  Natural-language task capture</text>
+    <text x="52" y="237" class="feat">—  Priority-driven task surfacing</text>
+    <text x="52" y="260" class="feat">—  Smart deadline planning</text>
+    <text x="52" y="283" class="feat">—  Reliable full-stack architecture</text>
 
-    <text x="48" y="310" class="stack">NEXT.JS 14 · REACT 18 · TYPESCRIPT · EXPRESS · POSTGRESQL 18</text>
-    <rect x="48" y="324" width="210" height="30" rx="6" fill="#E7A18F"/>
-    <text x="153" y="343" text-anchor="middle" class="cta">VIEW ON GITHUB  →</text>
+    <text x="52" y="320" class="stack">NEXT.JS 14  ·  REACT 18  ·  TYPESCRIPT  ·  EXPRESS  ·  POSTGRESQL 18</text>
+    <rect x="52" y="336" width="212" height="30" rx="6" fill="#E7A18F"/>
+    <text x="158" y="355" text-anchor="middle" class="cta">EXPLORE PROJECT  ↗</text>
 
-    <!-- Right: PlayStation-Trophy-Inspired Floating 3D Showcase -->
-    <!-- Spotlight Pedestal -->
-    <ellipse cx="728" cy="316" rx="158" ry="22" fill="url(#pedestalGlow)"/>
-    <ellipse cx="728" cy="316" rx="116" ry="12" fill="none" stroke="#70DDF4" stroke-width="0.9" opacity="0.45"/>
+    <!-- Right: Collector's-Edition Floating Project Album Artifact -->
+    <ellipse cx="732" cy="316" rx="164" ry="20" fill="url(#stageGlow)"/>
+    <ellipse cx="732" cy="316" rx="112" ry="10" fill="none" stroke="#70DDF4" stroke-width="0.8" opacity="0.4"/>
 
-    <!-- Back Floating Plane (asynchronous drift) -->
-    <g transform="translate(612, 68)">
+    <!-- Subtle orbiting light trail behind album -->
+    <g>
+        <animateTransform attributeName="transform" type="rotate" from="0 732 178" to="360 732 178" dur="42s" repeatCount="indefinite"/>
+        <ellipse cx="732" cy="178" rx="158" ry="52" fill="none" stroke="#E7A18F" stroke-width="0.7" stroke-dasharray="14 26" opacity="0.35" transform="rotate(-22 732 178)"/>
+    </g>
+
+    <!-- Back Artifact Sheet (offset depth) -->
+    <g transform="translate(624, 58)">
         <g>
-            <animateTransform attributeName="transform" type="translate" values="0,0;0,-7;0,0" dur="7.2s" repeatCount="indefinite"/>
-            <g transform="rotate(4.5)">
-                <rect x="6" y="10" width="272" height="98" rx="14" fill="#02060B" opacity="0.48"/>
-                <rect width="272" height="98" rx="14" fill="#0B1B2D" stroke="#294656" stroke-width="1"/>
-                <text x="18" y="28" class="ui-k">NATURAL CAPTURE</text>
-                <text x="18" y="54" class="ui-t">DBMS lab tomorrow 5 PM ~3h</text>
-                <text x="18" y="76" class="ui-s">Editable preview before saving</text>
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-6;0,0" dur="8s" repeatCount="indefinite"/>
+            <g transform="rotate(6)">
+                <rect width="232" height="220" rx="16" fill="#0B1624" stroke="#294656" stroke-width="1" opacity="0.72"/>
             </g>
         </g>
     </g>
 
-    <!-- Focal Floating Plane -->
-    <g transform="translate(566, 158)">
+    <!-- Front Hero Album Cover Artifact -->
+    <g transform="translate(592, 62)">
         <g>
-            <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="5.8s" begin="0.8s" repeatCount="indefinite"/>
-            <g transform="rotate(-2)">
-                <rect x="8" y="12" width="318" height="106" rx="14" fill="#02060B" opacity="0.6"/>
-                <rect width="318" height="106" rx="14" fill="#0E2235" stroke="#70DDF4" stroke-width="1.2"/>
-                <text x="20" y="30" class="ui-k">DO THIS NEXT</text>
-                <text x="20" y="56" class="ui-t">Highest-urgency task surfaced first</text>
-                <text x="20" y="78" class="ui-s">Smart slack &amp; start-by suggestion</text>
-                <rect x="20" y="90" width="112" height="3.5" rx="2" fill="#70DDF4" opacity="0.85"/>
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,-10;0,0" dur="6s" begin="0.6s" repeatCount="indefinite"/>
+            <g transform="rotate(-3)">
+                <rect x="10" y="14" width="256" height="226" rx="18" fill="#02060B" opacity="0.62"/>
+                <rect width="256" height="226" rx="18" fill="url(#albumCover)" stroke="#E7A18F" stroke-width="1.2" stroke-opacity="0.68"/>
+                <line x1="22" y1="22" x2="234" y2="22" stroke="#70DDF4" stroke-width="0.8" opacity="0.32"/>
+                <text x="24" y="48" class="art-k">PRODUCT ARTIFACT // 01</text>
+                <text x="24" y="114" class="art-m">KHEYAL</text>
+                <text x="24" y="140" class="art-s">Plan Smart. Move Forward.</text>
+                <!-- Abstract sculptural focus bars (minimalist, not a noisy UI clone) -->
+                <rect x="24" y="166" width="168" height="4" rx="2" fill="#E7A18F" opacity="0.85"/>
+                <rect x="24" y="180" width="128" height="4" rx="2" fill="#70DDF4" opacity="0.75"/>
+                <rect x="24" y="194" width="84" height="4" rx="2" fill="#3D777D" opacity="0.65"/>
             </g>
         </g>
     </g>
+
+    <g transform="translate(626, 306)"><circle cx="6" cy="10" r="3" fill="#F59E0B"/><text x="18" y="14" class="status">Flutter mobile client · in development</text></g>
 
     <!-- Seamless Bottom Hairline -->
-    <line x1="48" y1="367" x2="912" y2="367" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
+    <line x1="48" y1="383" x2="912" y2="383" stroke="#294656" stroke-width="0.8" opacity="0.6"/>
 </svg>
