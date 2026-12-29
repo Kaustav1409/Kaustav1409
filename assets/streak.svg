@@ -4,7 +4,7 @@
     height="195"
     viewBox="0 0 495 195"
     role="img"
-    aria-label="Contribution Streak: 442 total, 5 current streak, 5 longest streak"
+    aria-label="Contribution Streak: 436 total, 6 current streak, 6 longest streak"
 >
     <defs>
         <linearGradient id="sBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -31,7 +31,7 @@
     <line x1="330" y1="30" x2="330" y2="165" stroke="#2B2836" stroke-width="1.2"/>
 
     <!-- Total Contributions -->
-    <text x="82.5" y="88" text-anchor="middle" class="num">442</text>
+    <text x="82.5" y="88" text-anchor="middle" class="num">436</text>
     <text x="82.5" y="116" text-anchor="middle" class="lbl">Total Contributions</text>
     <text x="82.5" y="140" text-anchor="middle" class="dt">Dec 28, 2025 - Present</text>
 
@@ -44,13 +44,13 @@
         <circle cx="0" cy="-38" r="11" fill="#15141C"/>
         <path d="M0 -48 C3.5 -43, 6.5 -39.5, 6.5 -35.5 C6.5 -31.8, 3.6 -29, 0 -29 C-3.6 -29, -6.5 -31.8, -6.5 -35.5 C-6.5 -38.8, -4.5 -41.5, -2.8 -43.5 C-2.5 -41.2, -1 -40.2, 0 -48 Z"
               fill="url(#flameGrad)"/>
-        <text x="0" y="9" text-anchor="middle" class="num">5</text>
+        <text x="0" y="9" text-anchor="middle" class="num">6</text>
     </g>
     <text x="247.5" y="138" text-anchor="middle" class="lbl-accent">Current Streak</text>
-    <text x="247.5" y="160" text-anchor="middle" class="dt">Dec 24 - Dec 28</text>
+    <text x="247.5" y="160" text-anchor="middle" class="dt">Dec 24 - Dec 29</text>
 
     <!-- Longest Streak -->
-    <text x="412.5" y="88" text-anchor="middle" class="num">5</text>
+    <text x="412.5" y="88" text-anchor="middle" class="num">6</text>
     <text x="412.5" y="116" text-anchor="middle" class="lbl">Longest Streak</text>
-    <text x="412.5" y="140" text-anchor="middle" class="dt">Dec 24 - Dec 28</text>
+    <text x="412.5" y="140" text-anchor="middle" class="dt">Dec 24 - Dec 29</text>
 </svg>
