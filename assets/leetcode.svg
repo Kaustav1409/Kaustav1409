@@ -4,7 +4,7 @@
     height="104"
     viewBox="0 0 960 104"
     role="img"
-    aria-label="LeetCode Questions Solved / Total Questions Available: 35 / 4,156"
+    aria-label="LeetCode Questions Solved / Total Questions Available: 35 / 4,157"
 >
     <defs>
         <linearGradient id="lcBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -22,5 +22,5 @@
     <rect x="0.8" y="22" width="4" height="60" rx="2" fill="#F08A5D"/>
     <text x="34" y="42" class="kicker">LEETCODE</text>
     <text x="34" y="70" class="sub">Questions Solved / Total Questions Available</text>
-    <text x="926" y="68" text-anchor="end" class="metric">35 / 4,156</text>
+    <text x="926" y="68" text-anchor="end" class="metric">35 / 4,157</text>
 </svg>
